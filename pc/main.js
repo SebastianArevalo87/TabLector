@@ -1,0 +1,168 @@
+// TabLector — versión PC (Electron)
+const { app, BrowserWindow, Menu, dialog, ipcMain, protocol, net, shell } = require('electron');
+const path = require('path');
+const fs = require('fs');
+const { pathToFileURL } = require('url');
+
+const WEB_DIR = path.join(__dirname, 'web');
+const EXTS = ['gp', 'gp3', 'gp4', 'gp5', 'gpx', 'musicxml', 'xml', 'mxl'];
+
+// Esquema propio app:// para que alphaTab pueda usar workers y descargar
+// los sonidos igual que desde un servidor web, pero con archivos locales.
+protocol.registerSchemesAsPrivileged([{
+  scheme: 'app',
+  privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true }
+}]);
+
+let win = null;
+let pendingFile = null; // archivo pedido antes de que la ventana esté lista
+
+function fileFromArgs(argv) {
+  return argv.slice(app.isPackaged ? 1 : 2)
+    .find(a => !a.startsWith('-') && EXTS.includes(path.extname(a).slice(1).toLowerCase()) && fs.existsSync(a)) || null;
+}
+
+function readFile(p) {
+  return { name: path.basename(p), data: fs.readFileSync(p) };
+}
+
+function openPath(p) {
+  if (!p) return;
+  let file;
+  try { file = readFile(p); }
+  catch (e) { dialog.showErrorBox('TabLector', 'No se pudo abrir el archivo:\n' + e.message); return; }
+  app.addRecentDocument(p);
+  if (win && !win.webContents.isLoading()) {
+    win.webContents.send('open-file', file);
+    if (win.isMinimized()) win.restore();
+    win.focus();
+  } else {
+    pendingFile = file;
+  }
+}
+
+// Configuración guardada (por ahora, solo el banco de sonidos propio)
+const CONFIG = () => path.join(app.getPath('userData'), 'config.json');
+function readConfig() { try { return JSON.parse(fs.readFileSync(CONFIG(), 'utf8')); } catch { return {}; } }
+function writeConfig(c) { fs.writeFileSync(CONFIG(), JSON.stringify(c, null, 2)); }
+
+async function pickSoundFont() {
+  const r = await dialog.showOpenDialog(win, {
+    title: 'Elegir banco de sonidos',
+    properties: ['openFile'],
+    filters: [{ name: 'SoundFont', extensions: ['sf2', 'sf3'] }]
+  });
+  if (r.canceled || !r.filePaths[0]) return null;
+  const p = r.filePaths[0];
+  try {
+    const f = readFile(p);
+    writeConfig({ ...readConfig(), soundFont: p });
+    return f;
+  } catch (e) { dialog.showErrorBox('TabLector', 'No se pudo leer el banco de sonidos:\n' + e.message); return null; }
+}
+function savedSoundFont() {
+  const p = readConfig().soundFont;
+  if (!p) return null;
+  try { return readFile(p); } catch { return null; }
+}
+
+async function showOpenDialog() {
+  const r = await dialog.showOpenDialog(win, {
+    title: 'Abrir tablatura',
+    properties: ['openFile'],
+    filters: [
+      { name: 'Tablaturas (.gp, .gp3-5, .gpx, MusicXML)', extensions: EXTS },
+      { name: 'Todos los archivos', extensions: ['*'] }
+    ]
+  });
+  if (!r.canceled && r.filePaths[0]) openPath(r.filePaths[0]);
+}
+
+function buildMenu() {
+  const send = (action) => () => win && win.webContents.send('menu', action);
+  Menu.setApplicationMenu(Menu.buildFromTemplate([
+    { label: 'Archivo', submenu: [
+      { label: 'Abrir…', accelerator: 'CmdOrCtrl+O', click: showOpenDialog },
+      { type: 'separator' },
+      { label: 'Salir', role: 'quit' }
+    ] },
+    { label: 'Reproducción', submenu: [
+      { label: 'Reproducir / Pausa', accelerator: 'Space', registerAccelerator: false, click: send('playPause') },
+      { label: 'Detener', accelerator: 'CmdOrCtrl+.', click: send('stop') }
+    ] },
+    { label: 'Tono', submenu: [
+      { label: 'Subir medio tono', accelerator: 'CmdOrCtrl+Up', click: send('toneUp') },
+      { label: 'Bajar medio tono', accelerator: 'CmdOrCtrl+Down', click: send('toneDown') },
+      { label: 'Tono original', accelerator: 'CmdOrCtrl+0', click: send('toneReset') }
+    ] },
+    { label: 'Ver', submenu: [
+      { label: 'Acercar', accelerator: 'CmdOrCtrl+=', click: send('zoomIn') },
+      { label: 'Alejar', accelerator: 'CmdOrCtrl+-', click: send('zoomOut') },
+      { type: 'separator' },
+      { label: 'Pantalla completa', role: 'togglefullscreen' },
+      { label: 'Herramientas de desarrollo', role: 'toggleDevTools' }
+    ] },
+    { label: 'Ayuda', submenu: [
+      { label: 'Sitio de alphaTab', click: () => shell.openExternal('https://alphatab.net') },
+      { label: 'Acerca de TabLector', click: () => dialog.showMessageBox(win, {
+        title: 'TabLector', message: 'TabLector ' + app.getVersion(),
+        detail: 'Lector y reproductor de tablaturas basado en alphaTab (MPL-2.0).\nNo está afiliado a Guitar Pro ni a Arobas Music.'
+      }) }
+    ] }
+  ]));
+}
+
+function createWindow() {
+  win = new BrowserWindow({
+    width: 1280, height: 860, minWidth: 720, minHeight: 480,
+    backgroundColor: '#16181d',
+    title: 'TabLector',
+    icon: path.join(__dirname, 'build', 'icon.png'),
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      sandbox: true,
+      nodeIntegration: false
+    }
+  });
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:/.test(url)) shell.openExternal(url);
+    return { action: 'deny' };
+  });
+  win.webContents.on('will-navigate', e => e.preventDefault());
+  win.loadURL('app://lector/index.html');
+}
+
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  // Si ya está abierta y se hace doble clic en otro archivo, se abre en la misma ventana.
+  app.on('second-instance', (_e, argv) => {
+    const f = fileFromArgs(argv);
+    if (f) openPath(f);
+    else if (win) { if (win.isMinimized()) win.restore(); win.focus(); }
+  });
+  app.on('open-file', (e, p) => { e.preventDefault(); openPath(p); }); // macOS
+
+  app.whenReady().then(() => {
+    protocol.handle('app', req => {
+      const rel = decodeURIComponent(new URL(req.url).pathname).replace(/^\/+/, '');
+      const full = path.normalize(path.join(WEB_DIR, rel));
+      if (!full.startsWith(WEB_DIR + path.sep)) return new Response('Prohibido', { status: 403 });
+      return net.fetch(pathToFileURL(full).toString());
+    });
+
+    ipcMain.handle('take-initial-file', () => { const f = pendingFile; pendingFile = null; return f; });
+    ipcMain.handle('open-dialog', showOpenDialog);
+    ipcMain.handle('pick-soundfont', pickSoundFont);
+    ipcMain.handle('saved-soundfont', savedSoundFont);
+
+    const f = fileFromArgs(process.argv);
+    if (f) openPath(f);
+
+    buildMenu();
+    createWindow();
+  });
+
+  app.on('window-all-closed', () => app.quit());
+}

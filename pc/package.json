@@ -1,0 +1,86 @@
+{
+  "name": "tablector",
+  "productName": "TabLector",
+  "version": "1.0.0",
+  "description": "TabLector: lector y reproductor de tablaturas para PC (alphaTab + Electron)",
+  "main": "main.js",
+  "private": true,
+  "license": "MPL-2.0",
+  "scripts": {
+    "prepare-web": "node scripts/prepare-web.js",
+    "start": "npm run prepare-web && electron .",
+    "dist": "npm run prepare-web && electron-builder --win",
+    "dist:portable": "npm run prepare-web && electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "@coderline/alphatab": "^1.9.0"
+  },
+  "build": {
+    "appId": "com.sebastianarevalo.tablector",
+    "productName": "TabLector",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "web/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "gp",
+          "gp3",
+          "gp4",
+          "gp5",
+          "gpx"
+        ],
+        "name": "Tablatura",
+        "description": "Tablatura (.gp)",
+        "role": "Viewer"
+      },
+      {
+        "ext": [
+          "musicxml",
+          "mxl"
+        ],
+        "name": "MusicXML",
+        "description": "Partitura MusicXML",
+        "role": "Viewer"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "TabLector",
+      "artifactName": "TabLector-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "TabLector-Portable-${version}.${ext}"
+    }
+  }
+}

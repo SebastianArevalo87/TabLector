@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TabLector</title>
+<script>
+  // En la versión PC (app://) alphaTab va incluido; en la web se usa el CDN.
+  window.AT_BASE = location.protocol === 'app:' ? 'alphatab/' : 'https://cdn.jsdelivr.net/npm/@coderline/alphatab@1/dist/';
+  document.write('<script src="' + AT_BASE + 'alphaTab.js"><\/script>');
+</script>
+<style>
+  :root { --bg:#16181d; --panel:#1f232b; --line:#2e333d; --txt:#e8eaee; --mut:#9aa1ad; --acc:#4f9cf7; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--txt); font:14px/1.4 system-ui, "Segoe UI", sans-serif; }
+  body { display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; gap:12px; padding:10px 14px; background:var(--panel); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:15px; margin:0 8px 0 0; font-weight:600; }
+  #info { color:var(--mut); flex:1; min-width:160px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  button, select, label.btn { background:#2a2f39; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; cursor:pointer; }
+  button:hover, label.btn:hover, select:hover { border-color:var(--acc); }
+  button:disabled { opacity:.4; cursor:default; }
+  button.on { background:var(--acc); border-color:var(--acc); color:#fff; }
+  #main { flex:1; display:flex; min-height:0; }
+  #tracks { width:210px; background:var(--panel); border-right:1px solid var(--line); overflow:auto; padding:8px; }
+  #tracks h2 { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--mut); margin:4px 4px 8px; }
+  .track { display:flex; align-items:center; gap:4px; padding:6px; border-radius:6px; cursor:pointer; }
+  .track:hover { background:#2a2f39; }
+  .track.sel { background:#25344a; }
+  .track { flex-wrap:wrap; }
+  .track .vol { flex-basis:100%; display:flex; align-items:center; gap:6px; font-size:11px; color:var(--mut); }
+  .track .vol input { flex:1; min-width:0; accent-color:var(--acc); }
+  .track .vol span { min-width:32px; text-align:right; font-variant-numeric:tabular-nums; }
+  .track .name { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .track button { padding:1px 6px; font-size:11px; }
+  #viewport { flex:1; overflow:auto; position:relative; background:#fff; }
+  #at { min-height:100%; }
+  #drop { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; color:#555; font-size:16px; pointer-events:none; }
+  body.dragging #viewport { outline:3px dashed var(--acc); outline-offset:-8px; }
+  footer { display:flex; align-items:center; gap:10px; padding:8px 14px; background:var(--panel); border-top:1px solid var(--line); flex-wrap:wrap; }
+  #time { font-variant-numeric:tabular-nums; color:var(--mut); min-width:96px; }
+  #prog { flex:1; min-width:60px; accent-color:var(--acc); }
+  #status { color:var(--mut); font-size:12px; }
+  .tono { display:flex; align-items:center; gap:4px; }
+  .tono span { min-width:88px; text-align:center; font-variant-numeric:tabular-nums; }
+  .tono span.mod { color:var(--acc); font-weight:600; }
+  #tWarn { color:#f0b44f; font-size:12px; }
+  .master { display:flex; align-items:center; gap:6px; }
+  .master input { width:90px; accent-color:var(--acc); }
+  .master span { min-width:36px; font-variant-numeric:tabular-nums; color:var(--mut); }
+  /* ecualizador */
+  footer { position:relative; }
+  #eqPanel { position:absolute; right:14px; bottom:calc(100% + 8px); background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; box-shadow:0 8px 24px rgba(0,0,0,.45); z-index:10; }
+  #eqPanel[hidden] { display:none; }
+  #eqPanel .head { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  #eqPanel .head b { flex:1; }
+  #eqBands { display:flex; gap:14px; }
+  .band { display:flex; flex-direction:column; align-items:center; gap:4px; width:52px; font-size:11px; color:var(--mut); }
+  .band input { writing-mode:vertical-lr; direction:rtl; height:120px; accent-color:var(--acc); }
+  .band .db { color:var(--txt); font-variant-numeric:tabular-nums; }
+  /* cursores de reproducción de alphaTab */
+  .at-cursor-bar { background:rgba(79,156,247,.12); }
+  .at-cursor-beat { background:var(--acc); width:3px; }
+  .at-highlight * { fill:var(--acc); stroke:var(--acc); }
+  .at-selection div { background:rgba(79,156,247,.2); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎸 TabLector</h1>
+  <label class="btn">Abrir archivo…<input type="file" id="file" accept=".gp,.gp3,.gp4,.gp5,.gpx,.musicxml,.xml,.mxl" hidden></label>
+  <span id="info">Arrastra un archivo .gp / .gp5 / .gpx aquí</span>
+  <select id="layout" title="Diseño">
+    <option value="page">Página</option>
+    <option value="horizontal">Horizontal</option>
+  </select>
+  <select id="stave" title="Qué mostrar">
+    <option value="default">Partitura + tab</option>
+    <option value="tab">Solo tablatura</option>
+    <option value="score">Solo partitura</option>
+  </select>
+  <select id="zoom" title="Zoom">
+    <option value="0.75">75%</option><option value="0.9">90%</option>
+    <option value="1" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option>
+  </select>
+  <div class="tono" title="Subir o bajar el tono de toda la canción (partitura, tablatura y sonido)">
+    <button id="tDown" title="Bajar medio tono">−</button>
+    <span id="tVal">Tono original</span>
+    <button id="tUp" title="Subir medio tono">+</button>
+    <button id="tReset" title="Volver al tono original" hidden>↺</button>
+  </div>
+  <span id="tWarn" hidden>⚠ Hay notas bajo el traste 0</span>
+</header>
+
+<div id="main">
+  <aside id="tracks"><h2>Pistas</h2><div id="trackList"></div></aside>
+  <div id="viewport">
+    <div id="at"></div>
+    <div id="drop">Cargando…</div>
+  </div>
+</div>
+
+<footer>
+  <button id="play" disabled>▶ Reproducir</button>
+  <button id="stop" disabled>■</button>
+  <span id="time">0:00 / 0:00</span>
+  <input type="range" id="prog" min="0" max="1000" value="0" disabled>
+  <label>Velocidad
+    <select id="speed">
+      <option value="0.25">25%</option><option value="0.5">50%</option><option value="0.75">75%</option>
+      <option value="1" selected>100%</option><option value="1.25">125%</option>
+    </select>
+  </label>
+  <label class="master" title="Volumen general (doble clic: 100 %)">🔊
+    <input type="range" id="master" min="0" max="150" step="5" value="100">
+    <span id="masterVal">100%</span>
+  </label>
+  <label title="Banco de sonidos con que se tocan los instrumentos">Sonido
+    <select id="sound">
+      <option value="sonivox">Básico (liviano)</option>
+      <option value="generaluser">GeneralUser GS (realista)</option>
+      <option value="custom">Cargar .sf2…</option>
+    </select>
+  </label>
+  <input type="file" id="sfFile" accept=".sf2,.sf3" hidden>
+  <button id="metro" title="Metrónomo">Metrónomo</button>
+  <button id="countin" title="Cuenta antes de empezar">Cuenta</button>
+  <button id="loop" title="Repetir (selecciona compases arrastrando sobre la partitura)">Repetir</button>
+  <button id="eqBtn" title="Ecualizador">EQ</button>
+  <div id="eqPanel" hidden>
+    <div class="head">
+      <b>Ecualizador</b>
+      <select id="eqPreset" title="Ajustes rápidos">
+        <option value="flat">Plano</option>
+        <option value="guitar">Guitarra al frente</option>
+        <option value="bass">Más graves</option>
+        <option value="bright">Más brillo</option>
+        <option value="warm">Cálido</option>
+        <option value="custom" hidden>Personalizado</option>
+      </select>
+      <button id="eqReset" title="Dejar todo en 0 dB">↺</button>
+    </div>
+    <div id="eqBands"></div>
+  </div>
+  <span id="status"></span>
+</footer>
+
+<script>
+const CDN = new URL(window.AT_BASE, location.href).href;
+const $ = id => document.getElementById(id);
+const viewport = $('viewport');
+
+// ---------- banco de sonidos ----------
+// GeneralUser GS solo viene incluido en la versión PC (pesa ~31 MB).
+const SOUNDS = { sonivox: CDN + 'soundfont/sonivox.sf2' };
+if (location.protocol === 'app:') SOUNDS.generaluser = CDN + 'soundfont/GeneralUser-GS.sf2';
+else $('sound').querySelector('[value=generaluser]').remove();
+let soundChoice = localStorage.getItem('sound') || (SOUNDS.generaluser ? 'generaluser' : 'sonivox');
+if (soundChoice !== 'custom' && !SOUNDS[soundChoice]) soundChoice = 'sonivox';
+if (soundChoice === 'custom' && !window.lectorPC) soundChoice = 'sonivox'; // en la web no se recuerda el archivo
+$('sound').value = soundChoice;
+
+// ---------- ecualizador ----------
+// alphaTab conecta su salida de audio (un AudioWorkletNode) directo a los
+// parlantes; aquí se intercepta esa conexión para pasarla por 5 filtros.
+const EQ_BANDS = [
+  { f: 80,    type: 'lowshelf',  label: 'Graves' },
+  { f: 250,   type: 'peaking',   label: 'Medios graves' },
+  { f: 1000,  type: 'peaking',   label: 'Medios' },
+  { f: 3500,  type: 'peaking',   label: 'Presencia' },
+  { f: 10000, type: 'highshelf', label: 'Agudos' }
+];
+const EQ_PRESETS = {
+  flat:   [0, 0, 0, 0, 0],
+  guitar: [-2, -1, 3, 4, 1],
+  bass:   [6, 3, 0, 0, 0],
+  bright: [0, -1, 0, 3, 6],
+  warm:   [3, 2, 0, -2, -4]
+};
+let eqGains = (() => { try { const g = JSON.parse(localStorage.getItem('eq')); if (Array.isArray(g) && g.length === 5) return g; } catch {} return EQ_PRESETS.flat.slice(); })();
+const eqChains = new WeakMap(); // un juego de filtros por AudioContext
+function eqChain(ctx) {
+  let chain = eqChains.get(ctx);
+  if (!chain) {
+    chain = EQ_BANDS.map((b, i) => {
+      const f = ctx.createBiquadFilter();
+      f.type = b.type; f.frequency.value = b.f; f.Q.value = 1; f.gain.value = eqGains[i];
+      return f;
+    });
+    for (let i = 0; i < chain.length - 1; i++) nativeConnect.call(chain[i], chain[i + 1]);
+    nativeConnect.call(chain[chain.length - 1], ctx.destination);
+    eqChains.set(ctx, chain);
+    eqContexts.push(new WeakRef(ctx));
+  }
+  return chain;
+}
+const eqContexts = [];
+const nativeConnect = AudioNode.prototype.connect;
+AudioNode.prototype.connect = function (dest, ...rest) {
+  if (typeof AudioWorkletNode !== 'undefined' && this instanceof AudioWorkletNode && dest instanceof AudioDestinationNode) {
+    nativeConnect.call(this, eqChain(this.context)[0]);
+    return dest;
+  }
+  return nativeConnect.call(this, dest, ...rest);
+};
+function applyEq() {
+  for (const ref of eqContexts) {
+    const ctx = ref.deref(); const chain = ctx && eqChains.get(ctx);
+    if (chain) chain.forEach((f, i) => f.gain.setTargetAtTime(eqGains[i], ctx.currentTime, 0.02));
+  }
+  localStorage.setItem('eq', JSON.stringify(eqGains));
+}
+
+const api = new alphaTab.AlphaTabApi($('at'), {
+  core: { fontDirectory: CDN + 'font/' },
+  display: { layoutMode: alphaTab.LayoutMode.Page, scale: 1 },
+  player: {
+    enablePlayer: true,
+    enableCursor: true,
+    enableUserInteraction: true,
+    soundFont: SOUNDS[soundChoice] || SOUNDS.sonivox,
+    scrollElement: viewport
+  }
+});
+
+let score = null, selected = 0;
+let transpose = 0, origPitch = [], minFret = 0;
+
+// ---------- carga ----------
+function loadBytes(buf, name) {
+  $('drop').textContent = 'Cargando ' + name + '…';
+  $('drop').style.display = 'flex';
+  api.settings.notation.transpositionPitches = []; // el archivo nuevo parte en su tono original
+  transpose = 0; updateTransposeUI();
+  try { api.load(new Uint8Array(buf)); }
+  catch (e) { showError(e); }
+}
+function showError(e) {
+  console.error(e);
+  $('drop').style.display = 'flex';
+  $('drop').textContent = 'No se pudo leer el archivo: ' + (e && e.message ? e.message : e);
+}
+api.error.on(showError);
+
+$('file').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.arrayBuffer().then(b => loadBytes(b, f.name));
+  e.target.value = '';
+});
+['dragenter','dragover'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); document.body.classList.add('dragging'); }));
+['dragleave','drop'].forEach(t => document.addEventListener(t, e => { e.preventDefault(); if (t === 'drop' || e.target === document.documentElement) document.body.classList.remove('dragging'); }));
+document.addEventListener('drop', e => {
+  const f = e.dataTransfer.files[0]; if (!f) return;
+  f.arrayBuffer().then(b => loadBytes(b, f.name));
+});
+
+// Compás de anacrusa: si el primer compás trae menos tiempos que su compás
+// (p. ej. 2 tiempos en un 4/4) y el archivo no lo marca, se trata como anacrusa
+// para que no suene un silencio extra antes del compás 2 (igual que Songsterr).
+function fixPickupBar(s) {
+  const mb = s.masterBars[0];
+  if (!mb || mb.isAnacrusis || s.masterBars.length < 2 || mb.isRepeatStart || mb.isRepeatEnd) return;
+  const full = mb.calculateDuration(false);
+  let used = 0;
+  for (const t of s.tracks) for (const st of t.staves) if (st.bars[0]) used = Math.max(used, st.bars[0].calculateDuration());
+  if (used <= 0 || used >= full) return;
+  mb.isAnacrusis = true;
+  mb.anacrusisOffset = full - used;
+  for (let i = 1; i < s.masterBars.length; i++) {
+    const prev = s.masterBars[i - 1];
+    s.masterBars[i].start = prev.start + prev.calculateDuration();
+  }
+}
+
+api.scoreLoaded.on(s => {
+  fixPickupBar(s);
+  score = s; selected = 0;
+  const parts = [s.title, s.artist].filter(Boolean);
+  $('info').textContent = (parts.join(' — ') || 'Sin título') + (s.tempo ? '  ·  ' + s.tempo + ' bpm' : '');
+  // transposición que trae el propio archivo (instrumentos transpositores) y traste más bajo
+  origPitch = s.tracks.map(t => -t.staves[0].transpositionPitch);
+  minFret = Infinity;
+  for (const t of s.tracks) for (const st of t.staves) if (st.isStringed && !st.isPercussion)
+    for (const b of st.bars) for (const v of b.voices) for (const be of v.beats) for (const n of be.notes) minFret = Math.min(minFret, n.fret);
+  if (minFret === Infinity) minFret = 0;
+  updateTransposeUI();
+  buildTracks();
+});
+api.renderStarted.on(() => { $('drop').style.display = 'flex'; $('drop').textContent = 'Dibujando…'; });
+api.renderFinished.on(() => { $('drop').style.display = 'none'; });
+
+// ---------- pistas ----------
+function buildTracks() {
+  const list = $('trackList'); list.innerHTML = '';
+  score.tracks.forEach((t, i) => {
+    const row = document.createElement('div');
+    row.className = 'track' + (i === selected ? ' sel' : '');
+    row.innerHTML = '<span class="name"></span><button data-k="m" title="Silenciar">M</button><button data-k="s" title="Solo">S</button>' +
+      '<label class="vol" title="Volumen de la pista">Vol <input type="range" min="0" max="200" step="5" value="100"><span>100%</span></label>';
+    const vol = row.querySelector('.vol input');
+    vol.addEventListener('click', ev => ev.stopPropagation());
+    row.querySelector('.vol').addEventListener('click', ev => ev.stopPropagation());
+    vol.addEventListener('input', () => {
+      api.changeTrackVolume([t], vol.value / 100);
+      vol.nextElementSibling.textContent = vol.value + '%';
+    });
+    vol.addEventListener('dblclick', () => { vol.value = 100; vol.dispatchEvent(new Event('input')); });
+    row.querySelector('.name').textContent = t.name || ('Pista ' + (i + 1));
+    row.title = t.name || '';
+    // reflejar si el archivo ya trae la pista silenciada o en solo
+    row.querySelector('[data-k=m]').classList.toggle('on', !!t.playbackInfo.isMute);
+    row.querySelector('[data-k=s]').classList.toggle('on', !!t.playbackInfo.isSolo);
+    row.addEventListener('click', ev => {
+      const k = ev.target.dataset && ev.target.dataset.k;
+      if (k === 'm') { t.playbackInfo.isMute = !t.playbackInfo.isMute; api.changeTrackMute([t], t.playbackInfo.isMute); ev.target.classList.toggle('on', t.playbackInfo.isMute); return; }
+      if (k === 's') { t.playbackInfo.isSolo = !t.playbackInfo.isSolo; api.changeTrackSolo([t], t.playbackInfo.isSolo); ev.target.classList.toggle('on', t.playbackInfo.isSolo); return; }
+      selected = i;
+      [...list.children].forEach((c, j) => c.classList.toggle('sel', j === i));
+      api.renderTracks([t]);
+    });
+    list.appendChild(row);
+  });
+}
+
+// ---------- vista ----------
+function applySettings() {
+  const st = api.settings;
+  st.display.layoutMode = $('layout').value === 'horizontal' ? alphaTab.LayoutMode.Horizontal : alphaTab.LayoutMode.Page;
+  st.display.staveProfile = { default: alphaTab.StaveProfile.Default, tab: alphaTab.StaveProfile.Tab, score: alphaTab.StaveProfile.Score }[$('stave').value];
+  st.display.scale = parseFloat($('zoom').value);
+  api.updateSettings();
+  api.render();
+}
+['layout','stave','zoom'].forEach(id => $(id).addEventListener('change', applySettings));
+
+// ---------- tono ----------
+function toneText(n) {
+  if (n === 0) return 'Tono original';
+  const a = Math.abs(n), whole = Math.floor(a / 2), half = a % 2;
+  const txt = (whole ? whole : '') + (half ? '½' : '');
+  return (n > 0 ? '+' : '−') + txt + (a > 2 ? ' tonos' : ' tono');
+}
+function updateTransposeUI() {
+  $('tVal').textContent = toneText(transpose);
+  $('tVal').classList.toggle('mod', transpose !== 0);
+  $('tReset').hidden = transpose === 0;
+  $('tWarn').hidden = !(score && minFret + transpose < 0);
+  $('tDown').disabled = transpose <= -12;
+  $('tUp').disabled = transpose >= 12;
+}
+function setTranspose(n) {
+  if (!score) return;
+  transpose = Math.max(-12, Math.min(12, n));
+  // la batería no se transpone (cambiaría los instrumentos)
+  api.settings.notation.transpositionPitches = score.tracks.map((t, i) => t.staves[0].isPercussion ? origPitch[i] : origPitch[i] + transpose);
+  api.updateSettings();
+  api.render();
+  api.loadMidiForScore();
+  updateTransposeUI();
+}
+$('tUp').onclick = () => setTranspose(transpose + 1);
+$('tDown').onclick = () => setTranspose(transpose - 1);
+$('tReset').onclick = () => setTranspose(0);
+
+// ---------- reproductor ----------
+const fmt = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+api.soundFontLoad.on(e => { $('status').textContent = 'Cargando sonidos ' + Math.round(e.loaded / e.total * 100) + '%'; });
+api.playerReady.on(() => {
+  $('status').textContent = '';
+  ['play','stop','prog'].forEach(id => $(id).disabled = false);
+});
+api.playerStateChanged.on(e => {
+  const playing = e.state === alphaTab.synth.PlayerState.Playing;
+  $('play').textContent = playing ? '❚❚ Pausa' : '▶ Reproducir';
+  $('play').classList.toggle('on', playing);
+});
+let endTime = 0, seeking = false;
+api.playerPositionChanged.on(e => {
+  endTime = e.endTime;
+  $('time').textContent = fmt(e.currentTime) + ' / ' + fmt(e.endTime);
+  if (!seeking && e.endTime > 0) $('prog').value = Math.round(e.currentTime / e.endTime * 1000);
+});
+$('prog').addEventListener('input', () => { seeking = true; });
+$('prog').addEventListener('change', () => { api.timePosition = $('prog').value / 1000 * endTime; seeking = false; });
+
+$('play').onclick = () => api.playPause();
+$('stop').onclick = () => api.stop();
+$('speed').onchange = e => { api.playbackSpeed = parseFloat(e.target.value); };
+const toggle = (id, fn) => $(id).onclick = () => { const on = !$(id).classList.contains('on'); $(id).classList.toggle('on', on); fn(on); };
+toggle('metro', on => api.metronomeVolume = on ? 1 : 0);
+toggle('countin', on => api.countInVolume = on ? 1 : 0);
+toggle('loop', on => api.isLooping = on);
+
+document.addEventListener('keydown', e => {
+  if (!window.lectorPC && e.ctrlKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); setTranspose(transpose + (e.key === 'ArrowUp' ? 1 : -1)); }
+});
+// Barra espaciadora: SIEMPRE reproduce / pausa, aunque haya un botón, lista o
+// barra seleccionada (se captura antes de que llegue al elemento con el foco).
+window.addEventListener('keydown', e => {
+  if (e.code !== 'Space' || e.ctrlKey || e.altKey || e.metaKey) return;
+  e.preventDefault(); e.stopPropagation();
+  if (e.repeat) return;
+  if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+  if (!$('play').disabled) api.playPause();
+}, true);
+// evita que el espacio "presione" el botón que tenía el foco al soltar la tecla
+window.addEventListener('keyup', e => { if (e.code === 'Space') { e.preventDefault(); e.stopPropagation(); } }, true);
+
+// ---------- cambiar banco de sonidos ----------
+function useSoundFont(data, label) {
+  api.stop();
+  $('play').disabled = true;
+  $('status').textContent = 'Cargando sonidos…';
+  api.loadSoundFont(data, false);
+  if (label) {
+    const opt = $('sound').querySelector('[value=custom]');
+    opt.textContent = 'Propio: ' + label;
+  }
+}
+let prevSound = $('sound').value;
+$('sound').addEventListener('change', async () => {
+  const v = $('sound').value;
+  if (v === 'custom') {
+    if (window.lectorPC) {
+      const f = await window.lectorPC.pickSoundFont();
+      if (!f) { $('sound').value = prevSound; return; }
+      useSoundFont(f.data, f.name);
+    } else {
+      $('sound').value = prevSound;
+      $('sfFile').click();
+      return;
+    }
+  } else {
+    useSoundFont(SOUNDS[v]);
+  }
+  prevSound = $('sound').value;
+  localStorage.setItem('sound', prevSound);
+});
+$('sfFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  e.target.value = '';
+  f.arrayBuffer().then(b => {
+    useSoundFont(new Uint8Array(b), f.name);
+    $('sound').value = prevSound = 'custom';
+  });
+});
+
+// ---------- volumen general ----------
+function setMaster(v) {
+  v = Math.max(0, Math.min(150, Math.round(v)));
+  $('master').value = v; $('masterVal').textContent = v + '%';
+  api.masterVolume = v / 100;
+  localStorage.setItem('master', v);
+}
+$('master').addEventListener('input', () => setMaster(Number($('master').value)));
+$('master').addEventListener('dblclick', () => setMaster(100));
+setMaster(Number(localStorage.getItem('master') ?? 100));
+
+// ---------- panel del ecualizador ----------
+function eqPresetName() {
+  for (const [k, v] of Object.entries(EQ_PRESETS)) if (v.every((g, i) => g === eqGains[i])) return k;
+  return 'custom';
+}
+function drawEq() {
+  const box = $('eqBands'); box.innerHTML = '';
+  EQ_BANDS.forEach((b, i) => {
+    const el = document.createElement('label');
+    el.className = 'band';
+    el.title = b.label + ' (' + (b.f >= 1000 ? b.f / 1000 + ' kHz' : b.f + ' Hz') + ') — doble clic: 0 dB';
+    el.innerHTML = '<span class="db"></span><input type="range" min="-12" max="12" step="1"><span></span>';
+    const inp = el.querySelector('input'), db = el.querySelector('.db');
+    el.lastChild.textContent = b.label;
+    const show = () => { db.textContent = (eqGains[i] > 0 ? '+' : '') + eqGains[i] + ' dB'; };
+    inp.value = eqGains[i]; show();
+    inp.addEventListener('input', () => { eqGains[i] = Number(inp.value); show(); applyEq(); $('eqPreset').value = eqPresetName(); });
+    inp.addEventListener('dblclick', () => { inp.value = 0; inp.dispatchEvent(new Event('input')); });
+    box.appendChild(el);
+  });
+  $('eqPreset').value = eqPresetName();
+  $('eqBtn').classList.toggle('on', eqGains.some(g => g !== 0));
+}
+$('eqPreset').addEventListener('change', () => {
+  const p = EQ_PRESETS[$('eqPreset').value]; if (!p) return;
+  eqGains = p.slice(); applyEq(); drawEq();
+});
+$('eqReset').onclick = () => { eqGains = EQ_PRESETS.flat.slice(); applyEq(); drawEq(); };
+$('eqBtn').onclick = e => { e.stopPropagation(); $('eqPanel').hidden = !$('eqPanel').hidden; };
+$('eqPanel').addEventListener('click', e => e.stopPropagation());
+$('eqPanel').addEventListener('input', () => $('eqBtn').classList.toggle('on', eqGains.some(g => g !== 0)));
+document.addEventListener('click', () => { $('eqPanel').hidden = true; });
+drawEq();
+
+// ---------- versión PC (Electron) ----------
+const PC = window.lectorPC;
+if (PC) {
+  PC.onOpenFile(f => loadBytes(f.data, f.name));
+  if (soundChoice === 'custom') PC.savedSoundFont().then(f => {
+    if (f) useSoundFont(f.data, f.name);
+    else { $('sound').value = prevSound = 'sonivox'; localStorage.setItem('sound', 'sonivox'); }
+  });
+  PC.onMenu(action => {
+    const z = $('zoom');
+    if (action === 'playPause' && !$('play').disabled) api.playPause();
+    if (action === 'stop') api.stop();
+    if (action === 'zoomIn' && z.selectedIndex < z.options.length - 1) { z.selectedIndex++; applySettings(); }
+    if (action === 'zoomOut' && z.selectedIndex > 0) { z.selectedIndex--; applySettings(); }
+    if (action === 'toneUp') setTranspose(transpose + 1);
+    if (action === 'toneDown') setTranspose(transpose - 1);
+    if (action === 'toneReset') setTranspose(0);
+  });
+  // El botón "Abrir archivo…" usa el diálogo nativo de Windows
+  document.querySelector('label.btn').addEventListener('click', e => { e.preventDefault(); PC.openDialog(); });
+}
+
+// ---------- inicio: archivo con que se abrió la app, o mensaje ----------
+// (Antes se cargaba una canción de ejemplo, pero dejaba el sintetizador en un
+// estado en que la siguiente canción no sonaba durante los primeros segundos.)
+(PC ? PC.takeInitialFile() : Promise.resolve(null)).then(f => {
+  if (f) loadBytes(f.data, f.name);
+  else $('drop').textContent = PC
+    ? 'Abre una tablatura (.gp, .gp5, .gpx, MusicXML…) con «Abrir archivo…» (Ctrl+O) o arrástrala aquí'
+    : 'Abre una tablatura (.gp, .gp5, .gpx, MusicXML…) con «Abrir archivo…» o arrástrala aquí';
+});
+</script>
+</body>
+</html>
