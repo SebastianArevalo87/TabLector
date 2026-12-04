@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://sebastianarevalo87.github.io/TabLector/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sebastianarevalo87.github.io/TabLector/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sebastianarevalo87.github.io/TabLector/en/"/>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://sebastianarevalo87.github.io/TabLector/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sebastianarevalo87.github.io/TabLector/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sebastianarevalo87.github.io/TabLector/en/"/>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sebastianarevalo87.github.io/TabLector/app/</loc>
+    <priority>0.8</priority>
+  </url>
+</urlset>

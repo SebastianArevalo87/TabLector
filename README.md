@@ -2,6 +2,8 @@
 
 Lector y reproductor de **tablaturas** para PC: abre tus archivos `.gp`, `.gp5`, `.gpx` o MusicXML, los dibuja (partitura + tablatura) y los reproduce con sonido, con un cursor que sigue las notas. Pensado para practicar: cambia la velocidad, el tono, repite tramos y equilibra los instrumentos.
 
+🌐 **Sitio web:** https://sebastianarevalo87.github.io/TabLector/ · **[Usar en el navegador](https://sebastianarevalo87.github.io/TabLector/app/)** sin instalar nada.
+
 ## Descargar (Windows)
 
 Entra a **[Releases](https://github.com/SebastianArevalo87/TabLector/releases/latest)** y descarga uno de estos archivos:
@@ -84,7 +86,9 @@ pc/                       # versión PC (Electron)
   preload.js              # puente entre la ventana y Electron
   scripts/prepare-web.js  # copia index.html, alphaTab y los sonidos a pc/web/
   build/icon.png          # ícono de la app
-.github/workflows/        # compilación y publicación automática
+site/                     # sitio web (GitHub Pages): portada en español e inglés
+  scripts/build-app.js    # copia index.html a site/app/ (versión web)
+.github/workflows/        # compilación de los .exe y publicación del sitio
 ```
 
 ## Licencias y avisos

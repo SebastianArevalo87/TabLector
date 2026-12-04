@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TabLector — Lector y reproductor de tablaturas gratis (.gp, .gp5, .gpx)</title>
+<meta name="description" content="Abre y escucha tablaturas .gp, .gp3, .gp4, .gp5, .gpx y MusicXML gratis. Cambia la velocidad y el tono, repite tramos y equilibra los instrumentos. Para Windows o en el navegador, sin anuncios.">
+<link rel="canonical" href="https://sebastianarevalo87.github.io/TabLector/">
+<link rel="alternate" hreflang="es" href="https://sebastianarevalo87.github.io/TabLector/">
+<link rel="alternate" hreflang="en" href="https://sebastianarevalo87.github.io/TabLector/en/">
+<link rel="alternate" hreflang="x-default" href="https://sebastianarevalo87.github.io/TabLector/en/">
+<link rel="icon" type="image/png" href="img/icono-64.png">
+<meta name="theme-color" content="#16181d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TabLector">
+<meta property="og:title" content="TabLector — Lector y reproductor de tablaturas gratis">
+<meta property="og:description" content="Abre y escucha tablaturas .gp, .gp5, .gpx y MusicXML. Cambia velocidad y tono, repite tramos. Gratis, para Windows o en el navegador.">
+<meta property="og:url" content="https://sebastianarevalo87.github.io/TabLector/">
+<meta property="og:image" content="https://sebastianarevalo87.github.io/TabLector/img/og.png">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilos.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TabLector",
+  "description": "Lector y reproductor gratuito de tablaturas .gp, .gp3, .gp4, .gp5, .gpx y MusicXML, con control de velocidad, tono, repetición de tramos, volumen por pista y ecualizador.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows, navegador web",
+  "url": "https://sebastianarevalo87.github.io/TabLector/",
+  "downloadUrl": "https://github.com/SebastianArevalo87/TabLector/releases/latest",
+  "image": "https://sebastianarevalo87.github.io/TabLector/img/captura-principal.png",
+  "inLanguage": "es",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Sebastián Arévalo" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "¿Cómo abro un archivo .gp5 o .gpx sin Guitar Pro?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Descarga TabLector (gratis) y abre el archivo con «Abrir archivo…», arrastrándolo a la ventana o con doble clic si usaste el instalador. También puedes abrirlo directo en el navegador desde la versión web, sin instalar nada." } },
+    { "@type": "Question", "name": "¿Qué formatos de tablatura abre TabLector?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Archivos .gp (Guitar Pro 7 y 8), .gp3, .gp4, .gp5, .gpx (Guitar Pro 6) y MusicXML (.musicxml, .xml, .mxl)." } },
+    { "@type": "Question", "name": "¿TabLector es gratis?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sí. Es gratis, sin anuncios y sin registro. Es un proyecto de código abierto; si te sirve, puedes apoyarlo con una donación voluntaria." } },
+    { "@type": "Question", "name": "¿Puedo cambiar el tono o la velocidad de una tablatura?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sí. Puedes subir o bajar el tono de toda la canción de a medio tono (se actualizan la partitura, los trastes y el sonido) y cambiar la velocidad de 25 % a 125 % sin cambiar el tono." } },
+    { "@type": "Question", "name": "¿Funciona en Mac o Linux?",
+      "acceptedAnswer": { "@type": "Answer", "text": "La aplicación de escritorio es para Windows. En Mac, Linux o cualquier otro equipo puedes usar la versión web en un navegador moderno como Chrome, Edge o Firefox." } },
+    { "@type": "Question", "name": "¿Necesita internet?",
+      "acceptedAnswer": { "@type": "Answer", "text": "La versión para Windows funciona sin internet: trae todo incluido, también los sonidos. La versión web necesita conexión para cargarse." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icono-64.png" alt="" width="32" height="32">TabLector</a>
+    <nav>
+      <a class="opt" href="#funciones">Funciones</a>
+      <a class="opt" href="#preguntas">Preguntas</a>
+      <a href="app/">Usar en el navegador</a>
+      <a href="en/" hreflang="en" lang="en" title="English">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Lector y reproductor de <span>tablaturas</span> gratis</h1>
+      <p class="lead">Abre archivos <b>.gp, .gp5, .gpx</b> y <b>MusicXML</b>, escúchalos con un cursor que sigue las notas y practica a tu ritmo: cambia la velocidad y el tono, repite tramos y equilibra los instrumentos.</p>
+      <div class="cta">
+        <a class="btn primary" id="dlSetup" href="https://github.com/SebastianArevalo87/TabLector/releases/latest">⬇ Descargar para Windows <small id="dlVer"></small></a>
+        <a class="btn" href="app/">▶ Usar en el navegador</a>
+      </div>
+      <p class="under">¿Sin permisos para instalar? <a id="dlPortable" href="https://github.com/SebastianArevalo87/TabLector/releases/latest">Descarga la versión portable</a> · <a href="https://github.com/SebastianArevalo87/TabLector">Código en GitHub</a></p>
+      <div class="badges"><span>Gratis</span><span>Sin anuncios</span><span>Sin registro</span><span>Funciona sin internet</span><span>Código abierto</span></div>
+      <img class="shot" src="img/captura-principal.png" width="1280" height="760" alt="TabLector mostrando partitura y tablatura de guitarra y bajo, con la lista de pistas, el control de tono y el reproductor">
+    </div>
+  </div>
+
+  <section id="funciones">
+    <div class="wrap">
+      <h2>Todo lo que necesitas para practicar</h2>
+      <p class="sub">Pensado para aprender canciones: escucha cómo suena cada parte y tócala a tu velocidad.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">📂</div><h3>Abre tus tablaturas</h3><p>.gp, .gp3, .gp4, .gp5, .gpx y MusicXML. Arrástralas a la ventana o ábrelas con doble clic.</p></div>
+        <div class="card"><div class="ico">🎧</div><h3>Escucha con cursor</h3><p>Reproduce la canción con sonido realista y un cursor que sigue cada nota en la partitura y la tab.</p></div>
+        <div class="card"><div class="ico">🐢</div><h3>Velocidad</h3><p>Baja a 25 %, 50 % o 75 % para aprender pasajes difíciles, sin cambiar el tono.</p></div>
+        <div class="card"><div class="ico">🎚️</div><h3>Cambia el tono</h3><p>Sube o baja toda la canción de a medio tono: se actualizan la partitura, los trastes y el sonido.</p></div>
+        <div class="card"><div class="ico">🔁</div><h3>Repite tramos</h3><p>Selecciona unos compases y repítelos en bucle, con metrónomo y cuenta de entrada.</p></div>
+        <div class="card"><div class="ico">🎛️</div><h3>Mezcla a tu gusto</h3><p>Volumen, silencio y solo para cada pista, volumen general y ecualizador de 5 bandas.</p></div>
+        <div class="card"><div class="ico">🎸</div><h3>Sonidos realistas</h3><p>La versión para Windows incluye el banco GeneralUser GS, y en ambas versiones puedes cargar cualquier SoundFont (.sf2).</p></div>
+        <div class="card"><div class="ico">👀</div><h3>Vista flexible</h3><p>Partitura y tab, solo tab o solo partitura; vista de página u horizontal, y zoom.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap split">
+      <div>
+        <h2>Haz que la guitarra se escuche</h2>
+        <p class="sub">Muchas tablaturas traen todos los instrumentos al mismo volumen. Con TabLector ajustas la mezcla en segundos.</p>
+        <ul>
+          <li>Ecualizador con ajustes rápidos: <i>Guitarra al frente</i>, <i>Más graves</i>, <i>Más brillo</i>…</li>
+          <li>Volumen propio para cada pista.</li>
+          <li>Tu configuración se guarda para la próxima vez.</li>
+        </ul>
+      </div>
+      <img class="shot" src="img/captura-ecualizador.png" width="1280" height="760" loading="lazy" alt="Ecualizador de 5 bandas de TabLector con el ajuste Guitarra al frente">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Cómo empezar</h2>
+      <p class="sub">En menos de un minuto estás escuchando tu tablatura.</p>
+      <div class="steps">
+        <div><b>Descarga</b>El instalador o la versión portable para Windows. O usa la versión web.</div>
+        <div><b>Abre tu archivo</b>Con «Abrir archivo…» (Ctrl+O), arrastrándolo o con doble clic.</div>
+        <div><b>Practica</b>Barra espaciadora para reproducir; ajusta velocidad, tono y mezcla.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas" class="alt">
+    <div class="wrap">
+      <h2>Preguntas frecuentes</h2>
+      <p class="sub">&nbsp;</p>
+      <div class="faq">
+        <details open><summary>¿Cómo abro un archivo .gp5 o .gpx sin Guitar Pro?</summary><p>Descarga TabLector (gratis) y abre el archivo con «Abrir archivo…», arrastrándolo a la ventana o con doble clic si usaste el instalador. También puedes abrirlo directo en el <a href="app/">navegador</a>, sin instalar nada.</p></details>
+        <details><summary>¿Qué formatos de tablatura abre?</summary><p>Archivos .gp (Guitar Pro 7 y 8), .gp3, .gp4, .gp5, .gpx (Guitar Pro 6) y MusicXML (.musicxml, .xml, .mxl).</p></details>
+        <details><summary>¿Es gratis?</summary><p>Sí: gratis, sin anuncios y sin registro. Es de código abierto; si te sirve, puedes <a href="#apoyar">apoyarlo</a> con una donación voluntaria.</p></details>
+        <details><summary>¿Puedo cambiar el tono o la velocidad?</summary><p>Sí. Sube o baja el tono de toda la canción de a medio tono (se actualizan la partitura, los trastes y el sonido) y cambia la velocidad de 25 % a 125 % sin alterar el tono.</p></details>
+        <details><summary>¿Funciona en Mac o Linux?</summary><p>La aplicación de escritorio es para Windows. En Mac, Linux o cualquier otro equipo puedes usar la <a href="app/">versión web</a> en Chrome, Edge o Firefox.</p></details>
+        <details><summary>¿Necesita internet?</summary><p>La versión para Windows funciona sin internet: trae todo incluido, también los sonidos. La versión web necesita conexión para cargarse.</p></details>
+        <details><summary>Windows dice «Windows protegió su PC». ¿Es seguro?</summary><p>Aparece porque el instalador no tiene una firma digital de pago, algo común en programas gratuitos. Pulsa <b>Más información → Ejecutar de todas formas</b>. El código es abierto y lo puedes revisar en <a href="https://github.com/SebastianArevalo87/TabLector">GitHub</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="apoyar" class="love">
+    <div class="wrap">
+      <h2>❤ Apoya TabLector</h2>
+      <p class="sub">TabLector es gratis y lo seguirá siendo. Si te ayuda a practicar, puedes apoyar su desarrollo con una donación.</p>
+      <a class="btn mp" href="https://link.mercadopago.cl/se1sd0ce" rel="noopener">Donar con Mercado Pago</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>TabLector es un proyecto independiente y de código abierto, construido con <a href="https://alphatab.net">alphaTab</a>. Guitar Pro es una marca registrada de Arobas Music; TabLector solo abre ese formato de archivo y no está afiliado ni respaldado por Arobas Music.</p>
+    <p><a href="https://github.com/SebastianArevalo87/TabLector">GitHub</a> · <a href="en/" hreflang="en">English</a></p>
+  </div>
+</footer>
+
+<script>
+// Enlaces directos a los .exe de la última versión publicada (si falla, quedan los de "Releases").
+fetch('https://api.github.com/repos/SebastianArevalo87/TabLector/releases/latest')
+  .then(r => r.ok ? r.json() : null)
+  .then(rel => {
+    if (!rel || !rel.assets) return;
+    const find = re => rel.assets.find(a => re.test(a.name));
+    const setup = find(/Setup.*\.exe$/i), portable = find(/Portable.*\.exe$/i);
+    if (setup) document.getElementById('dlSetup').href = setup.browser_download_url;
+    if (portable) document.getElementById('dlPortable').href = portable.browser_download_url;
+    if (rel.tag_name) document.getElementById('dlVer').textContent = rel.tag_name;
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
