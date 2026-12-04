@@ -15,6 +15,14 @@ No necesita internet: todo (incluidos los sonidos) va dentro del programa.
 
 > Windows puede mostrar el aviso de SmartScreen ("Windows protegió su PC") porque el ejecutable no está firmado. Pulsa **Más información → Ejecutar de todas formas**.
 
+## ❤ Apoya el proyecto
+
+TabLector es gratis y lo seguirá siendo. Si te sirve para practicar y quieres apoyar su desarrollo, puedes hacer una donación:
+
+[![Donar con Mercado Pago](https://img.shields.io/badge/Donar-Mercado%20Pago-00B1EA?style=for-the-badge)](https://link.mercadopago.cl/se1sd0ce)
+
+¡Gracias! 🎸
+
 ## Funciones
 
 - Abre tablaturas **.gp, .gp3, .gp4, .gp5, .gpx** y **MusicXML** (.musicxml, .xml, .mxl): con **Abrir archivo… (Ctrl+O)**, arrastrándolas a la ventana o con doble clic en el archivo.

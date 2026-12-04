@@ -5,6 +5,7 @@ const fs = require('fs');
 const { pathToFileURL } = require('url');
 
 const WEB_DIR = path.join(__dirname, 'web');
+const DONATE_URL = 'https://link.mercadopago.cl/se1sd0ce';
 const EXTS = ['gp', 'gp3', 'gp4', 'gp5', 'gpx', 'musicxml', 'xml', 'mxl'];
 
 // Esquema propio app:// para que alphaTab pueda usar workers y descargar
@@ -103,11 +104,14 @@ function buildMenu() {
       { label: 'Herramientas de desarrollo', role: 'toggleDevTools' }
     ] },
     { label: 'Ayuda', submenu: [
+      { label: '❤ Apoyar TabLector…', click: () => shell.openExternal(DONATE_URL) },
+      { type: 'separator' },
       { label: 'Sitio de alphaTab', click: () => shell.openExternal('https://alphatab.net') },
       { label: 'Acerca de TabLector', click: () => dialog.showMessageBox(win, {
+        buttons: ['Cerrar', '❤ Apoyar el proyecto'], defaultId: 0, cancelId: 0,
         title: 'TabLector', message: 'TabLector ' + app.getVersion(),
-        detail: 'Lector y reproductor de tablaturas basado en alphaTab (MPL-2.0).\nNo está afiliado a Guitar Pro ni a Arobas Music.'
-      }) }
+        detail: 'Lector y reproductor de tablaturas basado en alphaTab (MPL-2.0).\nNo está afiliado a Guitar Pro ni a Arobas Music.\n\nTabLector es gratis. Si te sirve, puedes apoyar su desarrollo con una donación.'
+      }).then(r => { if (r.response === 1) shell.openExternal(DONATE_URL); }) }
     ] }
   ]));
 }
