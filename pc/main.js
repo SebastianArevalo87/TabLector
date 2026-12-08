@@ -85,6 +85,11 @@ function buildMenu() {
     { label: 'Archivo', submenu: [
       { label: 'Abrir…', accelerator: 'CmdOrCtrl+O', click: showOpenDialog },
       { type: 'separator' },
+      { label: 'Imprimir o guardar como PDF…', accelerator: 'CmdOrCtrl+P', registerAccelerator: false, click: send('print') },
+      { label: 'Descargar MIDI…', click: send('midi') },
+      { label: 'Exportar audio (WAV)…', click: send('wav') },
+      { label: 'Guardar como archivo .gp…', click: send('gp') },
+      { type: 'separator' },
       { label: 'Salir', role: 'quit' }
     ] },
     { label: 'Reproducción', submenu: [
@@ -134,6 +139,8 @@ function createWindow() {
     }
   });
   win.webContents.setWindowOpenHandler(({ url }) => {
+    // ventana en blanco que alphaTab usa para imprimir
+    if (url === '' || url === 'about:blank') return { action: 'allow', overrideBrowserWindowOptions: { width: 900, height: 700, autoHideMenuBar: true } };
     if (/^https?:/.test(url)) shell.openExternal(url);
     return { action: 'deny' };
   });
