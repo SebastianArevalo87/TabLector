@@ -9,5 +9,10 @@ contextBridge.exposeInMainWorld('lectorPC', {
   pickSoundFont: () => ipcRenderer.invoke('pick-soundfont'),
   savedSoundFont: () => ipcRenderer.invoke('saved-soundfont'),
   onOpenFile: cb => ipcRenderer.on('open-file', (_e, f) => cb(f)),
-  onMenu: cb => ipcRenderer.on('menu', (_e, action) => cb(action))
+  onMenu: cb => ipcRenderer.on('menu', (_e, action) => cb(action)),
+  // Actualizaciones desde GitHub Releases
+  checkUpdates: () => ipcRenderer.invoke('update-check'),
+  downloadUpdate: () => ipcRenderer.invoke('update-download'),
+  installUpdate: () => ipcRenderer.invoke('update-install'),
+  onUpdate: cb => ipcRenderer.on('update', (_e, s) => cb(s))
 });

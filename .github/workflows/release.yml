@@ -54,5 +54,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           name: TabLector ${{ github.ref_name }}
-          files: pc/dist/*.exe
+          # latest.yml y .blockmap los usa la app instalada para actualizarse sola
+          files: |
+            pc/dist/*.exe
+            pc/dist/latest.yml
+            pc/dist/*.blockmap
           generate_release_notes: true

@@ -6,6 +6,12 @@ const { pathToFileURL } = require('url');
 
 const WEB_DIR = path.join(__dirname, 'web');
 const DONATE_URL = 'https://link.mercadopago.cl/se1sd0ce';
+const RELEASES_URL = 'https://github.com/SebastianArevalo87/TabLector/releases/latest';
+const RELEASES_API = 'https://api.github.com/repos/SebastianArevalo87/TabLector/releases/latest';
+// La versión portable (un solo .exe) no se puede actualizar sola: solo avisa.
+const IS_PORTABLE = !!process.env.PORTABLE_EXECUTABLE_DIR;
+let autoUpdater = null;
+try { ({ autoUpdater } = require('electron-updater')); } catch { /* sin electron-updater: solo aviso */ }
 const EXTS = ['gp', 'gp3', 'gp4', 'gp5', 'gpx', 'musicxml', 'xml', 'mxl'];
 
 // Esquema propio app:// para que alphaTab pueda usar workers y descargar
@@ -79,6 +85,40 @@ async function showOpenDialog() {
   if (!r.canceled && r.filePaths[0]) openPath(r.filePaths[0]);
 }
 
+// ---------- actualizaciones (GitHub Releases) ----------
+function sendUpdate(state) { if (win) win.webContents.send('update', state); }
+function isNewer(a, b) {
+  const pa = String(a).split('.').map(n => parseInt(n, 10) || 0), pb = String(b).split('.').map(n => parseInt(n, 10) || 0);
+  for (let i = 0; i < 3; i++) { if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0); }
+  return false;
+}
+if (autoUpdater) {
+  autoUpdater.autoDownload = false;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.on('update-available', i => sendUpdate({ status: 'available', version: i.version, portable: false }));
+  autoUpdater.on('update-not-available', () => sendUpdate({ status: 'none', version: app.getVersion() }));
+  autoUpdater.on('download-progress', p => sendUpdate({ status: 'downloading', percent: Math.round(p.percent) }));
+  autoUpdater.on('update-downloaded', i => sendUpdate({ status: 'ready', version: i.version }));
+  autoUpdater.on('error', e => sendUpdate({ status: 'error', message: String((e && e.message) || e).split('\n')[0] }));
+}
+async function checkUpdates() {
+  if (!app.isPackaged) return sendUpdate({ status: 'dev' });
+  if (IS_PORTABLE || !autoUpdater) {
+    try {
+      const r = await net.fetch(RELEASES_API, { headers: { 'User-Agent': 'TabLector', Accept: 'application/vnd.github+json' } });
+      if (!r.ok) throw new Error('GitHub respondió ' + r.status);
+      const v = String((await r.json()).tag_name || '').replace(/^v/, '');
+      sendUpdate(isNewer(v, app.getVersion()) ? { status: 'available', version: v, portable: true } : { status: 'none', version: app.getVersion() });
+    } catch (e) { sendUpdate({ status: 'error', message: e.message }); }
+    return;
+  }
+  try { await autoUpdater.checkForUpdates(); } catch (e) { sendUpdate({ status: 'error', message: String(e.message || e).split('\n')[0] }); }
+}
+async function downloadUpdate() {
+  if (IS_PORTABLE || !autoUpdater) { shell.openExternal(RELEASES_URL); return; }
+  try { await autoUpdater.downloadUpdate(); } catch (e) { sendUpdate({ status: 'error', message: String(e.message || e).split('\n')[0] }); }
+}
+
 function buildMenu() {
   const send = (action) => () => win && win.webContents.send('menu', action);
   Menu.setApplicationMenu(Menu.buildFromTemplate([
@@ -111,6 +151,7 @@ function buildMenu() {
       { label: 'Herramientas de desarrollo', role: 'toggleDevTools' }
     ] },
     { label: 'Ayuda', submenu: [
+      { label: 'Buscar actualizaciones…', click: send('checkUpdates') },
       { label: 'Atajos de teclado', accelerator: 'F1', registerAccelerator: false, click: send('help') },
       { type: 'separator' },
       { label: '❤ Apoyar TabLector…', click: () => shell.openExternal(DONATE_URL) },
@@ -171,6 +212,9 @@ if (!app.requestSingleInstanceLock()) {
     ipcMain.handle('open-dialog', showOpenDialog);
     ipcMain.handle('pick-soundfont', pickSoundFont);
     ipcMain.handle('saved-soundfont', savedSoundFont);
+    ipcMain.handle('update-check', checkUpdates);
+    ipcMain.handle('update-download', downloadUpdate);
+    ipcMain.handle('update-install', () => { if (autoUpdater) autoUpdater.quitAndInstall(); });
 
     const f = fileFromArgs(process.argv);
     if (f) openPath(f);

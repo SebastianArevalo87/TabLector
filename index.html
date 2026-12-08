@@ -125,6 +125,16 @@
   #fret { display:block; width:100%; height:auto; max-height:210px; }
   #fret text { font-family:system-ui, "Segoe UI", sans-serif; }
 
+  /* aviso de actualización */
+  #updBar { display:flex; align-items:center; gap:10px; padding:7px 14px; background:linear-gradient(90deg,#1d3557,#1b2a40); border-bottom:1px solid #2d4a72; font-size:13px; }
+  #updBar[hidden] { display:none; }
+  #updMsg { flex:1; }
+  #updBtns { display:flex; gap:6px; }
+  #updBtns button { padding:4px 12px; font-size:12.5px; }
+  #updBtns button.main { background:var(--acc); border-color:var(--acc); color:#fff; }
+  #updClose { background:transparent; border-color:transparent; padding:2px 8px; }
+  #updBtn { position:relative; }
+  #updBtn.has::after { content:""; position:absolute; top:6px; right:6px; width:8px; height:8px; border-radius:50%; background:#5fcf8a; box-shadow:0 0 0 2px #15181f; }
   /* ventanas emergentes */
   #bar2 { position:relative; z-index:4999; }
   .pop { position:absolute; right:12px; top:calc(100% + 6px); background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; box-shadow:0 12px 32px rgba(0,0,0,.55); z-index:30; }
@@ -212,6 +222,7 @@
     <button class="ib" id="fretBtn" title="Mostrar u ocultar el mástil (F)"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6.5" width="20" height="11" rx="1.5"/><path d="M7.5 6.5v11M12.5 6.5v11M17.5 6.5v11M2 10.2h20M2 13.8h20"/></svg></button>
     <button class="ib" id="exportBtn" title="Imprimir y exportar"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>
     <button class="ib" id="audioBtn" title="Volumen, sonido y ecualizador"><svg class="ico" viewBox="0 0 24 24"><path d="M5 21v-6M5 11V3M12 21v-9M12 8V3M19 21v-4M19 13V3M2.5 15h5M9.5 8h5M16.5 17h5"/></svg></button>
+    <button class="ib" id="updBtn" hidden title="Buscar actualizaciones de TabLector"><svg class="ico" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></svg></button>
     <button class="ib" id="helpBtn" title="Atajos de teclado (?)"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></button>
   </div>
   <div id="exportPanel" class="pop" hidden>
@@ -296,6 +307,7 @@
   <a id="donate" href="https://link.mercadopago.cl/se1sd0ce" target="_blank" rel="noopener" title="TabLector es gratis: si te sirve, puedes apoyarlo con una donación">❤ Apoyar</a>
 </nav>
 
+<div id="updBar" hidden><span id="updMsg"></span><span id="updBtns"></span><button id="updClose" title="Cerrar">✕</button></div>
 <div id="main">
   <aside id="tracks">
     <div class="head"><h2>Pistas</h2><span id="trackCount"></span></div>
@@ -1330,9 +1342,58 @@ if (PC) {
     if (action === 'help') toggleHelp(true);
     if (action === 'fretboard') setFretVisible(!fretVisible);
     if (['print', 'midi', 'wav', 'gp'].includes(action)) doExport(action);
+    if (action === 'checkUpdates') checkUpdates(true);
   });
+  setupUpdates();
   // El botón "Abrir…" usa el diálogo nativo de Windows
   document.querySelector('label.btn').addEventListener('click', e => { e.preventDefault(); PC.openDialog(); });
+}
+
+// ---------- actualizaciones (solo versión PC) ----------
+// La app instalada descarga e instala la versión nueva publicada en GitHub;
+// la portable solo avisa y abre la página de descarga.
+let updManual = false, updTimer = 0;
+function showUpd(msg, buttons = [], keep = true) {
+  $('updMsg').textContent = msg;
+  const box = $('updBtns'); box.innerHTML = '';
+  buttons.forEach(([label, fn, main]) => { const b = document.createElement('button'); b.textContent = label; if (main) b.className = 'main'; b.onclick = fn; box.appendChild(b); });
+  $('updBar').hidden = false;
+  clearTimeout(updTimer);
+  if (!keep) updTimer = setTimeout(() => { $('updBar').hidden = true; }, 5000);
+}
+function checkUpdates(manual) {
+  if (!window.lectorPC || !window.lectorPC.checkUpdates) return;
+  updManual = manual;
+  if (manual) showUpd('Buscando actualizaciones…');
+  window.lectorPC.checkUpdates();
+}
+function setupUpdates() {
+  const P = window.lectorPC;
+  if (!P.checkUpdates) return; // versión antigua del puente
+  $('updBtn').hidden = false;
+  $('updBtn').onclick = () => checkUpdates(true);
+  $('updClose').onclick = () => { $('updBar').hidden = true; };
+  P.onUpdate(s => {
+    if (s.status === 'available') {
+      $('updBtn').classList.add('has');
+      $('updBtn').title = 'Hay una versión nueva: ' + s.version;
+      if (s.portable) showUpd('Hay una versión nueva de TabLector (' + s.version + '). Esta es la versión portable: descarga la nueva desde la página de TabLector.', [['Ir a la descarga', () => P.downloadUpdate(), true], ['Más tarde', () => { $('updBar').hidden = true; }]]);
+      else showUpd('Hay una versión nueva de TabLector (' + s.version + ').', [['Actualizar ahora', () => { showUpd('Descargando la actualización…'); P.downloadUpdate(); }, true], ['Más tarde', () => { $('updBar').hidden = true; }]]);
+    } else if (s.status === 'downloading') {
+      showUpd('Descargando la actualización… ' + (s.percent || 0) + '%');
+    } else if (s.status === 'ready') {
+      showUpd('La versión ' + s.version + ' está lista. Se instala al reiniciar TabLector.', [['Reiniciar e instalar', () => P.installUpdate(), true], ['Al cerrar la app', () => { $('updBar').hidden = true; }]]);
+    } else if (!updManual) {
+      return; // las búsquedas automáticas no avisan si no hay nada nuevo
+    } else if (s.status === 'none') {
+      showUpd('Ya tienes la última versión de TabLector (' + s.version + ').', [], false);
+    } else if (s.status === 'dev') {
+      showUpd('Las actualizaciones solo funcionan en la app instalada, no al ejecutarla desde el código.', [], false);
+    } else if (s.status === 'error') {
+      showUpd('No se pudo buscar actualizaciones: ' + (s.message || 'error desconocido'), [], false);
+    }
+  });
+  setTimeout(() => checkUpdates(false), 5000); // revisión silenciosa al abrir
 }
 
 // ---------- inicio: archivo con que se abrió la app, o mensaje ----------

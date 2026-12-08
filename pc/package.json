@@ -13,12 +13,19 @@
     "dist:portable": "npm run prepare-web && electron-builder --win portable"
   },
   "devDependencies": {
+    "@coderline/alphatab": "^1.9.0",
     "electron": "^45.6.1",
-    "electron-builder": "^26.18.0",
-    "@coderline/alphatab": "^1.9.0"
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "com.sebastianarevalo.tablector",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "SebastianArevalo87",
+        "repo": "TabLector"
+      }
+    ],
     "productName": "TabLector",
     "directories": {
       "output": "dist",
@@ -82,5 +89,8 @@
     "portable": {
       "artifactName": "TabLector-Portable-${version}.${ext}"
     }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }
