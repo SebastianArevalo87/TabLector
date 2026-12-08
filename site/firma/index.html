@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de firma de código y privacidad (Code signing policy) — TabLector</title>
+<meta name="description" content="Cómo se firman los instaladores de TabLector, quién aprueba cada versión y qué datos usa el programa.">
+<link rel="canonical" href="https://sebastianarevalo87.github.io/TabLector/firma/">
+<link rel="alternate" hreflang="es" href="https://sebastianarevalo87.github.io/TabLector/firma/">
+<link rel="alternate" hreflang="en" href="https://sebastianarevalo87.github.io/TabLector/en/code-signing/">
+<link rel="icon" type="image/png" href="../img/icono-64.png">
+<meta name="theme-color" content="#16181d">
+<link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../img/icono-64.png" alt="" width="32" height="32">TabLector</a>
+    <nav>
+      <a href="../app/">Usar en el navegador</a>
+      <a href="../en/code-signing/" hreflang="en" lang="en" title="English">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap doc">
+      <h1>Política de firma de código <small lang="en">(Code signing policy)</small></h1>
+
+      <p class="signpath" lang="en">Free code signing provided by <a href="https://signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a>.</p>
+      <p>La firma de código gratuita la provee <a href="https://signpath.io">SignPath.io</a> y el certificado es de <a href="https://signpath.org">SignPath Foundation</a>.</p>
+
+      <h2>Qué se firma</h2>
+      <p>Se firman los archivos que se publican en <a href="https://github.com/SebastianArevalo87/TabLector/releases">GitHub Releases</a>: el instalador (<code>TabLector-Setup-x.y.z.exe</code>) y la versión portable (<code>TabLector-Portable-x.y.z.exe</code>). Ambos se compilan con GitHub Actions directamente desde el <a href="https://github.com/SebastianArevalo87/TabLector">código fuente público</a>, y cada versión se firma solo después de una aprobación manual.</p>
+
+      <h2>Equipo y roles</h2>
+      <ul>
+        <li><b>Autores (committers):</b> <a href="https://github.com/SebastianArevalo87">Sebastián Arévalo</a></li>
+        <li><b>Revisores:</b> <a href="https://github.com/SebastianArevalo87">Sebastián Arévalo</a></li>
+        <li><b>Aprobadores:</b> <a href="https://github.com/SebastianArevalo87">Sebastián Arévalo</a></li>
+      </ul>
+      <p>Los cambios de otras personas (pull requests) se revisan antes de incorporarse. Todas las cuentas del equipo usan autenticación de dos factores.</p>
+
+      <h2>Privacidad</h2>
+      <p>TabLector no recopila datos personales, no tiene publicidad ni analítica y no pide registro. Tus tablaturas no salen de tu equipo.</p>
+      <ul>
+        <li><b>Búsqueda de actualizaciones (versión para Windows):</b> al abrirse, y cuando eliges <i>Ayuda → Buscar actualizaciones</i>, el programa consulta en GitHub (<code>github.com</code> y <code>api.github.com</code>) si hay una versión nueva. No envía información tuya; GitHub solo recibe los datos técnicos de cualquier conexión, como la dirección IP. La versión nueva se descarga únicamente si tú lo pides. Ver la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad de GitHub</a>.</li>
+        <li><b>Enlaces externos:</b> los botones de donación (Mercado Pago, Ko-fi) y de GitHub solo abren tu navegador cuando haces clic en ellos.</li>
+        <li><b>Datos en tu equipo:</b> la configuración y la lista de tablaturas recientes se guardan solo en tu equipo (en Windows, en la carpeta de datos de la aplicación; en la versión web, en el almacenamiento del navegador).</li>
+        <li><b>Versión web:</b> se sirve desde GitHub Pages y carga la librería alphaTab y los sonidos básicos desde <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net">jsDelivr</a>. Los archivos que abres se leen en tu navegador y no se suben a ningún servidor.</li>
+      </ul>
+      <p>Aparte de lo anterior, el programa no transfiere información a otros sistemas en red, salvo que tú lo pidas expresamente.</p>
+
+      <h2>Desinstalar</h2>
+      <p>Instalado con el instalador: <i>Configuración de Windows → Aplicaciones → TabLector → Desinstalar</i>. Versión portable: basta con borrar el archivo. Con Scoop: <code>scoop uninstall tablector</code>.</p>
+
+      <p><a href="../">← Volver a TabLector</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>TabLector es un proyecto independiente y de código abierto bajo licencia <a href="https://github.com/SebastianArevalo87/TabLector/blob/main/LICENSE">GPL-3.0</a>.</p>
+    <p><a href="https://github.com/SebastianArevalo87/TabLector">GitHub</a> · <a href="../en/code-signing/" hreflang="en">English</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

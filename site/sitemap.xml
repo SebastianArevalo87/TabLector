@@ -19,4 +19,18 @@
     <lastmod>2026-12-08</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://sebastianarevalo87.github.io/TabLector/firma/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sebastianarevalo87.github.io/TabLector/firma/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sebastianarevalo87.github.io/TabLector/en/code-signing/"/>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://sebastianarevalo87.github.io/TabLector/en/code-signing/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sebastianarevalo87.github.io/TabLector/firma/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sebastianarevalo87.github.io/TabLector/en/code-signing/"/>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.3</priority>
+  </url>
 </urlset>

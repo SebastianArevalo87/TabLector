@@ -30,6 +30,10 @@ scoop install tablector
 
 Para actualizar: `scoop update tablector`.
 
+## Firma de código (Code signing policy)
+
+Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org). Roles del equipo y privacidad: [Code signing policy](https://sebastianarevalo87.github.io/TabLector/firma/).
+
 ## Funciones
 
 - Abre tablaturas **.gp, .gp3, .gp4, .gp5, .gpx** y **MusicXML** (.musicxml, .xml, .mxl): con **Abrir archivo… (Ctrl+O)**, arrastrándolas a la ventana o con doble clic en el archivo. La pantalla de inicio muestra las que abriste hace poco.
