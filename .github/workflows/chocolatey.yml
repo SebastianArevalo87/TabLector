@@ -1,0 +1,42 @@
+# Publica en Chocolatey el paquete que está en empaquetado/chocolatey (la versión
+# que diga tablector.nuspec). Sirve para la primera publicación o para reenviar
+# una versión sin tener Chocolatey instalado en la PC: Actions → "Publicar en
+# Chocolatey" → Run workflow. Las versiones nuevas se publican solas desde
+# release.yml. Requiere el secreto CHOCO_API_KEY.
+name: Publicar en Chocolatey
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chocolatey:
+    runs-on: windows-latest
+    env:
+      CHOCO_API_KEY: ${{ secrets.CHOCO_API_KEY }}
+    defaults:
+      run:
+        working-directory: empaquetado/chocolatey
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Revisar que exista la llave
+        if: env.CHOCO_API_KEY == ''
+        run: |
+          Write-Error "Falta el secreto CHOCO_API_KEY (Settings → Secrets and variables → Actions)."
+          exit 1
+
+      - name: Armar el paquete
+        run: choco pack
+
+      - name: Probar que instala y desinstala bien
+        run: |
+          choco install tablector --source . -y --no-progress
+          choco uninstall tablector -y --no-progress
+
+      - name: Enviar a Chocolatey
+        run: |
+          $pkg = Get-ChildItem tablector.*.nupkg | Select-Object -First 1
+          choco push $pkg.Name --source https://push.chocolatey.org/ --api-key "$env:CHOCO_API_KEY"
