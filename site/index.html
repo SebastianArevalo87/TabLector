@@ -50,7 +50,7 @@
     { "@type": "Question", "name": "¿TabLector es gratis?",
       "acceptedAnswer": { "@type": "Answer", "text": "Sí. Es gratis, sin anuncios y sin registro. Es un proyecto de código abierto; si te sirve, puedes apoyarlo con una donación voluntaria." } },
     { "@type": "Question", "name": "¿Puedo cambiar el tono o la velocidad de una tablatura?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Sí. Puedes subir o bajar el tono de toda la canción de a medio tono (se actualizan la partitura, los trastes y el sonido) y cambiar la velocidad de 25 % a 125 % sin cambiar el tono." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "Sí. Puedes subir o bajar el tono de toda la canción de a medio tono (se actualizan la partitura, los trastes y el sonido) y cambiar la velocidad de 25 % a 150 % sin cambiar el tono." } },
     { "@type": "Question", "name": "¿Funciona en Mac o Linux?",
       "acceptedAnswer": { "@type": "Answer", "text": "La aplicación de escritorio es para Windows. En Mac, Linux o cualquier otro equipo puedes usar la versión web en un navegador moderno como Chrome, Edge o Firefox." } },
     { "@type": "Question", "name": "¿Necesita internet?",
@@ -84,7 +84,7 @@
       </div>
       <p class="under">¿Sin permisos para instalar? <a id="dlPortable" href="https://github.com/SebastianArevalo87/TabLector/releases/latest">Descarga la versión portable</a> · <a href="https://github.com/SebastianArevalo87/TabLector">Código en GitHub</a></p>
       <div class="badges"><span>Gratis</span><span>Sin anuncios</span><span>Sin registro</span><span>Funciona sin internet</span><span>Código abierto</span></div>
-      <img class="shot" src="img/captura-principal.png" width="1280" height="760" alt="TabLector mostrando partitura y tablatura de guitarra y bajo, con la lista de pistas, el control de tono y el reproductor">
+      <img class="shot" src="img/captura-principal.png" width="1280" height="760" alt="TabLector mostrando partitura y tablatura de guitarra y bajo sobre hoja oscura, con diagramas de acordes, la lista de pistas con iconos y el mástil con las notas que suenan">
     </div>
   </div>
 
@@ -95,17 +95,37 @@
       <div class="grid">
         <div class="card"><div class="ico">📂</div><h3>Abre tus tablaturas</h3><p>.gp, .gp3, .gp4, .gp5, .gpx y MusicXML. Arrástralas a la ventana o ábrelas con doble clic.</p></div>
         <div class="card"><div class="ico">🎧</div><h3>Escucha con cursor</h3><p>Reproduce la canción con sonido realista y un cursor que sigue cada nota en la partitura y la tab.</p></div>
-        <div class="card"><div class="ico">🐢</div><h3>Velocidad</h3><p>Baja a 25 %, 50 % o 75 % para aprender pasajes difíciles, sin cambiar el tono.</p></div>
+        <div class="card"><div class="ico">🐢</div><h3>Velocidad</h3><p>De 25 % a 150 % para aprender pasajes difíciles, sin cambiar el tono.</p></div>
         <div class="card"><div class="ico">🎚️</div><h3>Cambia el tono</h3><p>Sube o baja toda la canción de a medio tono: se actualizan la partitura, los trastes y el sonido.</p></div>
-        <div class="card"><div class="ico">🔁</div><h3>Repite tramos</h3><p>Selecciona unos compases y repítelos en bucle, con metrónomo y cuenta de entrada.</p></div>
+        <div class="card"><div class="ico">🔁</div><h3>Repite tramos</h3><p>Marca el inicio y el fin con las teclas A y B, o arrastra sobre la partitura, y repítelo en bucle con metrónomo y cuenta de entrada.</p></div>
         <div class="card"><div class="ico">🎛️</div><h3>Mezcla a tu gusto</h3><p>Volumen, silencio y solo para cada pista, volumen general y ecualizador de 5 bandas.</p></div>
         <div class="card"><div class="ico">🎸</div><h3>Sonidos realistas</h3><p>La versión para Windows incluye el banco GeneralUser GS, y en ambas versiones puedes cargar cualquier SoundFont (.sf2).</p></div>
-        <div class="card"><div class="ico">👀</div><h3>Vista flexible</h3><p>Partitura y tab, solo tab o solo partitura; vista de página u horizontal, y zoom.</p></div>
+        <div class="card"><div class="ico">👀</div><h3>Vista flexible</h3><p>Partitura y tab, solo tab o solo partitura; hoja oscura o clara, página u horizontal, zoom, notación numérica, diagramas de acordes y letra.</p></div>
+        <div class="card"><div class="ico">🎸</div><h3>Mástil en vivo</h3><p>Ve en el mástil de la guitarra o el bajo dónde va cada nota que suena, con la afinación y la cantidad de cuerdas de la pista.</p></div>
+        <div class="card"><div class="ico">⌨️</div><h3>Atajos de teclado</h3><p>Avanza o retrocede nota por nota o compás por compás con las flechas, cambia de pista con ↑ ↓ y reproduce con la barra espaciadora.</p></div>
+        <div class="card"><div class="ico">🖨️</div><h3>Imprime y exporta</h3><p>Imprime o guarda en PDF, y exporta a MIDI, a audio WAV o a archivo .gp.</p></div>
+        <div class="card"><div class="ico">🔄</div><h3>Se actualiza sola</h3><p>La versión instalada avisa cuando hay una versión nueva y se actualiza con un clic.</p></div>
       </div>
     </div>
   </section>
 
   <section class="alt">
+    <div class="wrap split">
+      <div>
+        <h2>Mira dónde va cada nota</h2>
+        <p class="sub">Debajo de la partitura aparece el mástil de la pista que elijas, con las notas que suenan en cada momento.</p>
+        <ul>
+          <li>Guitarras y bajos de 4 a 8 cuerdas, con su afinación y cejilla.</li>
+          <li>Muestra el número de traste o el nombre de la nota (tecla N).</li>
+          <li>Con la canción detenida, avanza nota por nota con las flechas y ve la posición siguiente.</li>
+          <li>Para piano y otros instrumentos sin cuerdas, muestra un teclado.</li>
+        </ul>
+      </div>
+      <img class="shot" src="img/captura-mastil.png" width="1280" height="760" loading="lazy" alt="Mástil de TabLector mostrando el acorde de Sol con los nombres de las notas mientras se recorre la canción">
+    </div>
+  </section>
+
+  <section>
     <div class="wrap split">
       <div>
         <h2>Haz que la guitarra se escuche</h2>
@@ -120,19 +140,19 @@
     </div>
   </section>
 
-  <section>
+  <section class="alt">
     <div class="wrap">
       <h2>Cómo empezar</h2>
       <p class="sub">En menos de un minuto estás escuchando tu tablatura.</p>
       <div class="steps">
         <div><b>Descarga</b>El instalador o la versión portable para Windows. O usa la versión web.</div>
         <div><b>Abre tu archivo</b>Con «Abrir archivo…» (Ctrl+O), arrastrándolo o con doble clic.</div>
-        <div><b>Practica</b>Barra espaciadora para reproducir; ajusta velocidad, tono y mezcla.</div>
+        <div><b>Practica</b>Barra espaciadora para reproducir, flechas para moverte y <b style="display:inline">?</b> para ver todos los atajos.</div>
       </div>
     </div>
   </section>
 
-  <section id="preguntas" class="alt">
+  <section id="preguntas">
     <div class="wrap">
       <h2>Preguntas frecuentes</h2>
       <p class="sub">&nbsp;</p>
@@ -140,7 +160,7 @@
         <details open><summary>¿Cómo abro un archivo .gp5 o .gpx sin Guitar Pro?</summary><p>Descarga TabLector (gratis) y abre el archivo con «Abrir archivo…», arrastrándolo a la ventana o con doble clic si usaste el instalador. También puedes abrirlo directo en el <a href="app/">navegador</a>, sin instalar nada.</p></details>
         <details><summary>¿Qué formatos de tablatura abre?</summary><p>Archivos .gp (Guitar Pro 7 y 8), .gp3, .gp4, .gp5, .gpx (Guitar Pro 6) y MusicXML (.musicxml, .xml, .mxl).</p></details>
         <details><summary>¿Es gratis?</summary><p>Sí: gratis, sin anuncios y sin registro. Es de código abierto; si te sirve, puedes <a href="#apoyar">apoyarlo</a> con una donación voluntaria.</p></details>
-        <details><summary>¿Puedo cambiar el tono o la velocidad?</summary><p>Sí. Sube o baja el tono de toda la canción de a medio tono (se actualizan la partitura, los trastes y el sonido) y cambia la velocidad de 25 % a 125 % sin alterar el tono.</p></details>
+        <details><summary>¿Puedo cambiar el tono o la velocidad?</summary><p>Sí. Sube o baja el tono de toda la canción de a medio tono (se actualizan la partitura, los trastes y el sonido) y cambia la velocidad de 25 % a 150 % sin alterar el tono.</p></details>
         <details><summary>¿Funciona en Mac o Linux?</summary><p>La aplicación de escritorio es para Windows. En Mac, Linux o cualquier otro equipo puedes usar la <a href="app/">versión web</a> en Chrome, Edge o Firefox.</p></details>
         <details><summary>¿Necesita internet?</summary><p>La versión para Windows funciona sin internet: trae todo incluido, también los sonidos. La versión web necesita conexión para cargarse.</p></details>
         <details><summary>Windows dice «Windows protegió su PC». ¿Es seguro?</summary><p>Aparece porque el instalador no tiene una firma digital de pago, algo común en programas gratuitos. Pulsa <b>Más información → Ejecutar de todas formas</b>. El código es abierto y lo puedes revisar en <a href="https://github.com/SebastianArevalo87/TabLector">GitHub</a>.</p></details>

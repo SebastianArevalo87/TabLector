@@ -6,7 +6,7 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--txt); font: 17px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
 a { color: var(--acc); }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 
 /* cabecera */
