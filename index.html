@@ -869,6 +869,11 @@ function translateDom(root = document.body) {
   });
   document.documentElement.lang = LANG;
 }
+// En la app Android no hay Imprimir: el menú se llama solo «Exportar».
+if (window.NATIVE) {
+  document.querySelectorAll('#exportPanel > b, [data-pop=exportBtn] span').forEach(el => { el.textContent = 'Exportar'; });
+  $('exportBtn').title = 'Exportar';
+}
 translateDom();
 $('langSel').value = LANG;
 const viewport = $('viewport');

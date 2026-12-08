@@ -1,7 +1,7 @@
 {
   "name": "tablector",
   "productName": "TabLector",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "TabLector: lector y reproductor de tablaturas para PC (alphaTab + Electron)",
   "main": "main.js",
   "private": true,
