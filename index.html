@@ -10,56 +10,144 @@
   document.write('<script src="' + AT_BASE + 'alphaTab.js"><\/script>');
 </script>
 <style>
-  :root { --bg:#16181d; --panel:#1f232b; --line:#2e333d; --txt:#e8eaee; --mut:#9aa1ad; --acc:#4f9cf7; }
-  * { box-sizing: border-box; }
+  :root {
+    --bg:#0e1015; --panel:#161921; --panel2:#1f232d; --line:#2a2f3a; --txt:#e8eaee; --mut:#8f97a5;
+    --acc:#4f9cf7; --acc2:#f7a94f; --paper:#fff;
+  }
+  * { box-sizing:border-box; }
   html, body { margin:0; height:100%; background:var(--bg); color:var(--txt); font:14px/1.4 system-ui, "Segoe UI", sans-serif; }
-  body { display:flex; flex-direction:column; }
-  header { display:flex; align-items:center; gap:12px; padding:10px 14px; background:var(--panel); border-bottom:1px solid var(--line); flex-wrap:wrap; }
-  header h1 { font-size:15px; margin:0 8px 0 0; font-weight:600; }
-  #info { color:var(--mut); flex:1; min-width:160px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  button, select, label.btn { background:#2a2f39; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; cursor:pointer; }
+  body { display:flex; flex-direction:column; overflow:hidden; }
+  button, select, label.btn { background:var(--panel2); color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font:inherit; cursor:pointer; }
   button:hover, label.btn:hover, select:hover { border-color:var(--acc); }
   button:disabled { opacity:.4; cursor:default; }
   button.on { background:var(--acc); border-color:var(--acc); color:#fff; }
-  #main { flex:1; display:flex; min-height:0; }
-  #tracks { width:210px; background:var(--panel); border-right:1px solid var(--line); overflow:auto; padding:8px; }
-  #tracks h2 { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--mut); margin:4px 4px 8px; }
-  .track { display:flex; align-items:center; gap:4px; padding:6px; border-radius:6px; cursor:pointer; }
-  .track:hover { background:#2a2f39; }
-  .track.sel { background:#25344a; }
-  .track { flex-wrap:wrap; }
-  .track .vol { flex-basis:100%; display:flex; align-items:center; gap:6px; font-size:11px; color:var(--mut); }
-  .track .vol input { flex:1; min-width:0; accent-color:var(--acc); }
-  .track .vol span { min-width:32px; text-align:right; font-variant-numeric:tabular-nums; }
-  .track .name { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .track button { padding:1px 6px; font-size:11px; }
-  #viewport { flex:1; overflow:auto; position:relative; background:#fff; }
-  #at { min-height:100%; }
-  #drop { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; color:#555; font-size:16px; pointer-events:none; }
-  body.dragging #viewport { outline:3px dashed var(--acc); outline-offset:-8px; }
-  footer { display:flex; align-items:center; gap:10px; padding:8px 14px; background:var(--panel); border-top:1px solid var(--line); flex-wrap:wrap; }
-  #time { font-variant-numeric:tabular-nums; color:var(--mut); min-width:96px; }
-  #prog { flex:1; min-width:60px; accent-color:var(--acc); }
-  #status { color:var(--mut); font-size:12px; }
-  .tono { display:flex; align-items:center; gap:4px; }
-  .tono span { min-width:88px; text-align:center; font-variant-numeric:tabular-nums; }
-  .tono span.mod { color:var(--acc); font-weight:600; }
-  #tWarn { color:#f0b44f; font-size:12px; }
-  #donate { color:var(--mut); text-decoration:none; font-size:12px; white-space:nowrap; }
+  .ico { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; vertical-align:middle; }
+  .ico.fill { fill:currentColor; stroke:none; }
+
+  /* ---------- barra principal ---------- */
+  #bar1 { position:relative; display:flex; align-items:center; gap:10px; padding:7px 12px; background:linear-gradient(180deg,#1d212b,#15181f); border-bottom:1px solid #0a0b0e; flex-wrap:wrap; z-index:5000; }
+  .brand { display:flex; align-items:center; gap:8px; font-weight:700; font-size:15px; letter-spacing:.02em; }
+  .brand .logo { width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,var(--acc),#7b5cf7); display:grid; place-items:center; color:#fff; }
+  .brand .logo svg { width:19px; height:19px; }
+  label.btn { display:inline-flex; align-items:center; gap:6px; }
+  .sp { flex:1; }
+  .sep { width:1px; height:30px; background:var(--line); }
+  .vsep { width:1px; height:20px; background:var(--line); margin:0 4px; }
+  .transport { display:flex; align-items:center; gap:4px; }
+  .transport button { width:34px; height:34px; padding:0; border-radius:50%; display:grid; place-items:center; background:transparent; border-color:transparent; color:#c9ced8; }
+  .transport button:hover:not(:disabled) { background:var(--panel2); border-color:var(--line); }
+  #play { width:42px; height:42px; background:var(--acc); border-color:var(--acc); color:#fff; box-shadow:0 0 0 4px rgba(79,156,247,.15); }
+  #play:hover:not(:disabled) { background:var(--acc); filter:brightness(1.12); }
+  #play svg { width:21px; height:21px; }
+  /* pantalla de estado */
+  #lcd { flex:1 1 420px; max-width:640px; min-width:360px; background:linear-gradient(180deg,#090b0f,#0e1117); border:1px solid #272c36; border-radius:10px; box-shadow:inset 0 2px 8px rgba(0,0,0,.65); padding:4px 12px 2px; display:flex; flex-direction:column; }
+  #lcd .l1 { display:flex; gap:10px; align-items:baseline; overflow:hidden; white-space:nowrap; }
+  #lcd .l1 b { font-size:13.5px; overflow:hidden; text-overflow:ellipsis; flex-shrink:0; max-width:60%; }
+  #lcd .l1 span { color:var(--mut); font-size:12px; overflow:hidden; text-overflow:ellipsis; }
+  #lcd .l2 { display:flex; gap:14px; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; }
+  #lcd .cell { display:flex; align-items:baseline; gap:6px; }
+  #lcd small { font-size:9.5px; text-transform:uppercase; letter-spacing:.09em; color:#646c7b; }
+  #lcd em { font-style:normal; color:#9fd0ff; font-size:13px; font-weight:600; }
+  #prog { width:100%; height:12px; margin:1px 0 0; accent-color:var(--acc); }
+  /* controles compactos */
+  .stepper { display:flex; align-items:center; gap:1px; background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:2px 3px 2px 9px; }
+  .stepper small { font-size:9.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--mut); margin-right:4px; }
+  .stepper button { background:transparent; border:1px solid transparent; width:24px; height:24px; padding:0; border-radius:6px; }
+  .stepper button:hover:not(:disabled) { background:var(--panel2); border-color:var(--line); }
+  .stepper span { min-width:48px; text-align:center; font-variant-numeric:tabular-nums; font-size:12.5px; }
+  .stepper span.mod { color:var(--acc); font-weight:600; }
+  .tools { display:flex; gap:2px; }
+  .ib { width:36px; height:36px; padding:0; display:grid; place-items:center; background:transparent; border:1px solid transparent; border-radius:9px; color:#c9ced8; }
+  .ib:hover { background:var(--panel2); border-color:var(--line); }
+  .ib.on { background:rgba(79,156,247,.18); border-color:rgba(79,156,247,.55); color:#9cc8ff; }
+  .ib svg { width:20px; height:20px; }
+  #donate { color:var(--mut); text-decoration:none; font-size:12px; white-space:nowrap; margin-left:4px; }
   #donate:hover { color:#ff6b8a; }
-  .master { display:flex; align-items:center; gap:6px; }
-  .master input { width:90px; accent-color:var(--acc); }
-  .master span { min-width:36px; font-variant-numeric:tabular-nums; color:var(--mut); }
-  /* ecualizador */
-  footer { position:relative; }
-  #eqPanel { position:absolute; right:14px; bottom:calc(100% + 8px); background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; box-shadow:0 8px 24px rgba(0,0,0,.45); z-index:10; }
+  /* barra de vista */
+  #bar2 { display:flex; align-items:center; gap:8px; padding:4px 12px; background:#12151b; border-bottom:1px solid var(--line); flex-wrap:wrap; font-size:12.5px; }
+  #bar2 .lbl { color:var(--mut); font-size:10px; text-transform:uppercase; letter-spacing:.09em; }
+  .seg { display:flex; background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:2px; gap:2px; }
+  .seg button { background:transparent; border:1px solid transparent; padding:2px 10px; border-radius:7px; font-size:12.5px; color:var(--mut); display:flex; align-items:center; gap:5px; }
+  .seg button:hover { color:var(--txt); border-color:transparent; }
+  .seg button.on { background:#2a303c; color:var(--txt); box-shadow:0 1px 3px rgba(0,0,0,.45); }
+  .seg svg { width:15px; height:15px; }
+  #tWarn { color:#f0b44f; font-size:12px; }
+  #status { color:var(--mut); font-size:12px; }
+
+  #main { flex:1; display:flex; min-height:0; }
+  #tracks { width:260px; background:var(--panel); border-right:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  #tracks .head { display:flex; align-items:baseline; justify-content:space-between; padding:12px 14px 6px; }
+  #tracks h2 { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--mut); margin:0; }
+  #trackCount { font-size:11px; color:var(--mut); }
+  #trackList { overflow:auto; padding:2px 8px 10px; flex:1; }
+  #tracks .tip { font-size:11px; color:var(--mut); padding:8px 14px 12px; border-top:1px solid var(--line); }
+  .track { position:relative; display:grid; grid-template-columns:40px 1fr auto; gap:2px 10px; align-items:center; padding:8px 8px 8px 10px; margin-bottom:4px; border-radius:10px; border:1px solid transparent; cursor:pointer; transition:background .12s; }
+  .track:hover { background:var(--panel2); }
+  .track.shown { background:#1a2230; border-color:#263247; }
+  .track.sel { background:#1d2a3d; border-color:#2d4a72; }
+  .track.sel::before { content:""; position:absolute; left:0; top:10px; bottom:10px; width:3px; border-radius:3px; background:var(--acc); }
+  .track .icon { grid-row:span 2; width:40px; height:40px; border-radius:11px; display:grid; place-items:center; color:#fff; box-shadow:inset 0 -2px 0 rgba(0,0,0,.2); }
+  .track .icon svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .track .name { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .track .num { font-size:10px; color:var(--mut); border:1px solid var(--line); border-radius:4px; padding:0 5px; }
+  .track .sub { grid-column:2 / 4; font-size:11.5px; color:var(--mut); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .track .ctl { grid-column:1 / 4; display:flex; align-items:center; gap:6px; font-size:11px; color:var(--mut); margin-top:6px; }
+  .track .ctl button { padding:1px 8px; font-size:11px; border-radius:6px; }
+  .track .ctl button.on[data-k=m] { background:#c0504d; border-color:#c0504d; }
+  .track .ctl button.on[data-k=s] { background:#d9a13b; border-color:#d9a13b; }
+  .track .ctl input { flex:1; min-width:0; accent-color:var(--acc); }
+  .track .ctl span { min-width:34px; text-align:right; font-variant-numeric:tabular-nums; }
+
+  /* ---------- partitura ---------- */
+  #center { flex:1; display:flex; flex-direction:column; min-width:0; position:relative; }
+  #viewport { flex:1; overflow:auto; position:relative; background:#262a33; padding:14px; }
+  #at { min-height:100%; background:var(--paper); border-radius:6px; box-shadow:0 8px 28px rgba(0,0,0,.45); transition:background .2s; }
+  body.paper-dark #viewport { background:#101318; }
+  body.paper-dark #at { box-shadow:0 0 0 1px #262b35; }
+  body.paper-dark #drop { color:#8f97a5; }
+  #drop { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; color:#555; font-size:16px; pointer-events:none; padding:30px; }
+  body.dragging #viewport { outline:3px dashed var(--acc); outline-offset:-8px; }
+  #osd { position:absolute; left:50%; top:18px; transform:translateX(-50%); background:rgba(15,17,22,.88); color:#fff; padding:6px 14px; border-radius:20px; font-size:13px; pointer-events:none; opacity:0; transition:opacity .2s; z-index:5; white-space:nowrap; }
+  #osd.show { opacity:1; }
+
+  /* ---------- mástil ---------- */
+  #fretPanel { background:linear-gradient(180deg,#171a22,#101217); border-top:1px solid var(--line); padding:6px 14px 8px; }
+  #fretPanel[hidden] { display:none; }
+  #fretHead { display:flex; align-items:center; gap:10px; font-size:12px; color:var(--mut); margin-bottom:4px; min-height:26px; }
+  #fretHead .icon { width:24px; height:24px; border-radius:7px; display:grid; place-items:center; color:#fff; }
+  #fretHead .icon svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  #fretHead b { color:var(--txt); font-size:13px; }
+  #fretChord { color:var(--acc2); font-weight:700; font-size:13px; }
+  #fretHead .sp { flex:1; }
+  #fretHead button { padding:2px 9px; font-size:12px; }
+  #fret { display:block; width:100%; height:auto; max-height:210px; }
+  #fret text { font-family:system-ui, "Segoe UI", sans-serif; }
+
+  /* panel de audio */
+  #eqPanel { position:absolute; right:12px; top:calc(100% + 6px); background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; box-shadow:0 12px 32px rgba(0,0,0,.55); z-index:30; width:340px; }
   #eqPanel[hidden] { display:none; }
-  #eqPanel .head { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  #eqPanel .row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+  #eqPanel .row b, #eqPanel .head b { font-size:12.5px; white-space:nowrap; }
+  #eqPanel .head { display:flex; align-items:center; gap:8px; margin:14px 0 10px; padding-top:12px; border-top:1px solid var(--line); }
   #eqPanel .head b { flex:1; }
-  #eqBands { display:flex; gap:14px; }
-  .band { display:flex; flex-direction:column; align-items:center; gap:4px; width:52px; font-size:11px; color:var(--mut); }
-  .band input { writing-mode:vertical-lr; direction:rtl; height:120px; accent-color:var(--acc); }
+  .master { display:flex; align-items:center; gap:6px; }
+  .master input { width:130px; accent-color:var(--acc); }
+  .master span { min-width:38px; font-variant-numeric:tabular-nums; color:var(--mut); text-align:right; }
+  #eqBands { display:flex; gap:10px; justify-content:space-between; }
+  .band { display:flex; flex-direction:column; align-items:center; gap:4px; width:56px; font-size:11px; color:var(--mut); text-align:center; }
+  .band input { writing-mode:vertical-lr; direction:rtl; height:110px; accent-color:var(--acc); }
   .band .db { color:var(--txt); font-variant-numeric:tabular-nums; }
+
+
+  #help { position:fixed; inset:0; background:rgba(0,0,0,.55); display:grid; place-items:center; z-index:10000; }
+  #help[hidden] { display:none; }
+  #help .box { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 22px; width:min(600px,92vw); max-height:90vh; overflow:auto; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+  #help h3 { margin:0 0 10px; font-size:16px; display:flex; justify-content:space-between; align-items:center; }
+  #help table { width:100%; border-collapse:collapse; font-size:13px; }
+  #help td { padding:6px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
+  #help td:first-child { white-space:nowrap; width:1%; padding-right:16px; }
+  kbd { background:var(--panel2); border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 6px; font:12px ui-monospace, Consolas, monospace; }
+
   /* cursores de reproducción de alphaTab */
   .at-cursor-bar { background:rgba(79,156,247,.12); }
   .at-cursor-beat { background:var(--acc); width:3px; }
@@ -68,69 +156,53 @@
 </style>
 </head>
 <body>
-<header>
-  <h1>🎸 TabLector</h1>
-  <label class="btn">Abrir archivo…<input type="file" id="file" accept=".gp,.gp3,.gp4,.gp5,.gpx,.musicxml,.xml,.mxl" hidden></label>
-  <span id="info">Arrastra un archivo .gp / .gp5 / .gpx aquí</span>
-  <select id="layout" title="Diseño">
-    <option value="page">Página</option>
-    <option value="horizontal">Horizontal</option>
-  </select>
-  <select id="stave" title="Qué mostrar">
-    <option value="default">Partitura + tab</option>
-    <option value="tab">Solo tablatura</option>
-    <option value="score">Solo partitura</option>
-  </select>
-  <select id="zoom" title="Zoom">
-    <option value="0.75">75%</option><option value="0.9">90%</option>
-    <option value="1" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option>
-  </select>
-  <div class="tono" title="Subir o bajar el tono de toda la canción (partitura, tablatura y sonido)">
-    <button id="tDown" title="Bajar medio tono">−</button>
-    <span id="tVal">Tono original</span>
-    <button id="tUp" title="Subir medio tono">+</button>
-    <button id="tReset" title="Volver al tono original" hidden>↺</button>
+<header id="bar1">
+  <div class="brand"><span class="logo"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span><span>TabLector</span></div>
+  <label class="btn" title="Abrir una tablatura (Ctrl+O)"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Abrir archivo…</span><input type="file" id="file" accept=".gp,.gp3,.gp4,.gp5,.gpx,.musicxml,.xml,.mxl" hidden></label>
+  <span class="sep"></span>
+  <div class="transport">
+    <button id="prevBar" disabled title="Compás anterior (Ctrl+←)"><svg class="ico" viewBox="0 0 24 24"><path d="M6 5v14"/><path d="M18 6v12l-9-6z" style="fill:currentColor"/></svg></button>
+    <button id="play" disabled title="Reproducir / pausa (Espacio)"></button>
+    <button id="nextBar" disabled title="Compás siguiente (Ctrl+→)"><svg class="ico" viewBox="0 0 24 24"><path d="M18 5v14"/><path d="M6 6v12l9-6z" style="fill:currentColor"/></svg></button>
+    <button id="stop" disabled title="Detener (Esc)"><svg class="ico fill" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg></button>
   </div>
-  <a id="donate" href="https://link.mercadopago.cl/se1sd0ce" target="_blank" rel="noopener" title="TabLector es gratis: si te sirve, puedes apoyarlo con una donación">❤ Apoyar</a>
-  <span id="tWarn" hidden>⚠ Hay notas bajo el traste 0</span>
-</header>
-
-<div id="main">
-  <aside id="tracks"><h2>Pistas</h2><div id="trackList"></div></aside>
-  <div id="viewport">
-    <div id="at"></div>
-    <div id="drop">Cargando…</div>
+  <div id="lcd">
+    <div class="l1"><b id="songTitle">Ninguna canción abierta</b><span id="songSub">Arrastra un archivo .gp / .gp5 / .gpx aquí</span></div>
+    <div class="l2">
+      <span class="cell"><small>Compás</small><em id="lcdBar">–</em></span>
+      <span class="cell"><small>Tiempo</small><em id="time">0:00 / 0:00</em></span>
+      <span class="cell"><small>Tempo</small><em id="lcdTempo">–</em></span>
+      <span class="cell"><small>Métrica</small><em id="lcdSig">–</em></span>
+    </div>
+    <input type="range" id="prog" min="0" max="1000" value="0" disabled title="Posición en la canción">
   </div>
-</div>
-
-<footer>
-  <button id="play" disabled>▶ Reproducir</button>
-  <button id="stop" disabled>■</button>
-  <span id="time">0:00 / 0:00</span>
-  <input type="range" id="prog" min="0" max="1000" value="0" disabled>
-  <label>Velocidad
-    <select id="speed">
-      <option value="0.25">25%</option><option value="0.5">50%</option><option value="0.75">75%</option>
-      <option value="1" selected>100%</option><option value="1.25">125%</option>
-    </select>
-  </label>
-  <label class="master" title="Volumen general (doble clic: 100 %)">🔊
-    <input type="range" id="master" min="0" max="150" step="5" value="100">
-    <span id="masterVal">100%</span>
-  </label>
-  <label title="Banco de sonidos con que se tocan los instrumentos">Sonido
-    <select id="sound">
-      <option value="sonivox">Básico (liviano)</option>
-      <option value="generaluser">GeneralUser GS (realista)</option>
-      <option value="custom">Cargar .sf2…</option>
-    </select>
-  </label>
-  <input type="file" id="sfFile" accept=".sf2,.sf3" hidden>
-  <button id="metro" title="Metrónomo">Metrónomo</button>
-  <button id="countin" title="Cuenta antes de empezar">Cuenta</button>
-  <button id="loop" title="Repetir (selecciona compases arrastrando sobre la partitura)">Repetir</button>
-  <button id="eqBtn" title="Ecualizador">EQ</button>
+  <div class="stepper" title="Velocidad de reproducción (+ / −)"><small>Velocidad</small><button id="spDown" title="Más lento (−)">−</button><span id="spVal">100%</span><button id="spUp" title="Más rápido (+)">+</button></div>
+  <select id="speed" hidden>
+    <option value="0.25">25%</option><option value="0.5">50%</option><option value="0.6">60%</option><option value="0.7">70%</option>
+    <option value="0.75">75%</option><option value="0.8">80%</option><option value="0.9">90%</option>
+    <option value="1" selected>100%</option><option value="1.1">110%</option><option value="1.25">125%</option><option value="1.5">150%</option>
+  </select>
+  <div class="tools">
+    <button class="ib" id="metro" title="Metrónomo (M)"><svg class="ico" viewBox="0 0 24 24"><path d="M9.5 3h5l4.5 18H5z"/><path d="M12 16l5.5-10"/><path d="M7 16h10"/></svg></button>
+    <button class="ib" id="countin" title="Cuenta antes de empezar (C)"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2.5M9.5 2.5h5M12 2.5V6"/></svg></button>
+    <button class="ib" id="loop" title="Repetir (L). Selecciona compases arrastrando sobre la partitura"><svg class="ico" viewBox="0 0 24 24"><path d="M17 2.5l3 3-3 3"/><path d="M4 11.5v-2a4 4 0 0 1 4-4h12"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 12.5v2a4 4 0 0 1-4 4H4"/></svg></button>
+  </div>
+  <span class="sp"></span>
+  <div class="tools">
+    <button class="ib" id="fretBtn" title="Mostrar u ocultar el mástil (F)"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6.5" width="20" height="11" rx="1.5"/><path d="M7.5 6.5v11M12.5 6.5v11M17.5 6.5v11M2 10.2h20M2 13.8h20"/></svg></button>
+    <button class="ib" id="audioBtn" title="Volumen, sonido y ecualizador"><svg class="ico" viewBox="0 0 24 24"><path d="M5 21v-6M5 11V3M12 21v-9M12 8V3M19 21v-4M19 13V3M2.5 15h5M9.5 8h5M16.5 17h5"/></svg></button>
+    <button class="ib" id="helpBtn" title="Atajos de teclado (?)"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></button>
+  </div>
   <div id="eqPanel" hidden>
+    <div class="row"><b>Volumen general</b><label class="master" title="Doble clic: 100 %"><input type="range" id="master" min="0" max="150" step="5" value="100"><span id="masterVal">100%</span></label></div>
+    <div class="row"><b>Sonido</b>
+      <select id="sound" title="Banco de sonidos con que se tocan los instrumentos">
+        <option value="sonivox">Básico (liviano)</option>
+        <option value="generaluser">GeneralUser GS (realista)</option>
+        <option value="custom">Cargar .sf2…</option>
+      </select>
+    </div>
+    <input type="file" id="sfFile" accept=".sf2,.sf3" hidden>
     <div class="head">
       <b>Ecualizador</b>
       <select id="eqPreset" title="Ajustes rápidos">
@@ -145,8 +217,87 @@
     </div>
     <div id="eqBands"></div>
   </div>
+</header>
+<nav id="bar2">
+  <span class="lbl">Vista</span>
+  <div class="seg" data-for="layout" title="Cómo se ordenan los compases">
+    <button data-v="page"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Página</button>
+    <button data-v="horizontal"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M6 12h11M14 9.5l3 2.5-3 2.5"/></svg>Horizontal</button>
+  </div>
+  <div class="seg" data-for="stave" title="Qué pentagramas mostrar">
+    <button data-v="default">Partitura + tab</button><button data-v="tab">Tablatura</button><button data-v="score">Partitura</button>
+  </div>
+  <div class="seg" data-for="paper" title="Color de la hoja">
+    <button data-v="dark">Hoja oscura</button><button data-v="light">Hoja clara</button>
+  </div>
+  <div class="stepper" title="Zoom"><small>Zoom</small><button id="zDown" title="Alejar">−</button><span id="zVal">100%</span><button id="zUp" title="Acercar">+</button></div>
+  <select id="layout" hidden><option value="page">Página</option><option value="horizontal">Horizontal</option></select>
+  <select id="stave" hidden><option value="default">Partitura + tab</option><option value="tab">Solo tablatura</option><option value="score">Solo partitura</option></select>
+  <select id="paper" hidden><option value="dark">Oscura</option><option value="light">Clara</option></select>
+  <select id="zoom" hidden>
+    <option value="0.75">75%</option><option value="0.9">90%</option>
+    <option value="1" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option>
+  </select>
+  <span class="vsep"></span>
+  <div class="stepper tono" title="Subir o bajar el tono de toda la canción (partitura, tablatura y sonido)"><small>Tono</small>
+    <button id="tDown" title="Bajar medio tono">−</button><span id="tVal">Original</span><button id="tUp" title="Subir medio tono">+</button>
+    <button id="tReset" title="Volver al tono original" hidden>↺</button>
+  </div>
+  <span id="tWarn" hidden>⚠ Hay notas bajo el traste 0</span>
+  <span class="sp"></span>
   <span id="status"></span>
-</footer>
+  <a id="donate" href="https://link.mercadopago.cl/se1sd0ce" target="_blank" rel="noopener" title="TabLector es gratis: si te sirve, puedes apoyarlo con una donación">❤ Apoyar</a>
+</nav>
+
+<div id="main">
+  <aside id="tracks">
+    <div class="head"><h2>Pistas</h2><span id="trackCount"></span></div>
+    <div id="trackList"></div>
+    <div class="tip"><kbd>↑</kbd> <kbd>↓</kbd> cambia de pista · <kbd>Ctrl</kbd>+clic para ver varias a la vez</div>
+  </aside>
+  <section id="center">
+    <div id="viewport">
+      <div id="at"></div>
+      <div id="drop">Cargando…</div>
+    </div>
+    <div id="osd"></div>
+    <div id="fretPanel">
+      <div id="fretHead">
+        <span class="icon" id="fretIcon"></span>
+        <b id="fretName">Mástil</b>
+        <span id="fretSub"></span>
+        <span id="fretChord"></span>
+        <span class="sp"></span>
+        <button id="fretLabelBtn" title="Mostrar en el mástil el número de traste o el nombre de la nota (N)">Trastes</button>
+        <button id="fretClose" title="Ocultar el mástil (F)">✕</button>
+      </div>
+      <svg id="fret" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+  </section>
+</div>
+
+
+<div id="help" hidden>
+  <div class="box">
+    <h3>Atajos de teclado <button id="helpClose" title="Cerrar (Esc)">✕</button></h3>
+    <table>
+      <tr><td><kbd>Espacio</kbd></td><td>Reproducir / pausa</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Detenido: nota anterior / siguiente.<br>Sonando: compás anterior / siguiente.</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>←</kbd> <kbd>→</kbd></td><td>Compás anterior / siguiente</td></tr>
+      <tr><td><kbd>Inicio</kbd> <kbd>Fin</kbd></td><td>Ir al principio / al último compás</td></tr>
+      <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Pista anterior / siguiente</td></tr>
+      <tr><td><kbd>1</kbd> … <kbd>9</kbd></td><td>Ir a la pista con ese número</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + clic</td><td>Sobre una pista: verla junto a las demás</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Detener y volver al principio</td></tr>
+      <tr><td><kbd>F</kbd></td><td>Mostrar / ocultar el mástil</td></tr>
+      <tr><td><kbd>N</kbd></td><td>Mástil: ver número de traste o nombre de la nota</td></tr>
+      <tr><td><kbd>L</kbd> <kbd>M</kbd> <kbd>C</kbd></td><td>Repetir · Metrónomo · Cuenta</td></tr>
+      <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td>Más / menos velocidad</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>↑</kbd> <kbd>↓</kbd></td><td>Subir / bajar medio tono</td></tr>
+      <tr><td><kbd>?</kbd></td><td>Esta ayuda</td></tr>
+    </table>
+  </div>
+</div>
 
 <script>
 const CDN = new URL(window.AT_BASE, location.href).href;
@@ -226,8 +377,16 @@ const api = new alphaTab.AlphaTabApi($('at'), {
   }
 });
 
-let score = null, selected = 0;
+let score = null, selected = 0, shown = new Set([0]);
 let transpose = 0, origPitch = [], minFret = 0;
+let playing = false, posTick = 0;
+
+// ---------- aviso flotante ----------
+let osdTimer = 0;
+function osd(txt) {
+  const o = $('osd'); o.textContent = txt; o.classList.add('show');
+  clearTimeout(osdTimer); osdTimer = setTimeout(() => o.classList.remove('show'), 1000);
+}
 
 // ---------- carga ----------
 function loadBytes(buf, name) {
@@ -277,9 +436,11 @@ function fixPickupBar(s) {
 
 api.scoreLoaded.on(s => {
   fixPickupBar(s);
-  score = s; selected = 0;
-  const parts = [s.title, s.artist].filter(Boolean);
-  $('info').textContent = (parts.join(' — ') || 'Sin título') + (s.tempo ? '  ·  ' + s.tempo + ' bpm' : '');
+  score = s; selected = 0; shown = new Set([0]); posTick = 0; navCache = {};
+  $('songTitle').textContent = s.title || 'Sin título';
+  $('songSub').textContent = [s.artist, s.album].filter(Boolean).join('  ·  ');
+  let tempo = s.tempo; tempoAt = s.masterBars.map(mb => { const a = mb.tempoAutomations; if (a && a.length) tempo = a[0].value; return tempo; });
+  updateLcd(null);
   // transposición que trae el propio archivo (instrumentos transpositores) y traste más bajo
   origPitch = s.tracks.map(t => -t.staves[0].transpositionPitch);
   minFret = Infinity;
@@ -288,28 +449,108 @@ api.scoreLoaded.on(s => {
   if (minFret === Infinity) minFret = 0;
   updateTransposeUI();
   buildTracks();
+  drawFretboard();
 });
 api.renderStarted.on(() => { $('drop').style.display = 'flex'; $('drop').textContent = 'Dibujando…'; });
-api.renderFinished.on(() => { $('drop').style.display = 'none'; });
+api.renderFinished.on(() => { $('drop').style.display = 'none'; refreshAt(posTick); });
+api.midiLoaded.on(() => { navCache = {}; refreshAt(posTick); });
+
+// ---------- instrumentos ----------
+const ICONS = {
+  guitar: '<svg viewBox="0 0 24 24"><path d="M13.6 10.4 20 4"/><path d="M18.5 2.5l3 3"/><path d="M9.6 8.4c1.5-.5 3.3-.1 4.3.9s1.4 2.8.9 4.3c-.3.8-1 1.3-1.8 1.5.4 1.4 0 3-1 4-1.9 1.9-5 1.8-6.9-.1S3 13.9 4.9 12c1-1 2.6-1.4 4-1 .2-.8.7-1.5.7-2.6z"/><circle cx="9.2" cy="14.8" r="1.4"/></svg>',
+  bass: '<svg viewBox="0 0 24 24"><path d="M11.8 12.2 21 3"/><path d="M19 2l3 3M20.2 1.6l.9.9M21.5 2.9l.9.9"/><path d="M8.6 10.6c1.3-.4 2.8 0 3.6.8.9.9 1.2 2.4.8 3.6-.3.7-.8 1.1-1.5 1.3.3 1.2 0 2.5-.9 3.4-1.6 1.6-4.3 1.5-5.9-.1s-1.7-4.3-.1-5.9c.9-.9 2.2-1.2 3.4-.9.2-.7.3-1.6.6-2.2z"/><path d="M6.5 15.5l2 2"/></svg>',
+  drums: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="3"/><path d="M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5"/><path d="M8 14.8v5M16 14.8v5"/><path d="M6 3l5 7M18 3l-5 7"/></svg>',
+  piano: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M7.5 5v14M12 5v14M16.5 5v14"/><path d="M6 5h3v8H6zM10.5 5h3v8h-3zM15 5h3v8h-3z" fill="currentColor"/></svg>',
+  violin: '<svg viewBox="0 0 24 24"><path d="M14 10l6-6"/><path d="M19 3l2 2"/><path d="M10 8.5c-2-1-4.5.5-4.5 2.5 0 1 .8 1.5.8 2.2s-1.8 1.3-1.8 3.3c0 2.5 2.5 4 4.5 4s3.3-1.8 3.3-1.8.6-.1 2.2.8c2 .5 3.5-2 2.5-4"/><path d="M3 21 21 9" stroke-dasharray="1 2"/></svg>',
+  mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg>',
+  wind: '<svg viewBox="0 0 24 24"><path d="M3 10h9l5-4v12l-5-4H3z"/><path d="M17 9.5c1.5.6 2.5 1.5 2.5 2.5s-1 1.9-2.5 2.5"/><path d="M6 10v4M9 10v4"/></svg>',
+  note: '<svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>'
+};
+const KINDS = {
+  guitarA: { label: 'Guitarra acústica',  color: '#c9843a', icon: 'guitar' },
+  guitarE: { label: 'Guitarra eléctrica', color: '#e0574f', icon: 'guitar' },
+  guitar:  { label: 'Guitarra',           color: '#d06a3f', icon: 'guitar' },
+  bass:    { label: 'Bajo',               color: '#7b5cf7', icon: 'bass' },
+  drums:   { label: 'Batería',            color: '#2f9e6f', icon: 'drums' },
+  piano:   { label: 'Piano',              color: '#3d86e0', icon: 'piano' },
+  keys:    { label: 'Teclado / órgano',   color: '#2f6fc0', icon: 'piano' },
+  synth:   { label: 'Sintetizador',       color: '#1fa3b8', icon: 'piano' },
+  strings: { label: 'Cuerdas',            color: '#a8652d', icon: 'violin' },
+  voice:   { label: 'Voz',                color: '#d0569f', icon: 'mic' },
+  wind:    { label: 'Vientos',            color: '#c99325', icon: 'wind' },
+  other:   { label: 'Instrumento',        color: '#5b6472', icon: 'note' }
+};
+// Se deduce del programa MIDI, del nombre y de la afinación (los archivos no
+// traen un "tipo de instrumento" como tal).
+function trackKind(t) {
+  const st = t.staves[0], p = t.playbackInfo.program, name = (t.name || '') + ' ' + (t.shortName || '');
+  if (st.isPercussion) return 'drums';
+  if (/\b(voz|vocal|vocals|voice|vox|canto|lyrics?)\b/i.test(name)) return 'voice';
+  const stringed = st.isStringed && st.tuning.length > 0;
+  if (stringed && /\b(bajo|bass)\b/i.test(name)) return 'bass';
+  if (p >= 32 && p <= 39) return 'bass';
+  if (p === 24 || p === 25) return 'guitarA';
+  if (p >= 26 && p <= 31) return 'guitarE';
+  if (stringed) {
+    if (st.tuning.length <= 6 && Math.min(...st.tuning) <= 31) return 'bass';
+    if (p >= 40 && p <= 47) return 'strings';
+    return 'guitar';
+  }
+  if (p <= 7) return 'piano';
+  if (p <= 23) return 'keys';
+  if (p >= 40 && p <= 51) return 'strings';
+  if (p >= 52 && p <= 54) return 'voice';
+  if (p >= 56 && p <= 79) return 'wind';
+  if (p >= 80 && p <= 103) return 'synth';
+  return 'other';
+}
+const NOTE = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const STD_TUNINGS = [
+  [[64,59,55,50,45,40], 'Estándar'], [[64,59,55,50,45,38], 'Drop D'], [[63,58,54,49,44,39], '½ tono abajo'],
+  [[62,57,53,48,43,38], '1 tono abajo'], [[62,57,53,48,43,36], 'Drop C'], [[64,59,55,50,45,40,35], 'Estándar 7 cuerdas'],
+  [[43,38,33,28], 'Estándar'], [[43,38,33,23], 'Drop D'], [[42,37,32,27], '½ tono abajo'], [[43,38,33,28,23], 'Estándar 5 cuerdas'],
+  [[48,43,38,33,28,23], 'Estándar 6 cuerdas']
+];
+function tuningNotes(st) { return st.tuning.slice().reverse().map(p => NOTE[p % 12]).join(' '); }
+function tuningLabel(st) {
+  const hit = STD_TUNINGS.find(([tu]) => tu.length === st.tuning.length && tu.every((p, i) => p === st.tuning[i]));
+  return hit ? hit[1] : tuningNotes(st);
+}
+function trackInfo(t) {
+  const kind = KINDS[trackKind(t)], st = t.staves[0];
+  const parts = [kind.label], full = [kind.label];
+  if (st.isStringed && !st.isPercussion && st.tuning.length) {
+    parts.push(st.tuning.length + ' cuerdas', tuningLabel(st));
+    full.push(st.tuning.length + ' cuerdas', 'afinación ' + tuningNotes(st));
+    if (st.capo) { parts.push('cejilla ' + st.capo); full.push('cejilla en el traste ' + st.capo); }
+  }
+  return { kind, sub: parts.join(' · '), full: full.join(' · ') };
+}
 
 // ---------- pistas ----------
 function buildTracks() {
   const list = $('trackList'); list.innerHTML = '';
+  $('trackCount').textContent = score.tracks.length + (score.tracks.length === 1 ? ' pista' : ' pistas');
   score.tracks.forEach((t, i) => {
+    const info = trackInfo(t);
     const row = document.createElement('div');
-    row.className = 'track' + (i === selected ? ' sel' : '');
-    row.innerHTML = '<span class="name"></span><button data-k="m" title="Silenciar">M</button><button data-k="s" title="Solo">S</button>' +
-      '<label class="vol" title="Volumen de la pista">Vol <input type="range" min="0" max="200" step="5" value="100"><span>100%</span></label>';
-    const vol = row.querySelector('.vol input');
-    vol.addEventListener('click', ev => ev.stopPropagation());
-    row.querySelector('.vol').addEventListener('click', ev => ev.stopPropagation());
+    row.className = 'track';
+    row.innerHTML = '<div class="icon"></div><span class="name"></span><span class="num"></span><span class="sub"></span>' +
+      '<div class="ctl"><button data-k="m" title="Silenciar">M</button><button data-k="s" title="Solo">S</button>' +
+      '<input type="range" min="0" max="200" step="5" value="100" title="Volumen de la pista (doble clic: 100 %)"><span>100%</span></div>';
+    const icon = row.querySelector('.icon');
+    icon.innerHTML = ICONS[info.kind.icon]; icon.style.background = info.kind.color;
+    row.querySelector('.name').textContent = t.name || ('Pista ' + (i + 1));
+    row.querySelector('.num').textContent = i < 9 ? String(i + 1) : '';
+    if (i >= 9) row.querySelector('.num').remove();
+    row.querySelector('.sub').textContent = info.sub;
+    row.title = (t.name || 'Pista ' + (i + 1)) + '\n' + info.full + '\n\nClic: ver esta pista · Ctrl+clic: verla junto a las demás';
+    const vol = row.querySelector('.ctl input');
     vol.addEventListener('input', () => {
       api.changeTrackVolume([t], vol.value / 100);
       vol.nextElementSibling.textContent = vol.value + '%';
     });
     vol.addEventListener('dblclick', () => { vol.value = 100; vol.dispatchEvent(new Event('input')); });
-    row.querySelector('.name').textContent = t.name || ('Pista ' + (i + 1));
-    row.title = t.name || '';
     // reflejar si el archivo ya trae la pista silenciada o en solo
     row.querySelector('[data-k=m]').classList.toggle('on', !!t.playbackInfo.isMute);
     row.querySelector('[data-k=s]').classList.toggle('on', !!t.playbackInfo.isSolo);
@@ -317,12 +558,36 @@ function buildTracks() {
       const k = ev.target.dataset && ev.target.dataset.k;
       if (k === 'm') { t.playbackInfo.isMute = !t.playbackInfo.isMute; api.changeTrackMute([t], t.playbackInfo.isMute); ev.target.classList.toggle('on', t.playbackInfo.isMute); return; }
       if (k === 's') { t.playbackInfo.isSolo = !t.playbackInfo.isSolo; api.changeTrackSolo([t], t.playbackInfo.isSolo); ev.target.classList.toggle('on', t.playbackInfo.isSolo); return; }
-      selected = i;
-      [...list.children].forEach((c, j) => c.classList.toggle('sel', j === i));
-      api.renderTracks([t]);
+      if (ev.target.closest('.ctl')) return;
+      selectTrack(i, ev.ctrlKey || ev.metaKey);
     });
     list.appendChild(row);
   });
+  markTracks();
+}
+function markTracks() {
+  [...$('trackList').children].forEach((c, j) => {
+    c.classList.toggle('sel', j === selected);
+    c.classList.toggle('shown', shown.has(j) && j !== selected);
+  });
+}
+// Clic: ver solo esa pista. Ctrl+clic: agregarla (o quitarla) de la vista.
+// La pista "seleccionada" es la que se muestra en el mástil y la que recorren las flechas.
+function selectTrack(i, multi = false) {
+  if (!score || i < 0 || i >= score.tracks.length) return;
+  const before = [...shown].sort().join(',');
+  if (multi) {
+    if (shown.has(i) && shown.size > 1 && selected === i) { shown.delete(i); selected = Math.min(...shown); }
+    else { shown.add(i); selected = i; }
+  } else { shown = new Set([i]); selected = i; }
+  navCache = {};
+  if ([...shown].sort().join(',') !== before) api.renderTracks(score.tracks.filter((t, j) => shown.has(j)));
+  markTracks();
+  const row = $('trackList').children[selected];
+  if (row) row.scrollIntoView({ block: 'nearest' });
+  drawFretboard();
+  refreshAt(posTick);
+  osd('Pista ' + (selected + 1) + ': ' + (score.tracks[selected].name || trackInfo(score.tracks[selected]).kind.label));
 }
 
 // ---------- vista ----------
@@ -331,14 +596,60 @@ function applySettings() {
   st.display.layoutMode = $('layout').value === 'horizontal' ? alphaTab.LayoutMode.Horizontal : alphaTab.LayoutMode.Page;
   st.display.staveProfile = { default: alphaTab.StaveProfile.Default, tab: alphaTab.StaveProfile.Tab, score: alphaTab.StaveProfile.Score }[$('stave').value];
   st.display.scale = parseFloat($('zoom').value);
+  applyPaperColors();
   api.updateSettings();
   api.render();
+  syncControls();
+  localStorage.setItem('view', JSON.stringify({ layout: $('layout').value, stave: $('stave').value, zoom: $('zoom').value, paper: $('paper').value }));
 }
-['layout','stave','zoom'].forEach(id => $(id).addEventListener('change', applySettings));
+['layout','stave','zoom','paper'].forEach(id => $(id).addEventListener('change', applySettings));
+
+// Colores de la hoja: oscura (con los colores de la app) o clara (como papel).
+const PAPERS = {
+  dark:  { bg: '#1a1e26', staffLineColor: '#596172', barSeparatorColor: '#8c95a5', barNumberColor: '#f7a94f', mainGlyphColor: '#e4e7ec', secondaryGlyphColor: '#e4e7ec70', scoreInfoColor: '#eef0f4' },
+  light: { bg: '#ffffff', staffLineColor: '#a5a5a5', barSeparatorColor: '#222211', barNumberColor: '#c80000', mainGlyphColor: '#000000', secondaryGlyphColor: '#00000064', scoreInfoColor: '#000000' }
+};
+function applyPaperColors() {
+  const p = PAPERS[$('paper').value] || PAPERS.dark, res = api.settings.display.resources;
+  for (const k in p) if (k !== 'bg') res[k] = alphaTab.model.Color.fromJson(p[k]);
+  document.documentElement.style.setProperty('--paper', p.bg);
+  document.body.classList.toggle('paper-dark', $('paper').value === 'dark');
+}
+// controles segmentados y de pasos (manejan las listas ocultas de siempre)
+function syncControls() {
+  document.querySelectorAll('.seg').forEach(seg => {
+    const v = $(seg.dataset.for).value;
+    seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  });
+  const z = $('zoom'), sp = $('speed');
+  $('zVal').textContent = z.options[z.selectedIndex].text;
+  $('zDown').disabled = z.selectedIndex === 0; $('zUp').disabled = z.selectedIndex === z.options.length - 1;
+  $('spVal').textContent = sp.options[sp.selectedIndex].text;
+  $('spVal').classList.toggle('mod', sp.value !== '1');
+  $('spDown').disabled = sp.selectedIndex === 0; $('spUp').disabled = sp.selectedIndex === sp.options.length - 1;
+}
+document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const sel = $(seg.dataset.for); if (sel.value === b.dataset.v) return;
+  sel.value = b.dataset.v; sel.dispatchEvent(new Event('change'));
+}));
+function stepZoom(d) { const z = $('zoom'), i = z.selectedIndex + d; if (i < 0 || i >= z.options.length) return; z.selectedIndex = i; applySettings(); }
+$('zUp').onclick = () => stepZoom(1);
+$('zDown').onclick = () => stepZoom(-1);
+// vista guardada
+try {
+  const v = JSON.parse(localStorage.getItem('view')) || {};
+  for (const id of ['layout', 'stave', 'zoom', 'paper']) if (v[id] && [...$(id).options].some(o => o.value === v[id])) $(id).value = v[id];
+} catch {}
+applyPaperColors();
+{ const st = api.settings; st.display.layoutMode = $('layout').value === 'horizontal' ? alphaTab.LayoutMode.Horizontal : alphaTab.LayoutMode.Page;
+  st.display.staveProfile = { default: alphaTab.StaveProfile.Default, tab: alphaTab.StaveProfile.Tab, score: alphaTab.StaveProfile.Score }[$('stave').value];
+  st.display.scale = parseFloat($('zoom').value); api.updateSettings(); }
+syncControls();
 
 // ---------- tono ----------
 function toneText(n) {
-  if (n === 0) return 'Tono original';
+  if (n === 0) return 'Original';
   const a = Math.abs(n), whole = Math.floor(a / 2), half = a % 2;
   const txt = (whole ? whole : '') + (half ? '½' : '');
   return (n > 0 ? '+' : '−') + txt + (a > 2 ? ' tonos' : ' tono');
@@ -360,55 +671,349 @@ function setTranspose(n) {
   api.render();
   api.loadMidiForScore();
   updateTransposeUI();
+  fb.key = ''; refreshAt(posTick);
 }
 $('tUp').onclick = () => setTranspose(transpose + 1);
 $('tDown').onclick = () => setTranspose(transpose - 1);
 $('tReset').onclick = () => setTranspose(0);
 
+// ---------- mástil ----------
+// Dibujo en SVG: cuerdas según la afinación de la pista (la más aguda arriba,
+// como en la tablatura), 24 trastes y las notas que suenan en cada momento.
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const FB_W = 1200, FB_NUT = 62, FB_END = FB_W - 10, FB_FRETS = 24;
+const VOICE_COLORS = ['#4f9cf7', '#f7a94f', '#5fcf8a', '#e070c0'];
+function svgEl(tag, attrs, parent, text) {
+  const e = document.createElementNS(SVG_NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+// Separación de trastes "suavizada": se achican hacia el cuerpo como en una
+// guitarra real, pero menos, para que las notas agudas no queden apretadas.
+const WIRES = (() => {
+  const w = []; let tot = 0;
+  for (let i = 1; i <= FB_FRETS; i++) { const x = Math.pow(2, -i / 24); w.push(x); tot += x; }
+  const xs = [FB_NUT]; let acc = FB_NUT;
+  for (const x of w) { acc += x / tot * (FB_END - FB_NUT); xs.push(acc); }
+  return xs;
+})();
+const fretCenter = f => f <= 0 ? FB_NUT - 22 : (WIRES[Math.min(f, FB_FRETS) - 1] + WIRES[Math.min(f, FB_FRETS)]) / 2;
+let fb = { mode: null, rowY: [], keyX: {}, keyBlack: {}, notes: null, next: null, key: '' };
+let fretLabels = localStorage.getItem('fretLabels') === 'note' ? 'note' : 'fret';
+let fretVisible = localStorage.getItem('fretVisible') !== '0';
+
+function drawFretboard() {
+  const svg = $('fret'); svg.innerHTML = ''; fb.key = ''; fb.notes = fb.next = null;
+  const t = score && score.tracks[selected], st = t && t.staves[0];
+  // encabezado del panel
+  const info = t ? trackInfo(t) : { kind: KINDS.guitar, sub: '', full: '' };
+  $('fretIcon').innerHTML = ICONS[info.kind.icon]; $('fretIcon').style.background = info.kind.color;
+  $('fretName').textContent = t ? (t.name || 'Pista ' + (selected + 1)) : 'Mástil';
+  $('fretSub').textContent = t ? info.full : 'Abre una canción para ver dónde va cada nota';
+  $('fretLabelBtn').textContent = fretLabels === 'note' ? 'Notas' : 'Trastes';
+
+  $('fretLabelBtn').hidden = !!(st && (st.isPercussion || !st.isStringed));
+  if (st && st.isPercussion) {
+    svg.setAttribute('viewBox', `0 0 ${FB_W} 70`);
+    svgEl('text', { x: FB_W / 2, y: 40, 'text-anchor': 'middle', 'font-size': 16, fill: '#8f97a5' }, svg, 'La batería no usa mástil: sigue los golpes en la partitura.');
+    fb.mode = 'drums'; return;
+  }
+  if (st && !st.isStringed) { drawPiano(svg); return; }
+  fb.mode = 'neck';
+  const tuning = st && st.tuning.length ? st.tuning : [64, 59, 55, 50, 45, 40];
+  const n = tuning.length, gap = n > 6 ? 19 : 23, top = 20;
+  const boardTop = top - 11, boardBot = top + (n - 1) * gap + 11, H = boardBot + 20;
+  svg.setAttribute('viewBox', `0 0 ${FB_W} ${H}`);
+  const defs = svgEl('defs', {}, svg);
+  const wood = svgEl('linearGradient', { id: 'fbWood', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+  svgEl('stop', { offset: 0, 'stop-color': '#4b3020' }, wood);
+  svgEl('stop', { offset: 1, 'stop-color': '#2a190e' }, wood);
+  svgEl('rect', { x: FB_NUT, y: boardTop, width: FB_END - FB_NUT, height: boardBot - boardTop, fill: 'url(#fbWood)', rx: 3 }, svg);
+  // marcas del diapasón
+  const midY = (boardTop + boardBot) / 2, h = boardBot - boardTop;
+  for (const f of [3, 5, 7, 9, 15, 17, 19, 21]) svgEl('circle', { cx: fretCenter(f), cy: midY, r: 5, fill: '#e6dcc6', opacity: .5 }, svg);
+  for (const f of [12, 24]) for (const k of [.3, .7]) svgEl('circle', { cx: fretCenter(f), cy: boardTop + h * k, r: 5, fill: '#e6dcc6', opacity: .5 }, svg);
+  // trastes y cejuela
+  WIRES.forEach((x, i) => svgEl('line', { x1: x, y1: boardTop, x2: x, y2: boardBot, stroke: i ? '#a9adb5' : '#efe6d2', 'stroke-width': i ? 2 : 6 }, svg));
+  for (const f of [1, 3, 5, 7, 9, 12, 15, 17, 19, 21, 24]) svgEl('text', { x: fretCenter(f), y: H - 4, 'text-anchor': 'middle', 'font-size': 11, fill: '#7d8594' }, svg, f);
+  // cejilla
+  if (st && st.capo > 0 && st.capo <= FB_FRETS) {
+    const x = WIRES[st.capo] - 10;
+    svgEl('rect', { x, y: boardTop - 4, width: 8, height: h + 8, rx: 3, fill: '#16181d', stroke: '#555b66' }, svg);
+  }
+  // cuerdas (la más aguda arriba); fb.rowY[número de cuerda] con 1 = la más grave
+  fb.rowY = [];
+  const lo = Math.min(...tuning), hi = Math.max(...tuning);
+  tuning.forEach((pitch, i) => {
+    const y = top + i * gap; fb.rowY[n - i] = y;
+    const w = 0.9 + (hi - pitch) / Math.max(1, hi - lo) * (n <= 5 && hi < 50 ? 2.6 : 2.1);
+    svgEl('line', { x1: FB_NUT - 40, y1: y, x2: FB_END, y2: y, stroke: pitch < 55 ? '#cdb78c' : '#dfe3e8', 'stroke-width': w }, svg);
+    svgEl('text', { x: 12, y: y + 4, 'font-size': 12, 'font-weight': 700, fill: '#c5cad3' }, svg, NOTE[pitch % 12]);
+  });
+  fb.next = svgEl('g', {}, svg);
+  fb.notes = svgEl('g', {}, svg);
+}
+
+// Instrumentos sin cuerdas (piano, voz, vientos…): teclado de 88 teclas.
+function drawPiano(svg) {
+  fb.mode = 'piano';
+  const LO = 21, HI = 108, H = 96;
+  const isBlack = m => [1, 3, 6, 8, 10].includes(m % 12);
+  const whites = []; for (let m = LO; m <= HI; m++) if (!isBlack(m)) whites.push(m);
+  const ww = FB_W / whites.length;
+  svg.setAttribute('viewBox', `0 0 ${FB_W} ${H}`);
+  fb.keyX = {}; fb.keyBlack = {}; fb.keyH = H;
+  whites.forEach((m, i) => {
+    svgEl('rect', { x: i * ww + .5, y: 0, width: ww - 1, height: H, rx: 2, fill: '#eceef1' }, svg);
+    fb.keyX[m] = i * ww + ww / 2;
+    if (m % 12 === 0) svgEl('text', { x: i * ww + ww / 2, y: H - 5, 'text-anchor': 'middle', 'font-size': 9, fill: '#8a8f98' }, svg, 'C' + (m / 12 - 1));
+  });
+  for (let m = LO; m <= HI; m++) if (isBlack(m)) {
+    const x = fb.keyX[m - 1] + ww / 2;
+    svgEl('rect', { x: x - ww * .32, y: 0, width: ww * .64, height: H * .6, rx: 2, fill: '#1b1d22' }, svg);
+    fb.keyX[m] = x; fb.keyBlack[m] = true;
+  }
+  fb.next = svgEl('g', {}, svg);
+  fb.notes = svgEl('g', {}, svg);
+}
+
+function noteLabel(pitch) { return NOTE[((pitch % 12) + 12) % 12]; }
+function drawNote(g, n, color, ghost) {
+  const st = n.beat.voice.bar.staff;
+  if (fb.mode === 'neck') {
+    const y = fb.rowY[n.string]; if (y == null) return;
+    const shift = st.isPercussion ? 0 : transpose;
+    const pos = st.capo + n.fret + shift; // posición real en el mástil
+    const x = fretCenter(Math.max(0, pos));
+    if (ghost) { svgEl('circle', { cx: x, cy: y, r: 9.5, fill: 'none', stroke: color, 'stroke-width': 1.6, 'stroke-dasharray': '3 2' }, g); return; }
+    svgEl('circle', { cx: x, cy: y, r: 11, fill: pos < 0 ? '#c0504d' : color, stroke: '#fff', 'stroke-width': 1.5, opacity: n.isTieDestination ? .55 : 1 }, g);
+    const pitch = Note_stringTuning(st, n.string) + st.capo + n.fret + shift;
+    const label = n.isDead ? '×' : fretLabels === 'note' ? noteLabel(pitch) : String(n.fret + shift);
+    svgEl('text', { x, y: y + 4, 'text-anchor': 'middle', 'font-size': label.length > 2 ? 9 : 11.5, 'font-weight': 700, fill: '#fff' }, g, label);
+  } else if (fb.mode === 'piano') {
+    const pitch = n.calculateRealValue(false, true) + (st.isPercussion ? 0 : transpose);
+    const x = fb.keyX[pitch]; if (x == null) return;
+    const y = fb.keyBlack[pitch] ? fb.keyH * .6 - 11 : fb.keyH - 22;
+    if (ghost) { svgEl('circle', { cx: x, cy: y, r: 7, fill: 'none', stroke: color, 'stroke-width': 1.6, 'stroke-dasharray': '3 2' }, g); return; }
+    svgEl('circle', { cx: x, cy: y, r: 8, fill: color, stroke: '#fff', 'stroke-width': 1.2 }, g);
+  }
+}
+// afinación al aire de una cuerda (la lista de alphaTab va de aguda a grave)
+function Note_stringTuning(st, s) { return st.tuning[st.tuning.length - s] || 0; }
+
+// Muestra las notas de los tiempos que suenan (de la pista seleccionada) y,
+// con la canción detenida, la siguiente posición con un círculo punteado.
+function showBeats(beats, nextBeat) {
+  const t = score && score.tracks[selected];
+  const mine = t ? beats.filter(b => b && b.voice.bar.staff.track === t) : [];
+  const next = nextBeat && t && nextBeat.voice.bar.staff.track === t ? nextBeat : null;
+  const key = mine.map(b => b.id).join(',') + '|' + (next ? next.id : '') + '|' + fretLabels + transpose + fb.mode;
+  const first = mine[0] || next;
+  updateLcd(first);
+  if (key === fb.key) return;
+  fb.key = key;
+  const chord = mine.find(b => b.hasChord && b.chord && b.chord.name);
+  $('fretChord').textContent = chord ? chord.chord.name : '';
+  if (!fb.notes) return;
+  fb.notes.innerHTML = ''; fb.next.innerHTML = '';
+  if (next && !mine.includes(next)) for (const n of next.notes) drawNote(fb.next, n, VOICE_COLORS[next.voice.index % 4], true);
+  for (const b of mine) for (const n of b.notes) drawNote(fb.notes, n, VOICE_COLORS[b.voice.index % 4], false);
+}
+function lookupBeat(tick) {
+  const tc = api.tickCache;
+  if (!tc || !score) return null;
+  try { return tc.findBeat(new Set([selected]), tick); } catch { return null; }
+}
+function refreshAt(tick) {
+  if (!score) return;
+  const r = lookupBeat(tick);
+  if (!r) { showBeats([], null); return; }
+  const beats = r.beatLookup && r.beatLookup.highlightedBeats ? r.beatLookup.highlightedBeats.map(h => h.beat) : [r.beat];
+  showBeats(beats, playing ? null : r.nextBeat && r.nextBeat.beat);
+}
+// pantalla de estado: compás, tempo y métrica del lugar donde está el cursor
+let tempoAt = [];
+function updateLcd(beat) {
+  if (!score) return;
+  const mb = beat ? beat.voice.bar.masterBar : score.masterBars[0];
+  if (!mb) return;
+  $('lcdBar').textContent = (mb.index + 1) + ' / ' + score.masterBars.length;
+  $('lcdTempo').textContent = '♩ = ' + Math.round(tempoAt[mb.index] || score.tempo);
+  $('lcdSig').textContent = mb.timeSignatureNumerator + '/' + mb.timeSignatureDenominator;
+}
+// Durante la reproducción alphaTab avisa justo cuando cambia el tiempo que suena.
+api.activeBeatsChanged.on(e => { if (playing) showBeats(e.activeBeats, null); });
+
+function setFretVisible(v) {
+  fretVisible = v;
+  $('fretPanel').hidden = !v;
+  $('fretBtn').classList.toggle('on', v);
+  localStorage.setItem('fretVisible', v ? '1' : '0');
+}
+function toggleFretLabels() {
+  fretLabels = fretLabels === 'note' ? 'fret' : 'note';
+  localStorage.setItem('fretLabels', fretLabels);
+  $('fretLabelBtn').textContent = fretLabels === 'note' ? 'Notas' : 'Trastes';
+  refreshAt(posTick);
+  osd(fretLabels === 'note' ? 'Mástil: nombres de las notas' : 'Mástil: números de traste');
+}
+$('fretBtn').onclick = () => setFretVisible(!fretVisible);
+$('fretClose').onclick = () => setFretVisible(false);
+$('fretLabelBtn').onclick = toggleFretLabels;
+setFretVisible(fretVisible);
+drawFretboard();
+
+// ---------- navegación por compases y notas ----------
+// Posiciones (en ticks MIDI, ya con las repeticiones desplegadas) de cada
+// tiempo de la pista seleccionada y del inicio de cada compás.
+let navCache = {};
+function navData() {
+  const tc = api.tickCache;
+  if (!tc || !score) return null;
+  if (navCache.tc === tc && navCache.sel === selected) return navCache;
+  const t = score.tracks[selected], set = new Set();
+  for (const mbl of tc.masterBars) for (const st of t.staves) {
+    const bar = st.bars[mbl.masterBar.index]; if (!bar) continue;
+    for (const v of bar.voices) for (const b of v.beats) {
+      if (b.isEmpty) continue;
+      const r = tc.getRelativeBeatPlaybackRange(b);
+      set.add(mbl.start + (r ? r.startTick : b.playbackStart));
+    }
+  }
+  navCache = { tc, sel: selected, beats: [...set].sort((a, b) => a - b), bars: tc.masterBars.map(m => m.start) };
+  return navCache;
+}
+function seek(tick, label) {
+  posTick = tick;
+  api.tickPosition = tick;
+  if (!playing) { refreshAt(tick); setTimeout(() => api.scrollToCursor(), 80); }
+  if (label) osd(label);
+}
+function barIndexAt(bars, tick) { let i = bars.length - 1; while (i > 0 && bars[i] > tick + 1) i--; return i; }
+function barLabel(tick) {
+  const nd = navData(); if (!nd) return '';
+  const mbl = api.tickCache.masterBars[barIndexAt(nd.bars, tick)];
+  return 'Compás ' + (mbl.masterBar.index + 1);
+}
+function stepBar(dir) {
+  const nd = navData(); if (!nd || !nd.bars.length) return;
+  const i = barIndexAt(nd.bars, posTick);
+  let target;
+  if (dir > 0) target = nd.bars[Math.min(i + 1, nd.bars.length - 1)];
+  // hacia atrás: si ya avanzó un poco dentro del compás, vuelve a su inicio;
+  // si está justo al comienzo, salta al compás anterior.
+  else target = posTick - nd.bars[i] > (playing ? 960 : 1) ? nd.bars[i] : nd.bars[Math.max(0, i - 1)];
+  seek(target, barLabel(target));
+}
+function stepBeat(dir) {
+  const nd = navData(); if (!nd || !nd.beats.length) return;
+  let target = null;
+  if (dir > 0) target = nd.beats.find(t => t > posTick + 1);
+  else for (let i = nd.beats.length - 1; i >= 0; i--) if (nd.beats[i] < posTick - 1) { target = nd.beats[i]; break; }
+  if (target == null) target = dir > 0 ? nd.beats[nd.beats.length - 1] : nd.beats[0];
+  seek(target);
+}
+function goEdge(end) {
+  const nd = navData(); if (!nd || !nd.bars.length) return;
+  const target = end ? nd.bars[nd.bars.length - 1] : 0;
+  seek(target, end ? 'Último compás' : 'Inicio');
+}
+$('prevBar').onclick = () => stepBar(-1);
+$('nextBar').onclick = () => stepBar(1);
+
 // ---------- reproductor ----------
 const fmt = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>';
+$('play').innerHTML = ICON_PLAY;
 
 api.soundFontLoad.on(e => { $('status').textContent = 'Cargando sonidos ' + Math.round(e.loaded / e.total * 100) + '%'; });
 api.playerReady.on(() => {
   $('status').textContent = '';
-  ['play','stop','prog'].forEach(id => $(id).disabled = false);
+  ['play','stop','prog','prevBar','nextBar'].forEach(id => $(id).disabled = false);
 });
 api.playerStateChanged.on(e => {
-  const playing = e.state === alphaTab.synth.PlayerState.Playing;
-  $('play').textContent = playing ? '❚❚ Pausa' : '▶ Reproducir';
+  playing = e.state === alphaTab.synth.PlayerState.Playing;
+  $('play').innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
   $('play').classList.toggle('on', playing);
+  if (!playing) { fb.key = ''; refreshAt(posTick); }
 });
 let endTime = 0, seeking = false;
 api.playerPositionChanged.on(e => {
   endTime = e.endTime;
+  posTick = e.currentTick;
   $('time').textContent = fmt(e.currentTime) + ' / ' + fmt(e.endTime);
   if (!seeking && e.endTime > 0) $('prog').value = Math.round(e.currentTime / e.endTime * 1000);
+  if (!playing) refreshAt(e.currentTick);
 });
 $('prog').addEventListener('input', () => { seeking = true; });
 $('prog').addEventListener('change', () => { api.timePosition = $('prog').value / 1000 * endTime; seeking = false; });
 
 $('play').onclick = () => api.playPause();
 $('stop').onclick = () => api.stop();
-$('speed').onchange = e => { api.playbackSpeed = parseFloat(e.target.value); };
+$('speed').onchange = e => { api.playbackSpeed = parseFloat(e.target.value); syncControls(); };
+$('spUp').onclick = () => stepSpeed(1);
+$('spDown').onclick = () => stepSpeed(-1);
+function stepSpeed(dir) {
+  const s = $('speed'), i = s.selectedIndex + dir;
+  if (i < 0 || i >= s.options.length) return;
+  s.selectedIndex = i; api.playbackSpeed = parseFloat(s.value); syncControls();
+  osd('Velocidad ' + s.options[i].text);
+}
 const toggle = (id, fn) => $(id).onclick = () => { const on = !$(id).classList.contains('on'); $(id).classList.toggle('on', on); fn(on); };
 toggle('metro', on => api.metronomeVolume = on ? 1 : 0);
 toggle('countin', on => api.countInVolume = on ? 1 : 0);
 toggle('loop', on => api.isLooping = on);
 
-document.addEventListener('keydown', e => {
-  if (!window.lectorPC && e.ctrlKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); setTranspose(transpose + (e.key === 'ArrowUp' ? 1 : -1)); }
-});
-// Barra espaciadora: SIEMPRE reproduce / pausa, aunque haya un botón, lista o
-// barra seleccionada (se captura antes de que llegue al elemento con el foco).
+// ---------- teclado ----------
+function toggleHelp(show) { $('help').hidden = show === undefined ? !$('help').hidden : !show; }
+$('helpBtn').onclick = () => toggleHelp(true);
+$('helpClose').onclick = () => toggleHelp(false);
+$('help').addEventListener('click', e => { if (e.target === $('help')) toggleHelp(false); });
+const isTyping = el => el && ((el.tagName === 'INPUT' && !['range', 'checkbox', 'button', 'file', 'radio'].includes(el.type)) || el.tagName === 'TEXTAREA' || el.isContentEditable);
+const flip = (id, on, off) => { $(id).click(); osd($(id).classList.contains('on') ? on : off); };
+
+// Se captura antes de que llegue al elemento con el foco, para que las teclas
+// funcionen aunque haya un botón, lista o barra seleccionada.
 window.addEventListener('keydown', e => {
-  if (e.code !== 'Space' || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (isTyping(document.activeElement)) return;
+  const k = e.key, ctrl = e.ctrlKey || e.metaKey;
+  let handled = true;
+  if (e.code === 'Space' && !ctrl && !e.altKey) {
+    if (!e.repeat && !$('play').disabled) api.playPause();
+  } else if ((k === 'ArrowLeft' || k === 'ArrowRight') && !e.altKey) {
+    const d = k === 'ArrowLeft' ? -1 : 1;
+    if (ctrl || playing) stepBar(d); else stepBeat(d);
+  } else if ((k === 'ArrowUp' || k === 'ArrowDown') && !e.altKey) {
+    const d = k === 'ArrowUp' ? -1 : 1;
+    if (ctrl) { if (window.lectorPC) handled = false; else setTranspose(transpose - d); } // en PC lo maneja el menú
+    else selectTrack(selected + d);
+  } else if (k === 'Home' && !e.altKey) goEdge(false);
+  else if (k === 'End' && !e.altKey) goEdge(true);
+  else if (k === 'Escape') { if (!$('help').hidden) toggleHelp(false); else if (!$('eqPanel').hidden) setAudioPanel(false); else api.stop(); }
+  else if (k === 'F1') toggleHelp();
+  else if (ctrl || e.altKey) handled = false;
+  else if (/^[1-9]$/.test(k)) selectTrack(Number(k) - 1);
+  else switch (k.toLowerCase()) {
+    case 'f': setFretVisible(!fretVisible); osd(fretVisible ? 'Mástil visible' : 'Mástil oculto'); break;
+    case 'n': toggleFretLabels(); break;
+    case 'l': flip('loop', 'Repetir: sí', 'Repetir: no'); break;
+    case 'm': flip('metro', 'Metrónomo: sí', 'Metrónomo: no'); break;
+    case 'c': flip('countin', 'Cuenta: sí', 'Cuenta: no'); break;
+    case '+': case '=': stepSpeed(1); break;
+    case '-': case '_': stepSpeed(-1); break;
+    case '?': case 'h': toggleHelp(); break;
+    default: handled = false;
+  }
+  if (!handled) return;
   e.preventDefault(); e.stopPropagation();
-  if (e.repeat) return;
-  if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
-  if (!$('play').disabled) api.playPause();
+  const a = document.activeElement;
+  if (a && a !== document.body && !(a.closest && a.closest('#help'))) a.blur();
 }, true);
 // evita que el espacio "presione" el botón que tenía el foco al soltar la tecla
-window.addEventListener('keyup', e => { if (e.code === 'Space') { e.preventDefault(); e.stopPropagation(); } }, true);
+window.addEventListener('keyup', e => { if (e.code === 'Space' && !isTyping(document.activeElement)) { e.preventDefault(); e.stopPropagation(); } }, true);
 
 // ---------- cambiar banco de sonidos ----------
 function useSoundFont(data, label) {
@@ -481,17 +1086,16 @@ function drawEq() {
     box.appendChild(el);
   });
   $('eqPreset').value = eqPresetName();
-  $('eqBtn').classList.toggle('on', eqGains.some(g => g !== 0));
 }
 $('eqPreset').addEventListener('change', () => {
   const p = EQ_PRESETS[$('eqPreset').value]; if (!p) return;
   eqGains = p.slice(); applyEq(); drawEq();
 });
 $('eqReset').onclick = () => { eqGains = EQ_PRESETS.flat.slice(); applyEq(); drawEq(); };
-$('eqBtn').onclick = e => { e.stopPropagation(); $('eqPanel').hidden = !$('eqPanel').hidden; };
+function setAudioPanel(open) { $('eqPanel').hidden = !open; $('audioBtn').classList.toggle('on', open); }
+$('audioBtn').onclick = e => { e.stopPropagation(); setAudioPanel($('eqPanel').hidden); };
 $('eqPanel').addEventListener('click', e => e.stopPropagation());
-$('eqPanel').addEventListener('input', () => $('eqBtn').classList.toggle('on', eqGains.some(g => g !== 0)));
-document.addEventListener('click', () => { $('eqPanel').hidden = true; });
+document.addEventListener('click', () => setAudioPanel(false));
 drawEq();
 
 // ---------- versión PC (Electron) ----------
@@ -511,8 +1115,10 @@ if (PC) {
     if (action === 'toneUp') setTranspose(transpose + 1);
     if (action === 'toneDown') setTranspose(transpose - 1);
     if (action === 'toneReset') setTranspose(0);
+    if (action === 'help') toggleHelp(true);
+    if (action === 'fretboard') setFretVisible(!fretVisible);
   });
-  // El botón "Abrir archivo…" usa el diálogo nativo de Windows
+  // El botón "Abrir…" usa el diálogo nativo de Windows
   document.querySelector('label.btn').addEventListener('click', e => { e.preventDefault(); PC.openDialog(); });
 }
 

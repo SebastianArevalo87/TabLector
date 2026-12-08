@@ -100,10 +100,14 @@ function buildMenu() {
       { label: 'Acercar', accelerator: 'CmdOrCtrl+=', click: send('zoomIn') },
       { label: 'Alejar', accelerator: 'CmdOrCtrl+-', click: send('zoomOut') },
       { type: 'separator' },
+      { label: 'Mostrar / ocultar mástil', accelerator: 'F', registerAccelerator: false, click: send('fretboard') },
+      { type: 'separator' },
       { label: 'Pantalla completa', role: 'togglefullscreen' },
       { label: 'Herramientas de desarrollo', role: 'toggleDevTools' }
     ] },
     { label: 'Ayuda', submenu: [
+      { label: 'Atajos de teclado', accelerator: 'F1', registerAccelerator: false, click: send('help') },
+      { type: 'separator' },
       { label: '❤ Apoyar TabLector…', click: () => shell.openExternal(DONATE_URL) },
       { type: 'separator' },
       { label: 'Sitio de alphaTab', click: () => shell.openExternal('https://alphatab.net') },
