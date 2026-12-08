@@ -5,7 +5,7 @@
   "description": "TabLector: lector y reproductor de tablaturas para PC (alphaTab + Electron)",
   "main": "main.js",
   "private": true,
-  "license": "MPL-2.0",
+  "license": "GPL-3.0-only",
   "scripts": {
     "prepare-web": "node scripts/prepare-web.js",
     "start": "npm run prepare-web && electron .",

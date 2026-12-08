@@ -1,4 +1,8 @@
 <!DOCTYPE html>
+<!--
+  TabLector © 2026 Sebastián Arévalo — https://github.com/SebastianArevalo87/TabLector
+  Software libre bajo licencia GPL-3.0 (ver LICENSE). Si usas este código, conserva este aviso y enlaza al repositorio original.
+-->
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -61,7 +65,15 @@
   .ib:hover { background:var(--panel2); border-color:var(--line); }
   .ib.on { background:rgba(79,156,247,.18); border-color:rgba(79,156,247,.55); color:#9cc8ff; }
   .ib svg { width:20px; height:20px; }
-  #donate { color:var(--mut); text-decoration:none; font-size:12px; white-space:nowrap; margin-left:4px; }
+  #donate { color:var(--mut); background:transparent; border-color:transparent; font-size:12px; white-space:nowrap; margin-left:4px; padding:4px 8px; }
+  #donate.on { color:#ff6b8a; background:var(--panel); border-color:var(--line); }
+  #donatePanel { width:290px; display:flex; flex-direction:column; gap:6px; }
+  #donatePanel > b { font-size:12.5px; }
+  #donatePanel small { color:var(--mut); font-size:11.5px; margin-bottom:4px; }
+  #donatePanel a { display:grid; grid-template-columns:34px 1fr; column-gap:10px; align-items:center; color:var(--txt); text-decoration:none; padding:7px 8px; border:1px solid transparent; border-radius:9px; font-weight:600; }
+  #donatePanel a:hover { background:var(--panel2); border-color:var(--line); }
+  #donatePanel a em { grid-column:2; font-style:normal; font-weight:400; font-size:11px; color:var(--mut); }
+  #donatePanel .dn { grid-row:span 2; width:34px; height:34px; border-radius:9px; display:grid; place-items:center; color:#fff; font-size:12px; font-weight:800; }
   #donate:hover { color:#ff6b8a; }
   @media (max-width:1480px) { label.btn span, .brand > span:last-child { display:none; } #bar1 .stepper small { display:none; } #bar2 .lbl, .seg svg { display:none; } }
   @media (max-width:1366px) { #lcd .cell:nth-child(4) { display:none; } }
@@ -98,6 +110,26 @@
   .track .ctl button.on[data-k=m] { background:#c0504d; border-color:#c0504d; }
   .track .ctl button.on[data-k=s] { background:#d9a13b; border-color:#d9a13b; }
   .track .ctl input { flex:1; min-width:0; accent-color:var(--acc); }
+  /* pistas que están sonando en este momento */
+  .track .icon { transition:box-shadow .15s, transform .15s; }
+  .track.sound .icon { box-shadow:inset 0 -2px 0 rgba(0,0,0,.2), 0 0 0 2px var(--kc), 0 0 16px var(--kc); transform:scale(1.04); }
+  .track.sound { background:linear-gradient(90deg, color-mix(in srgb, var(--kc) 16%, transparent), transparent 70%); }
+  .track.sound.sel, .track.sound.shown { background:linear-gradient(90deg, color-mix(in srgb, var(--kc) 22%, #1d2a3d), #1d2a3d 70%); }
+  .track .eq { position:absolute; right:10px; top:9px; display:none; gap:2px; align-items:flex-end; height:12px; }
+  .track.sound .eq { display:flex; }
+  .track .eq i { width:3px; height:4px; border-radius:1px; background:var(--kc); }
+  body.playing .track.sound .eq i { animation:eqb .7s ease-in-out infinite alternate; }
+  body.playing .track.sound .eq i:nth-child(2) { animation-delay:-.45s; }
+  body.playing .track.sound .eq i:nth-child(3) { animation-delay:-.2s; }
+  @keyframes eqb { from { height:3px; } to { height:12px; } }
+  .track.sound .num { visibility:hidden; }
+  /* barras de desplazamiento con el estilo de la app */
+  ::-webkit-scrollbar { width:10px; height:10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:#2f3542; border-radius:10px; border:2px solid transparent; background-clip:padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background:#465063; background-clip:padding-box; }
+  ::-webkit-scrollbar-thumb:active { background:var(--acc); background-clip:padding-box; }
+  @supports not selector(::-webkit-scrollbar) { * { scrollbar-width:thin; scrollbar-color:#3a4150 transparent; } }
   .track .ctl span { min-width:34px; text-align:right; font-variant-numeric:tabular-nums; }
 
   /* ---------- partitura ---------- */
@@ -304,7 +336,13 @@
   </div>
   <span class="sp"></span>
   <span id="status"></span>
-  <a id="donate" href="https://link.mercadopago.cl/se1sd0ce" target="_blank" rel="noopener" title="TabLector es gratis: si te sirve, puedes apoyarlo con una donación">❤ Apoyar</a>
+  <button id="donate" title="TabLector es gratis: si te sirve, puedes apoyarlo con una donación">❤ Apoyar</button>
+  <div id="donatePanel" class="pop" hidden>
+    <b>Apoya TabLector</b>
+    <small>Es gratis y sin publicidad. Si te sirve, puedes aportar lo que quieras:</small>
+    <a href="https://link.mercadopago.cl/se1sd0ce" target="_blank" rel="noopener"><span class="dn" style="background:#00a2e8">MP</span>Mercado Pago<em>Ideal si estás en Chile</em></a>
+    <a href="https://ko-fi.com/sebastianalonso0893" target="_blank" rel="noopener"><span class="dn" style="background:#ff5e5b">☕</span>Ko-fi<em>Desde cualquier país, con tarjeta o PayPal</em></a>
+  </div>
 </nav>
 
 <div id="updBar" hidden><span id="updMsg"></span><span id="updBtns"></span><button id="updClose" title="Cerrar">✕</button></div>
@@ -358,6 +396,7 @@
       <tr><td><kbd>Ctrl</kbd> + <kbd>↑</kbd> <kbd>↓</kbd></td><td>Subir / bajar medio tono</td></tr>
       <tr><td><kbd>?</kbd></td><td>Esta ayuda</td></tr>
     </table>
+    <p style="margin:14px 0 0;font-size:11.5px;color:var(--mut)">TabLector © 2026 Sebastián Arévalo · Software libre bajo licencia <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener" style="color:var(--acc)">GPL-3.0</a> · <a href="https://github.com/SebastianArevalo87/TabLector" target="_blank" rel="noopener" style="color:var(--acc)">Código original en GitHub</a></p>
   </div>
 </div>
 
@@ -518,7 +557,7 @@ api.scoreLoaded.on(s => {
 });
 api.renderStarted.on(() => { $('drop').style.display = 'flex'; $('drop').textContent = 'Dibujando…'; });
 api.renderFinished.on(() => { $('drop').style.display = 'none'; refreshAt(posTick); });
-api.midiLoaded.on(() => { navCache = {}; refreshAt(posTick); });
+api.midiLoaded.on(() => { navCache = {}; soundKey = ''; markSounding(posTick); refreshAt(posTick); });
 
 // ---------- instrumentos ----------
 const ICONS = {
@@ -607,6 +646,8 @@ function buildTracks() {
       '<input type="range" min="0" max="200" step="5" value="100" title="Volumen de la pista (doble clic: 100 %)"><span>100%</span></div>';
     const icon = row.querySelector('.icon');
     icon.innerHTML = ICONS[info.kind.icon]; icon.style.background = info.kind.color;
+    row.style.setProperty('--kc', info.kind.color);
+    row.insertAdjacentHTML('beforeend', '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>');
     row.querySelector('.name').textContent = t.name || ('Pista ' + (i + 1));
     row.querySelector('.num').textContent = i < 9 ? String(i + 1) : '';
     if (i >= 9) row.querySelector('.num').remove();
@@ -617,6 +658,7 @@ function buildTracks() {
       trackVol[i] = vol.value / 100;
       api.changeTrackVolume([t], vol.value / 100);
       vol.nextElementSibling.textContent = vol.value + '%';
+      soundKey = ''; markSounding(posTick);
     });
     vol.addEventListener('dblclick', () => { vol.value = 100; vol.dispatchEvent(new Event('input')); });
     // reflejar si el archivo ya trae la pista silenciada o en solo
@@ -624,15 +666,67 @@ function buildTracks() {
     row.querySelector('[data-k=s]').classList.toggle('on', !!t.playbackInfo.isSolo);
     row.addEventListener('click', ev => {
       const k = ev.target.dataset && ev.target.dataset.k;
-      if (k === 'm') { t.playbackInfo.isMute = !t.playbackInfo.isMute; api.changeTrackMute([t], t.playbackInfo.isMute); ev.target.classList.toggle('on', t.playbackInfo.isMute); return; }
-      if (k === 's') { t.playbackInfo.isSolo = !t.playbackInfo.isSolo; api.changeTrackSolo([t], t.playbackInfo.isSolo); ev.target.classList.toggle('on', t.playbackInfo.isSolo); return; }
+      if (k === 'm') { t.playbackInfo.isMute = !t.playbackInfo.isMute; api.changeTrackMute([t], t.playbackInfo.isMute); ev.target.classList.toggle('on', t.playbackInfo.isMute); soundKey = ''; markSounding(posTick); return; }
+      if (k === 's') { t.playbackInfo.isSolo = !t.playbackInfo.isSolo; api.changeTrackSolo([t], t.playbackInfo.isSolo); ev.target.classList.toggle('on', t.playbackInfo.isSolo); soundKey = ''; markSounding(posTick); return; }
       if (ev.target.closest('.ctl')) return;
       selectTrack(i, ev.ctrlKey || ev.metaKey);
     });
     list.appendChild(row);
   });
+  soundKey = '';
   markTracks();
 }
+// ---------- pistas que están sonando ----------
+// Para cada pista, los tramos (en ticks, con repeticiones) en que tiene notas.
+let soundCache = {};
+function soundData() {
+  const tc = api.tickCache;
+  if (!tc || !score) return null;
+  if (soundCache.tc === tc) return soundCache.tracks;
+  const tracks = score.tracks.map(t => {
+    const iv = [];
+    for (const mbl of tc.masterBars) for (const st of t.staves) {
+      const bar = st.bars[mbl.masterBar.index]; if (!bar) continue;
+      for (const v of bar.voices) for (const b of v.beats) {
+        if (b.isEmpty || b.isRest || !b.notes.length) continue;
+        const r = tc.getRelativeBeatPlaybackRange(b);
+        const a = mbl.start + (r ? r.startTick : b.playbackStart);
+        const e = mbl.start + (r ? r.endTick : b.playbackStart + b.playbackDuration);
+        if (e > a) iv.push([a, e]);
+      }
+    }
+    iv.sort((x, y) => x[0] - y[0]);
+    const m = [];
+    for (const x of iv) { const l = m[m.length - 1]; if (l && x[0] <= l[1]) l[1] = Math.max(l[1], x[1]); else m.push(x); }
+    return m;
+  });
+  soundCache = { tc, tracks };
+  return tracks;
+}
+function hasSound(iv, tick) {
+  let lo = 0, hi = iv.length - 1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (iv[mid][1] <= tick) lo = mid + 1; else if (iv[mid][0] > tick) hi = mid - 1; else return true;
+  }
+  return false;
+}
+let soundKey = '';
+function markSounding(tick) {
+  const data = soundData(), rows = $('trackList').children;
+  if (!data) return;
+  const anySolo = score.tracks.some(t => t.playbackInfo.isSolo);
+  const on = data.map((iv, i) => {
+    const t = score.tracks[i];
+    const audible = !t.playbackInfo.isMute && (!anySolo || t.playbackInfo.isSolo) && trackVol[i] > 0;
+    return audible && hasSound(iv, tick);
+  });
+  const key = on.map(Number).join('');
+  if (key === soundKey) return;
+  soundKey = key;
+  on.forEach((v, i) => rows[i] && rows[i].classList.toggle('sound', v));
+}
+
 function markTracks() {
   [...$('trackList').children].forEach((c, j) => {
     c.classList.toggle('sel', j === selected);
@@ -1004,6 +1098,7 @@ api.playerReady.on(() => {
 });
 api.playerStateChanged.on(e => {
   playing = e.state === alphaTab.synth.PlayerState.Playing;
+  document.body.classList.toggle('playing', playing);
   $('play').innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
   $('play').classList.toggle('on', playing);
   if (!playing) { fb.key = ''; refreshAt(posTick); }
@@ -1012,6 +1107,7 @@ let endTime = 0, seeking = false;
 api.playerPositionChanged.on(e => {
   endTime = e.endTime;
   posTick = e.currentTick;
+  markSounding(e.currentTick);
   $('time').textContent = fmt(e.currentTime) + ' / ' + fmt(e.endTime);
   if (!seeking && e.endTime > 0) $('prog').value = Math.round(e.currentTime / e.endTime * 1000);
   if (!playing) refreshAt(e.currentTick);
@@ -1308,7 +1404,7 @@ $('eqPreset').addEventListener('change', () => {
 });
 $('eqReset').onclick = () => { eqGains = EQ_PRESETS.flat.slice(); applyEq(); drawEq(); };
 // ventanas emergentes: audio, exportar y opciones de vista (solo una abierta a la vez)
-const POPS = [['audioBtn', 'eqPanel'], ['exportBtn', 'exportPanel'], ['optsBtn', 'optsPanel']];
+const POPS = [['audioBtn', 'eqPanel'], ['exportBtn', 'exportPanel'], ['optsBtn', 'optsPanel'], ['donate', 'donatePanel']];
 function togglePop(btn) {
   for (const [b, p] of POPS) { const open = b === btn && $(p).hidden; $(p).hidden = !open; $(b).classList.toggle('on', open); }
   if (btn === 'optsBtn' && !$('optsPanel').hidden) {

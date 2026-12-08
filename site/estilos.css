@@ -68,6 +68,10 @@ section p.sub { color: var(--mut); text-align: center; max-width: 680px; margin:
 .love { text-align: center; }
 .btn.mp { background: #00b1ea; border-color: #00b1ea; color: #fff; }
 .btn.mp:hover { background: #009ed1; }
+.btn.kofi { background: #ff5e5b; border-color: #ff5e5b; color: #fff; }
+.btn.kofi:hover { background: #e94b48; }
+.dons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.dnote { font-size: 14px; margin-top: 14px; }
 footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--mut); font-size: 14px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
 footer p { margin: 0; max-width: 640px; }

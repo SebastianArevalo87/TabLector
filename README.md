@@ -21,7 +21,7 @@ No necesita internet: todo (incluidos los sonidos) va dentro del programa.
 
 TabLector es gratis y lo seguirá siendo. Si te sirve para practicar y quieres apoyar su desarrollo, puedes hacer una donación:
 
-[![Donar con Mercado Pago](https://img.shields.io/badge/Donar-Mercado%20Pago-00B1EA?style=for-the-badge)](https://link.mercadopago.cl/se1sd0ce)
+[![Donar con Mercado Pago](https://img.shields.io/badge/Donar-Mercado%20Pago-00B1EA?style=for-the-badge)](https://link.mercadopago.cl/se1sd0ce) [![Donar con Ko-fi](https://img.shields.io/badge/Donar-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/sebastianalonso0893)
 
 ¡Gracias! 🎸
 
@@ -97,3 +97,17 @@ site/                     # sitio web (GitHub Pages): portada en español e ingl
 - GeneralUser GS es de S. Christian Collins y se incluye según su licencia, que permite redistribuirlo.
 - Guitar Pro es una marca registrada de Arobas Music. TabLector es un proyecto independiente: solo es capaz de abrir ese formato de archivo y no está afiliado ni respaldado por Arobas Music.
 - Usa solo tablaturas que tengas derecho a usar.
+
+## Licencia
+
+TabLector © 2026 Sebastián Arévalo. Es software libre bajo la licencia **GNU GPL v3.0** (ver [LICENSE](LICENSE)).
+
+Puedes usar, estudiar, modificar y compartir el código, siempre que:
+
+- mantengas el aviso de autoría y enlaces a este repositorio original (https://github.com/SebastianArevalo87/TabLector);
+- publiques tu versión con su código fuente y bajo la misma licencia GPL-3.0;
+- indiques claramente qué cambiaste.
+
+El nombre **TabLector** y su logo no están incluidos en la licencia: las versiones modificadas deben usar otro nombre y otro logo (GPL-3.0, sección 7).
+
+TabLector usa [alphaTab](https://alphatab.net) (MPL-2.0).

@@ -160,7 +160,7 @@ function buildMenu() {
       { label: 'Acerca de TabLector', click: () => dialog.showMessageBox(win, {
         buttons: ['Cerrar', '❤ Apoyar el proyecto'], defaultId: 0, cancelId: 0,
         title: 'TabLector', message: 'TabLector ' + app.getVersion(),
-        detail: 'Lector y reproductor de tablaturas basado en alphaTab (MPL-2.0).\nNo está afiliado a Guitar Pro ni a Arobas Music.\n\nTabLector es gratis. Si te sirve, puedes apoyar su desarrollo con una donación.'
+        detail: 'Lector y reproductor de tablaturas.\n© 2026 Sebastián Arévalo · Software libre bajo licencia GPL-3.0.\nCódigo original: github.com/SebastianArevalo87/TabLector\n\nUsa alphaTab (MPL-2.0). No está afiliado a Guitar Pro ni a Arobas Music.\n\nTabLector es gratis. Si te sirve, puedes apoyar su desarrollo con una donación.'
       }).then(r => { if (r.response === 1) shell.openExternal(DONATE_URL); }) }
     ] }
   ]));
