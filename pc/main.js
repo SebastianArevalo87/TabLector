@@ -10,7 +10,8 @@ const DONATE_URL_EN = 'https://ko-fi.com/sebastianalonso0893';
 const RELEASES_URL = 'https://github.com/SebastianArevalo87/TabLector/releases/latest';
 const RELEASES_API = 'https://api.github.com/repos/SebastianArevalo87/TabLector/releases/latest';
 // La versión portable (un solo .exe) no se puede actualizar sola: solo avisa.
-const IS_PORTABLE = !!process.env.PORTABLE_EXECUTABLE_DIR;
+// Lo mismo si la instaló Scoop: se actualiza con `scoop update tablector`.
+const IS_PORTABLE = !!process.env.PORTABLE_EXECUTABLE_DIR || /[\\/]scoop[\\/]apps[\\/]/i.test(process.execPath);
 let autoUpdater = null;
 try { ({ autoUpdater } = require('electron-updater')); } catch { /* sin electron-updater: solo aviso */ }
 const EXTS = ['gp', 'gp3', 'gp4', 'gp5', 'gpx', 'musicxml', 'xml', 'mxl'];

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>tablector</id>
+    <version>1.2.0</version>
+    <title>TabLector</title>
+    <authors>Sebastián Arévalo</authors>
+    <owners>SebastianArevalo87</owners>
+    <projectUrl>https://sebastianarevalo87.github.io/TabLector/en/</projectUrl>
+    <iconUrl>https://raw.githubusercontent.com/SebastianArevalo87/TabLector/main/pc/build/icon.png</iconUrl>
+    <licenseUrl>https://github.com/SebastianArevalo87/TabLector/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/SebastianArevalo87/TabLector</projectSourceUrl>
+    <packageSourceUrl>https://github.com/SebastianArevalo87/TabLector/tree/main/empaquetado/chocolatey</packageSourceUrl>
+    <bugTrackerUrl>https://github.com/SebastianArevalo87/TabLector/issues</bugTrackerUrl>
+    <releaseNotes>https://github.com/SebastianArevalo87/TabLector/releases/tag/v1.2.0</releaseNotes>
+    <copyright>Copyright (C) Sebastián Arévalo</copyright>
+    <tags>tablector tablature tabs guitar music musicxml sheet-music player practice foss</tags>
+    <summary>Open and play .gp, .gp3, .gp4, .gp5, .gpx and MusicXML tabs for free.</summary>
+    <description><![CDATA[TabLector opens tablature files (.gp, .gp3, .gp4, .gp5, .gpx) and MusicXML scores, draws them (standard notation + tab) and plays them back with a cursor that follows the notes.
+
+## Features
+
+- Play, pause and seek, with a cursor that follows the notes
+- Mute, solo and set the volume of each track
+- Change the key of the whole song in half steps
+- Practice tools: speed from 25 % to 125 %, metronome, count-in and loop a section
+- Realistic built-in sound bank (GeneralUser GS), a lighter one, or any .sf2 file
+- 5-band equalizer
+- Page or horizontal layout, notation + tab, tab only or notation only, zoom
+- English and Spanish
+- Works offline
+
+TabLector is free software under the GPL-3.0 license, built on alphaTab and Electron.
+
+The installed app can also update itself from GitHub Releases.
+]]></description>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

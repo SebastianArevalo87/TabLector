@@ -60,3 +60,72 @@ jobs:
             pc/dist/latest.yml
             pc/dist/*.blockmap
           generate_release_notes: true
+
+  # ── Gestores de apps (winget, Chocolatey, Scoop) ─────────────────────────
+  # Corren después de publicar el Release. Los pasos que necesitan una llave
+  # (secreto del repo) se saltan solos mientras esa llave no exista.
+
+  # Scoop (bucket en este mismo repo) y Chocolatey
+  scoop-chocolatey:
+    needs: windows
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-latest
+    env:
+      CHOCO_API_KEY: ${{ secrets.CHOCO_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: TabLector-windows
+          path: dist
+
+      - name: Versión y huella (SHA256) del instalador
+        id: v
+        shell: bash
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "sha=$(sha256sum "dist/TabLector-Setup-$V.exe" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Poner la versión nueva en Scoop y Chocolatey
+        run: node empaquetado/actualizar-version.js ${{ steps.v.outputs.version }} ${{ steps.v.outputs.sha }}
+
+      - name: Guardar el cambio en main (así Scoop ve la versión nueva)
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bucket empaquetado/chocolatey
+          git diff --cached --quiet || {
+            git commit -m "Scoop y Chocolatey: TabLector ${{ steps.v.outputs.version }}"
+            git push origin HEAD:main
+          }
+
+      - name: Publicar en Chocolatey
+        if: env.CHOCO_API_KEY != ''
+        working-directory: empaquetado/chocolatey
+        run: |
+          choco pack
+          choco push "tablector.${{ steps.v.outputs.version }}.nupkg" --source https://push.chocolatey.org/ --api-key "$env:CHOCO_API_KEY"
+
+  # winget: abre solo el PR a microsoft/winget-pkgs (requiere que la primera
+  # versión ya esté aceptada allí y una llave WINGET_TOKEN).
+  winget:
+    needs: windows
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    env:
+      WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+    steps:
+      - name: Proponer la versión nueva a winget
+        if: env.WINGET_TOKEN != ''
+        uses: michidk/winget-updater@v1
+        with:
+          komac-version: '2.17.2'
+          komac-token: ${{ secrets.WINGET_TOKEN }}
+          identifier: SebastianArevalo.TabLector
+          repo: SebastianArevalo87/TabLector
+          url: https://github.com/SebastianArevalo87/TabLector/releases/download/v{VERSION}/TabLector-Setup-{VERSION}.exe
