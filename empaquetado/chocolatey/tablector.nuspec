@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>tablector</id>
-    <version>1.2.0</version>
+    <version>1.2.1</version>
     <title>TabLector</title>
     <authors>Sebastián Arévalo</authors>
     <owners>SebastianArevalo87</owners>
@@ -13,7 +13,7 @@
     <projectSourceUrl>https://github.com/SebastianArevalo87/TabLector</projectSourceUrl>
     <packageSourceUrl>https://github.com/SebastianArevalo87/TabLector/tree/main/empaquetado/chocolatey</packageSourceUrl>
     <bugTrackerUrl>https://github.com/SebastianArevalo87/TabLector/issues</bugTrackerUrl>
-    <releaseNotes>https://github.com/SebastianArevalo87/TabLector/releases/tag/v1.2.0</releaseNotes>
+    <releaseNotes>https://github.com/SebastianArevalo87/TabLector/releases/tag/v1.2.1</releaseNotes>
     <copyright>Copyright (C) Sebastián Arévalo</copyright>
     <tags>tablector tablature tabs guitar music musicxml sheet-music player practice foss</tags>
     <summary>Open and play .gp, .gp3, .gp4, .gp5, .gpx and MusicXML tabs for free.</summary>
