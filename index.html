@@ -14,8 +14,10 @@
 </script>
 <title>TabLector</title>
 <script>
-  // En la versión PC (app://) alphaTab va incluido; en la web se usa el CDN.
-  window.AT_BASE = location.protocol === 'app:' ? 'alphatab/' : 'https://cdn.jsdelivr.net/npm/@coderline/alphatab@1/dist/';
+  // En la versión PC (app://) y en la app Android (Capacitor) alphaTab va incluido; en la web se usa el CDN.
+  window.NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  if (window.NATIVE) document.documentElement.classList.add('native');
+  window.AT_BASE = location.protocol === 'app:' || window.NATIVE ? 'alphatab/' : 'https://cdn.jsdelivr.net/npm/@coderline/alphatab@1/dist/';
   document.write('<script src="' + AT_BASE + 'alphaTab.js"><\/script>');
 </script>
 <style>
@@ -80,6 +82,9 @@
   #donatePanel a em { grid-column:2; font-style:normal; font-weight:400; font-size:11px; color:var(--mut); }
   #donatePanel .dn { grid-row:span 2; width:34px; height:34px; border-radius:9px; display:grid; place-items:center; color:#fff; font-size:12px; font-weight:800; }
   #donate:hover { color:#ff6b8a; }
+  /* App Android: sin donaciones (política de pagos de Google Play) ni imprimir (no hay impresión dentro de la app). */
+  .native #donate, .native #donatePanel, .native #wDonate, .native [data-pop=donate], .native [data-x=print] { display:none !important; }
+  .native.mob h4:has(+ #wHelp) { display:none; }
   @media (max-width:1480px) { label.btn span, .brand > span:last-child { display:none; } #bar1 .stepper small { display:none; } #bar2 .lbl, .seg svg { display:none; } }
   @media (max-width:1366px) { #lcd .cell:nth-child(4) { display:none; } }
   /* barra de vista */
@@ -625,6 +630,8 @@ const I18N_EN = {
   'O arrastra aquí una tablatura (.gp, .gp5, .gpx, MusicXML)': 'Or drop a tab here (.gp, .gp5, .gpx, MusicXML)',
   'Ayuda': 'Help',
   'Apoyar TabLector': 'Support TabLector',
+  'Exportar': 'Export',
+  'El archivo es demasiado grande': 'The file is too large',
   'Recientes': 'Recent',
   'Limpiar lista': 'Clear list',
   'Todavía no has abierto ninguna tablatura. Las que abras aparecerán aquí para volver a ellas con un clic.': 'You haven\'t opened any tabs yet. The ones you open will show up here so you can get back to them in one click.',
@@ -867,9 +874,9 @@ $('langSel').value = LANG;
 const viewport = $('viewport');
 
 // ---------- banco de sonidos ----------
-// GeneralUser GS solo viene incluido en la versión PC (pesa ~31 MB).
+// GeneralUser GS solo viene incluido en la versión PC y en la app Android (pesa ~31 MB).
 const SOUNDS = { sonivox: CDN + 'soundfont/sonivox.sf2' };
-if (location.protocol === 'app:') SOUNDS.generaluser = CDN + 'soundfont/GeneralUser-GS.sf2';
+if (location.protocol === 'app:' || window.NATIVE) SOUNDS.generaluser = CDN + 'soundfont/GeneralUser-GS.sf2';
 else $('sound').querySelector('[value=generaluser]').remove();
 let soundChoice = localStorage.getItem('sound') || (SOUNDS.generaluser ? 'generaluser' : 'sonivox');
 if (soundChoice !== 'custom' && !SOUNDS[soundChoice]) soundChoice = 'sonivox';
@@ -1710,6 +1717,7 @@ function clearRange() {
 // ---------- imprimir y exportar ----------
 function fileBase() { return ((score && score.title) || 'cancion').replace(/[\\/:*?"<>|]+/g, '').trim() || 'cancion'; }
 function saveBlob(data, name, type) {
+  if (window.NATIVE) { nativeShare(data, name, type); return; }
   const url = URL.createObjectURL(new Blob([data], { type }));
   const a = document.createElement('a'); a.href = url; a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
@@ -1740,7 +1748,11 @@ async function doExport(kind) {
       api.print(undefined, { display: { resources: { staffLineColor: L.staffLineColor, barSeparatorColor: L.barSeparatorColor, barNumberColor: L.barNumberColor,
         mainGlyphColor: L.mainGlyphColor, secondaryGlyphColor: L.secondaryGlyphColor, scoreInfoColor: L.scoreInfoColor } } });
     } else if (kind === 'midi') {
-      api.downloadMidi();
+      if (window.NATIVE) {
+        const mf = new alphaTab.midi.MidiFile();
+        new alphaTab.midi.MidiFileGenerator(score, api.settings, new alphaTab.midi.AlphaSynthMidiFileHandler(mf, true)).generate();
+        saveBlob(mf.toBinary(), fileBase() + '.mid', 'audio/midi');
+      } else api.downloadMidi();
     } else if (kind === 'gp') {
       const data = new alphaTab.exporter.Gp7Exporter().export(score, api.settings);
       saveBlob(data, fileBase() + '.gp', 'application/octet-stream');
@@ -1799,7 +1811,7 @@ window.addEventListener('keydown', e => {
   else if (k === 'End' && !e.altKey) goEdge(true);
   else if (k === 'Escape') { if (!$('help').hidden) toggleHelp(false); else if (anyPopOpen()) closePops(); else api.stop(); }
   else if (k === 'F1') toggleHelp();
-  else if (ctrl && k.toLowerCase() === 'p' && !e.altKey) doExport('print');
+  else if (ctrl && k.toLowerCase() === 'p' && !e.altKey) { if (!window.NATIVE) doExport('print'); }
   else if (ctrl && k.toLowerCase() === 'o' && !e.altKey && !PC) $('file').click();
   else if (ctrl || e.altKey) handled = false;
   else if (/^[1-9]$/.test(k)) selectTrack(Number(k) - 1);
@@ -2183,6 +2195,44 @@ function setLang(l) {
 }
 $('langSel').onchange = e => setLang(e.target.value);
 if (PC && PC.setLang) PC.setLang(LANG);
+
+// ---------- app Android (Capacitor) ----------
+// Lo propio de Android lo hace el plugin TabLector (android/proyecto/.../TabLectorPlugin.java):
+// abrir archivos desde otras apps, el menú Compartir y la pantalla encendida.
+function nativeShare(data, name, type) {
+  const TL = window.Capacitor.registerPlugin('TabLector');
+  const r = new FileReader();
+  r.onload = () => TL.share({ name, mime: type, data: String(r.result).split(',')[1], title: T('Exportar') })
+    .catch(e => osd(T('No se pudo exportar: {0}', e && e.message ? e.message : e)));
+  r.readAsDataURL(new Blob([data], { type }));
+}
+if (window.NATIVE) {
+  const Cap = window.Capacitor;
+  const TL = Cap.registerPlugin('TabLector'), App = Cap.registerPlugin('App');
+  // El selector de archivos de Android no conoce .gp ni .sf2: se muestra todo.
+  $('file').removeAttribute('accept'); $('sfFile').removeAttribute('accept');
+  // Archivo abierto con «Abrir con» o «Compartir» desde otra app.
+  TL.addListener('fileOpened', f => {
+    if (f.error || !f.data) { showError(f.error === 'too large' ? T('El archivo es demasiado grande') : (f.error || '?')); return; }
+    const bin = atob(f.data), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    closePops(); closeSheets(); toggleHelp(false);
+    loadBytes(bytes.buffer, f.name || 'archivo');
+  });
+  // Pantalla encendida mientras suena.
+  api.playerStateChanged.on(e => { TL.keepAwake({ on: e.state === alphaTab.synth.PlayerState.Playing }); });
+  // Botón Atrás: cierra lo que esté abierto; en la canción vuelve al inicio; en el inicio sale.
+  App.addListener('backButton', () => {
+    const b = document.body.classList;
+    if (!$('help').hidden) toggleHelp(false);
+    else if (b.contains('tOpen') || b.contains('mOpen')) closeSheets();
+    else if (anyPopOpen()) closePops();
+    else if ($('welcome').hidden) { if (playing) api.pause(); showWelcome(); }
+    else App.minimizeApp();
+  });
+  // Al pasar a segundo plano se pausa, como cualquier reproductor que no sigue sonando con la pantalla apagada.
+  App.addListener('pause', () => { if (playing) api.pause(); });
+}
 </script>
 </body>
 </html>

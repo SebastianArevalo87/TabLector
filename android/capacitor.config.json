@@ -1,0 +1,15 @@
+{
+  "appId": "com.tablector",
+  "appName": "TabLector",
+  "webDir": "www",
+  "backgroundColor": "#0e1015",
+  "android": {
+    "path": "proyecto"
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

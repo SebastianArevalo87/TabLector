@@ -1,0 +1,69 @@
+apply plugin: 'com.android.application'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+
+android {
+    namespace = "com.tablector"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.tablector"
+        minSdkVersion rootProject.ext.minSdkVersion
+        // La versión sale de la etiqueta (v1.2.3 → 1.2.3, código 10203); ver .github/workflows/android.yml
+        versionCode((System.getenv("TL_VERSION_CODE") ?: "1") as int)
+        versionName(System.getenv("TL_VERSION_NAME") ?: "0.0.0-dev")
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    // Firma con la llave de subida de Google Play. En GitHub Actions viene de los secretos
+    // ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS y ANDROID_KEY_PASSWORD.
+    def ksFile = System.getenv("TL_KEYSTORE_FILE")
+    signingConfigs {
+        if (ksFile) {
+            subida {
+                storeFile file(ksFile)
+                storePassword System.getenv("TL_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("TL_KEY_ALIAS")
+                keyPassword System.getenv("TL_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        // El .apk de prueba se instala aparte de la versión de Google Play (com.tablector.prueba).
+        debug {
+            applicationIdSuffix ".prueba"
+            versionNameSuffix "-prueba"
+        }
+        release {
+            if (ksFile) signingConfig signingConfigs.subida
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

@@ -45,6 +45,37 @@ También se puede lanzar a mano desde **Actions → Release PC → Run workflow*
 
 La app instalada busca versiones nuevas en los Releases (usa `latest.yml`), así que el repositorio tiene que seguir siendo público.
 
+## Versión Android (Google Play)
+
+La app Android es la misma `index.html` empaquetada con [Capacitor](https://capacitorjs.com/) en `android/`. Lleva alphaTab y los dos bancos de sonido dentro, así que funciona sin internet. Lo propio de Android (abrir archivos desde otras apps, el menú Compartir al exportar, la pantalla encendida mientras suena) está en `android/proyecto/app/src/main/java/com/tablector/TabLectorPlugin.java`; en la página, el bloque «app Android» al final de `index.html` (se activa con `window.NATIVE`). En Android no se muestran las donaciones (política de pagos de Google Play) ni Imprimir.
+
+No hace falta Android Studio: [`.github/workflows/android.yml`](.github/workflows/android.yml) compila al subir la misma etiqueta `v1.2.3` de la versión PC (o a mano desde **Actions → Android → Run workflow**) y deja como artefactos:
+
+- `TabLector-1.2.3.aab`: el paquete para subir a Google Play Console.
+- `TabLector-1.2.3-prueba.apk`: para instalar directo en un teléfono. Se instala aparte (`com.tablector.prueba`), sin chocar con la versión de la tienda.
+
+El código de versión de Android se calcula de la etiqueta: 1.2.3 → 10203.
+
+El `.aab` se firma con la **llave de subida**, que va en estos secretos del repo (**Settings → Secrets and variables → Actions**). Sin ellos solo sale el `.apk` de prueba.
+
+| Secreto | Valor |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | El archivo `.jks` en base64 |
+| `ANDROID_KEYSTORE_PASSWORD` | Contraseña del almacén |
+| `ANDROID_KEY_ALIAS` | Alias de la llave |
+| `ANDROID_KEY_PASSWORD` | Contraseña de la llave |
+
+Google Play guarda la firma definitiva de la app (Play App Signing). Si la llave de subida se pierde, se pide una nueva en Play Console → Integridad de la app.
+
+Para compilar en tu PC (requiere Node.js 24, JDK 21 y el SDK de Android):
+
+```bash
+cd android
+npm install
+npm run sync                 # copia la app web y los sonidos a android/proyecto
+cd proyecto && ./gradlew assembleDebug
+```
+
 ## Firma de código (SignPath)
 
 El workflow de release ya trae los pasos para firmar el instalador y el portable con [SignPath Foundation](https://signpath.org). Están apagados hasta que existan, en **Settings → Secrets and variables → Actions** del repo:
@@ -62,6 +93,7 @@ Con eso, al subir una etiqueta: se compila, se envían los `.exe` a SignPath, el
 
 ```
 index.html                # toda la aplicación (HTML + CSS + JavaScript)
+android/                  # app Android (Capacitor): proyecto/ es el proyecto nativo
 pc/                       # versión PC (Electron)
   main.js                 # ventana, menú, apertura de archivos, actualizaciones
   preload.js              # puente entre la ventana y Electron

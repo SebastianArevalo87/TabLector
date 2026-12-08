@@ -1,0 +1,105 @@
+# Compila la app Android (Capacitor) para Google Play.
+#
+# Se ejecuta al subir una etiqueta de versión (la misma de la versión PC):
+#   git tag v1.2.1
+#   git push origin v1.2.1
+# o a mano desde Actions → "Android" → Run workflow.
+#
+# Deja como artefactos:
+#   - TabLector-<versión>.aab  → el paquete que se sube a Google Play (firmado con la llave de subida)
+#   - TabLector-<versión>-prueba.apk → para instalar directo en un teléfono y probar
+#
+# La firma usa estos secretos del repo (Settings → Secrets and variables → Actions):
+#   ANDROID_KEYSTORE_BASE64   la llave de subida (.jks) en base64
+#   ANDROID_KEYSTORE_PASSWORD contraseña del almacén
+#   ANDROID_KEY_ALIAS         alias de la llave (p. ej. "subida")
+#   ANDROID_KEY_PASSWORD      contraseña de la llave (si es la misma, repetirla)
+# Sin ellos solo se genera el .apk de prueba.
+name: Android
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: android/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Guardar el banco de sonidos entre compilaciones
+        uses: actions/cache@v4
+        with:
+          path: android/soundfonts
+          key: soundfonts-generaluser-gs
+
+      - name: Instalar dependencias y copiar la app web
+        run: |
+          npm ci
+          npm run sync
+
+      - name: Versión (de la etiqueta v1.2.3, o de package.json)
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF_NAME#v}"; else V="$(node -p "require('./package.json').version")"; fi
+          IFS=. read -r MA MI PA <<< "${V%%-*}"
+          echo "TL_VERSION_NAME=$V" >> "$GITHUB_ENV"
+          echo "TL_VERSION_CODE=$(( MA * 10000 + MI * 100 + PA ))" >> "$GITHUB_ENV"
+          echo "Versión $V (código $(( MA * 10000 + MI * 100 + PA )))"
+
+      - name: Preparar la llave de subida
+        if: env.ANDROID_KEYSTORE_BASE64 != ''
+        shell: bash
+        env:
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/subida.jks"
+          {
+            echo "TL_KEYSTORE_FILE=$RUNNER_TEMP/subida.jks"
+            echo "TL_KEYSTORE_PASSWORD=$KS_PASS"
+            echo "TL_KEY_ALIAS=$KEY_ALIAS"
+            echo "TL_KEY_PASSWORD=${KEY_PASS:-$KS_PASS}"
+          } >> "$GITHUB_ENV"
+
+      - name: Compilar
+        working-directory: android/proyecto
+        shell: bash
+        run: |
+          chmod +x gradlew
+          TAREAS="assembleDebug"
+          if [ -n "$TL_KEYSTORE_FILE" ]; then TAREAS="bundleRelease $TAREAS"; else echo "::warning::Sin la llave de subida (secretos ANDROID_*): solo se genera el .apk de prueba."; fi
+          ./gradlew --no-daemon $TAREAS
+          mkdir -p ../salida
+          cp app/build/outputs/apk/debug/app-debug.apk "../salida/TabLector-$TL_VERSION_NAME-prueba.apk"
+          if [ -n "$TL_KEYSTORE_FILE" ]; then cp app/build/outputs/bundle/release/app-release.aab "../salida/TabLector-$TL_VERSION_NAME.aab"; fi
+          ls -la ../salida
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TabLector-Android-${{ env.TL_VERSION_NAME }}
+          path: android/salida/*
+          if-no-files-found: error

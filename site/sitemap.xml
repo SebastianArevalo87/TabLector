@@ -33,4 +33,18 @@
     <lastmod>2026-12-08</lastmod>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://sebastianarevalo87.github.io/TabLector/privacidad/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sebastianarevalo87.github.io/TabLector/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sebastianarevalo87.github.io/TabLector/en/privacy/"/>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://sebastianarevalo87.github.io/TabLector/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sebastianarevalo87.github.io/TabLector/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sebastianarevalo87.github.io/TabLector/en/privacy/"/>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.3</priority>
+  </url>
 </urlset>
