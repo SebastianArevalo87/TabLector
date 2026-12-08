@@ -14,5 +14,13 @@ contextBridge.exposeInMainWorld('lectorPC', {
   checkUpdates: () => ipcRenderer.invoke('update-check'),
   downloadUpdate: () => ipcRenderer.invoke('update-download'),
   installUpdate: () => ipcRenderer.invoke('update-install'),
-  onUpdate: cb => ipcRenderer.on('update', (_e, s) => cb(s))
+  onUpdate: cb => ipcRenderer.on('update', (_e, s) => cb(s)),
+  // Tablaturas recientes (pantalla de inicio)
+  recentList: () => ipcRenderer.invoke('recent-list'),
+  recentAdd: r => ipcRenderer.invoke('recent-add', r),
+  recentRemove: id => ipcRenderer.invoke('recent-remove', id),
+  recentClear: () => ipcRenderer.invoke('recent-clear'),
+  recentOpen: id => ipcRenderer.invoke('recent-open', id),
+  // Idioma de los menús
+  setLang: l => ipcRenderer.invoke('set-lang', l)
 });

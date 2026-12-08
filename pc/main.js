@@ -6,6 +6,7 @@ const { pathToFileURL } = require('url');
 
 const WEB_DIR = path.join(__dirname, 'web');
 const DONATE_URL = 'https://link.mercadopago.cl/se1sd0ce';
+const DONATE_URL_EN = 'https://ko-fi.com/sebastianalonso0893';
 const RELEASES_URL = 'https://github.com/SebastianArevalo87/TabLector/releases/latest';
 const RELEASES_API = 'https://api.github.com/repos/SebastianArevalo87/TabLector/releases/latest';
 // La versión portable (un solo .exe) no se puede actualizar sola: solo avisa.
@@ -22,6 +23,10 @@ protocol.registerSchemesAsPrivileged([{
 }]);
 
 let win = null;
+// Idioma de menús y diálogos: lo elige la ventana (o el del sistema la primera vez).
+let lang = 'es';
+const L = (es, en) => lang === 'en' ? en : es;
+const donateUrl = () => lang === 'en' ? DONATE_URL_EN : DONATE_URL;
 let pendingFile = null; // archivo pedido antes de que la ventana esté lista
 
 function fileFromArgs(argv) {
@@ -30,14 +35,14 @@ function fileFromArgs(argv) {
 }
 
 function readFile(p) {
-  return { name: path.basename(p), data: fs.readFileSync(p) };
+  return { name: path.basename(p), path: p, data: fs.readFileSync(p) };
 }
 
 function openPath(p) {
   if (!p) return;
   let file;
   try { file = readFile(p); }
-  catch (e) { dialog.showErrorBox('TabLector', 'No se pudo abrir el archivo:\n' + e.message); return; }
+  catch (e) { dialog.showErrorBox('TabLector', L('No se pudo abrir el archivo:\n', 'Could not open the file:\n') + e.message); return false; }
   app.addRecentDocument(p);
   if (win && !win.webContents.isLoading()) {
     win.webContents.send('open-file', file);
@@ -46,6 +51,7 @@ function openPath(p) {
   } else {
     pendingFile = file;
   }
+  return true;
 }
 
 // Configuración guardada (por ahora, solo el banco de sonidos propio)
@@ -55,7 +61,7 @@ function writeConfig(c) { fs.writeFileSync(CONFIG(), JSON.stringify(c, null, 2))
 
 async function pickSoundFont() {
   const r = await dialog.showOpenDialog(win, {
-    title: 'Elegir banco de sonidos',
+    title: L('Elegir banco de sonidos', 'Choose a sound bank'),
     properties: ['openFile'],
     filters: [{ name: 'SoundFont', extensions: ['sf2', 'sf3'] }]
   });
@@ -65,7 +71,7 @@ async function pickSoundFont() {
     const f = readFile(p);
     writeConfig({ ...readConfig(), soundFont: p });
     return f;
-  } catch (e) { dialog.showErrorBox('TabLector', 'No se pudo leer el banco de sonidos:\n' + e.message); return null; }
+  } catch (e) { dialog.showErrorBox('TabLector', L('No se pudo leer el banco de sonidos:\n', 'Could not read the sound bank:\n') + e.message); return null; }
 }
 function savedSoundFont() {
   const p = readConfig().soundFont;
@@ -75,11 +81,11 @@ function savedSoundFont() {
 
 async function showOpenDialog() {
   const r = await dialog.showOpenDialog(win, {
-    title: 'Abrir tablatura',
+    title: L('Abrir tablatura', 'Open tab'),
     properties: ['openFile'],
     filters: [
-      { name: 'Tablaturas (.gp, .gp3-5, .gpx, MusicXML)', extensions: EXTS },
-      { name: 'Todos los archivos', extensions: ['*'] }
+      { name: L('Tablaturas', 'Tabs') + ' (.gp, .gp3-5, .gpx, MusicXML)', extensions: EXTS },
+      { name: L('Todos los archivos', 'All files'), extensions: ['*'] }
     ]
   });
   if (!r.canceled && r.filePaths[0]) openPath(r.filePaths[0]);
@@ -106,7 +112,7 @@ async function checkUpdates() {
   if (IS_PORTABLE || !autoUpdater) {
     try {
       const r = await net.fetch(RELEASES_API, { headers: { 'User-Agent': 'TabLector', Accept: 'application/vnd.github+json' } });
-      if (!r.ok) throw new Error('GitHub respondió ' + r.status);
+      if (!r.ok) throw new Error('GitHub ' + r.status);
       const v = String((await r.json()).tag_name || '').replace(/^v/, '');
       sendUpdate(isNewer(v, app.getVersion()) ? { status: 'available', version: v, portable: true } : { status: 'none', version: app.getVersion() });
     } catch (e) { sendUpdate({ status: 'error', message: e.message }); }
@@ -122,46 +128,53 @@ async function downloadUpdate() {
 function buildMenu() {
   const send = (action) => () => win && win.webContents.send('menu', action);
   Menu.setApplicationMenu(Menu.buildFromTemplate([
-    { label: 'Archivo', submenu: [
-      { label: 'Abrir…', accelerator: 'CmdOrCtrl+O', click: showOpenDialog },
+    { label: L('Archivo', 'File'), submenu: [
+      { label: L('Abrir…', 'Open…'), accelerator: 'CmdOrCtrl+O', click: showOpenDialog },
+      { label: L('Inicio (recientes)', 'Home (recent files)'), click: send('home') },
       { type: 'separator' },
-      { label: 'Imprimir o guardar como PDF…', accelerator: 'CmdOrCtrl+P', registerAccelerator: false, click: send('print') },
-      { label: 'Descargar MIDI…', click: send('midi') },
-      { label: 'Exportar audio (WAV)…', click: send('wav') },
-      { label: 'Guardar como archivo .gp…', click: send('gp') },
+      { label: L('Imprimir o guardar como PDF…', 'Print or save as PDF…'), accelerator: 'CmdOrCtrl+P', registerAccelerator: false, click: send('print') },
+      { label: L('Descargar MIDI…', 'Download MIDI…'), click: send('midi') },
+      { label: L('Exportar audio (WAV)…', 'Export audio (WAV)…'), click: send('wav') },
+      { label: L('Guardar como archivo .gp…', 'Save as .gp file…'), click: send('gp') },
       { type: 'separator' },
-      { label: 'Salir', role: 'quit' }
+      { label: L('Salir', 'Exit'), role: 'quit' }
     ] },
-    { label: 'Reproducción', submenu: [
-      { label: 'Reproducir / Pausa', accelerator: 'Space', registerAccelerator: false, click: send('playPause') },
-      { label: 'Detener', accelerator: 'CmdOrCtrl+.', click: send('stop') }
+    { label: L('Reproducción', 'Playback'), submenu: [
+      { label: L('Reproducir / Pausa', 'Play / Pause'), accelerator: 'Space', registerAccelerator: false, click: send('playPause') },
+      { label: L('Detener', 'Stop'), accelerator: 'CmdOrCtrl+.', click: send('stop') }
     ] },
-    { label: 'Tono', submenu: [
-      { label: 'Subir medio tono', accelerator: 'CmdOrCtrl+Up', click: send('toneUp') },
-      { label: 'Bajar medio tono', accelerator: 'CmdOrCtrl+Down', click: send('toneDown') },
-      { label: 'Tono original', accelerator: 'CmdOrCtrl+0', click: send('toneReset') }
+    { label: L('Tono', 'Key'), submenu: [
+      { label: L('Subir medio tono', 'Up a half step'), accelerator: 'CmdOrCtrl+Up', click: send('toneUp') },
+      { label: L('Bajar medio tono', 'Down a half step'), accelerator: 'CmdOrCtrl+Down', click: send('toneDown') },
+      { label: L('Tono original', 'Original key'), accelerator: 'CmdOrCtrl+0', click: send('toneReset') }
     ] },
-    { label: 'Ver', submenu: [
-      { label: 'Acercar', accelerator: 'CmdOrCtrl+=', click: send('zoomIn') },
-      { label: 'Alejar', accelerator: 'CmdOrCtrl+-', click: send('zoomOut') },
+    { label: L('Ver', 'View'), submenu: [
+      { label: L('Acercar', 'Zoom in'), accelerator: 'CmdOrCtrl+=', click: send('zoomIn') },
+      { label: L('Alejar', 'Zoom out'), accelerator: 'CmdOrCtrl+-', click: send('zoomOut') },
       { type: 'separator' },
-      { label: 'Mostrar / ocultar mástil', accelerator: 'F', registerAccelerator: false, click: send('fretboard') },
+      { label: L('Mostrar / ocultar mástil', 'Show / hide fretboard'), accelerator: 'F', registerAccelerator: false, click: send('fretboard') },
       { type: 'separator' },
-      { label: 'Pantalla completa', role: 'togglefullscreen' },
-      { label: 'Herramientas de desarrollo', role: 'toggleDevTools' }
+      { label: L('Idioma', 'Language'), submenu: [
+        { label: 'Español', type: 'radio', checked: lang === 'es', click: send('lang-es') },
+        { label: 'English', type: 'radio', checked: lang === 'en', click: send('lang-en') }
+      ] },
+      { type: 'separator' },
+      { label: L('Pantalla completa', 'Full screen'), role: 'togglefullscreen' },
+      { label: L('Herramientas de desarrollo', 'Developer tools'), role: 'toggleDevTools' }
     ] },
-    { label: 'Ayuda', submenu: [
-      { label: 'Buscar actualizaciones…', click: send('checkUpdates') },
-      { label: 'Atajos de teclado', accelerator: 'F1', registerAccelerator: false, click: send('help') },
+    { label: L('Ayuda', 'Help'), submenu: [
+      { label: L('Buscar actualizaciones…', 'Check for updates…'), click: send('checkUpdates') },
+      { label: L('Atajos de teclado', 'Keyboard shortcuts'), accelerator: 'F1', registerAccelerator: false, click: send('help') },
       { type: 'separator' },
-      { label: '❤ Apoyar TabLector…', click: () => shell.openExternal(DONATE_URL) },
+      { label: L('❤ Apoyar TabLector…', '❤ Support TabLector…'), click: () => shell.openExternal(donateUrl()) },
       { type: 'separator' },
-      { label: 'Sitio de alphaTab', click: () => shell.openExternal('https://alphatab.net') },
-      { label: 'Acerca de TabLector', click: () => dialog.showMessageBox(win, {
-        buttons: ['Cerrar', '❤ Apoyar el proyecto'], defaultId: 0, cancelId: 0,
+      { label: L('Sitio de alphaTab', 'alphaTab website'), click: () => shell.openExternal('https://alphatab.net') },
+      { label: L('Acerca de TabLector', 'About TabLector'), click: () => dialog.showMessageBox(win, {
+        buttons: [L('Cerrar', 'Close'), L('❤ Apoyar el proyecto', '❤ Support the project')], defaultId: 0, cancelId: 0,
         title: 'TabLector', message: 'TabLector ' + app.getVersion(),
-        detail: 'Lector y reproductor de tablaturas.\n© 2026 Sebastián Arévalo · Software libre bajo licencia GPL-3.0.\nCódigo original: github.com/SebastianArevalo87/TabLector\n\nUsa alphaTab (MPL-2.0). No está afiliado a Guitar Pro ni a Arobas Music.\n\nTabLector es gratis. Si te sirve, puedes apoyar su desarrollo con una donación.'
-      }).then(r => { if (r.response === 1) shell.openExternal(DONATE_URL); }) }
+        detail: L('Lector y reproductor de tablaturas.\n© 2026 Sebastián Arévalo · Software libre bajo licencia GPL-3.0.\nCódigo original: github.com/SebastianArevalo87/TabLector\n\nUsa alphaTab (MPL-2.0). No está afiliado a Guitar Pro ni a Arobas Music.\n\nTabLector es gratis. Si te sirve, puedes apoyar su desarrollo con una donación.',
+          'Tab reader and player.\n© 2026 Sebastián Arévalo · Free software under the GPL-3.0 license.\nOriginal code: github.com/SebastianArevalo87/TabLector\n\nUses alphaTab (MPL-2.0). Not affiliated with Guitar Pro or Arobas Music.\n\nTabLector is free. If it helps you, you can support its development with a donation.')
+      }).then(r => { if (r.response === 1) shell.openExternal(donateUrl()); }) }
     ] }
   ]));
 }
@@ -214,11 +227,30 @@ if (!app.requestSingleInstanceLock()) {
     ipcMain.handle('saved-soundfont', savedSoundFont);
     ipcMain.handle('update-check', checkUpdates);
     ipcMain.handle('update-download', downloadUpdate);
+    // tablaturas recientes (pantalla de inicio)
+    const RECENT_MAX = 12;
+    ipcMain.handle('recent-list', () => (readConfig().recent || []).map(e => ({ ...e, id: e.path, exists: fs.existsSync(e.path) })));
+    ipcMain.handle('recent-add', (_e, r) => {
+      if (!r || !r.path) return;
+      const c = readConfig();
+      c.recent = [{ path: r.path, name: r.name || path.basename(r.path), title: r.title || '', artist: r.artist || '', time: Date.now() },
+        ...(c.recent || []).filter(x => x.path !== r.path)].slice(0, RECENT_MAX);
+      writeConfig(c);
+    });
+    ipcMain.handle('recent-remove', (_e, id) => { const c = readConfig(); c.recent = (c.recent || []).filter(x => x.path !== id); writeConfig(c); });
+    ipcMain.handle('recent-clear', () => { const c = readConfig(); c.recent = []; writeConfig(c); app.clearRecentDocuments(); });
+    ipcMain.handle('recent-open', (_e, id) => fs.existsSync(id) ? openPath(id) === true : false);
+    ipcMain.handle('set-lang', (_e, l) => {
+      const v = l === 'en' ? 'en' : 'es';
+      if (v === lang) return;
+      lang = v; writeConfig({ ...readConfig(), lang }); buildMenu();
+    });
     ipcMain.handle('update-install', () => { if (autoUpdater) autoUpdater.quitAndInstall(); });
 
     const f = fileFromArgs(process.argv);
     if (f) openPath(f);
 
+    lang = readConfig().lang || (app.getLocale().toLowerCase().startsWith('es') ? 'es' : 'en');
     buildMenu();
     createWindow();
   });

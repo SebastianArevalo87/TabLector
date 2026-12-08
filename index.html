@@ -200,6 +200,41 @@
   .band .db { color:var(--txt); font-variant-numeric:tabular-nums; }
 
 
+  #langSel { background:transparent; border-color:transparent; color:var(--mut); font-size:12px; padding:4px 6px; }
+  #langSel:hover { color:var(--txt); border-color:var(--line); }
+  .brand { cursor:pointer; }
+  /* pantalla de inicio (sin tablatura abierta) */
+  #welcome { position:absolute; inset:0; z-index:1000; background:var(--bg); overflow:auto; display:flex; justify-content:center; align-items:flex-start; padding:48px 32px; }
+  #welcome[hidden], #wClear[hidden] { display:none; }
+  #welcome .wbox { width:min(980px,100%); display:grid; grid-template-columns:minmax(260px,1fr) minmax(320px,1.5fr); gap:48px; }
+  #welcome .whead { display:flex; align-items:center; gap:16px; margin-bottom:28px; }
+  #welcome .whead .logo { width:56px; height:56px; border-radius:16px; background:linear-gradient(135deg,var(--acc),#7b5cf7); display:grid; place-items:center; color:#fff; }
+  #welcome .whead .logo svg { width:34px; height:34px; }
+  #welcome h1 { margin:0; font-size:30px; letter-spacing:.01em; }
+  #welcome .whead p { margin:2px 0 0; color:var(--mut); }
+  #welcome h4 { margin:22px 0 8px; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--mut); display:flex; justify-content:space-between; align-items:center; }
+  #welcome h4:first-of-type { margin-top:0; }
+  .wact { display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:transparent; border:1px solid transparent; padding:9px 10px; border-radius:10px; color:var(--acc); font-size:14px; }
+  .wact:hover { background:var(--panel); border-color:var(--line); }
+  .wact span { flex:1; }
+  .wact kbd { color:var(--mut); }
+  .wact svg.ico { width:20px; height:20px; }
+  .wdrop { margin:10px 0 0; border:1.5px dashed var(--line); border-radius:12px; padding:18px; color:var(--mut); font-size:13px; text-align:center; }
+  body.dragging .wdrop { border-color:var(--acc); color:var(--txt); }
+  #recentList { display:flex; flex-direction:column; gap:2px; }
+  .rec { display:grid; grid-template-columns:38px 1fr auto; gap:0 12px; align-items:center; padding:9px 10px; border-radius:10px; cursor:pointer; border:1px solid transparent; }
+  .rec:hover { background:var(--panel); border-color:var(--line); }
+  .rec .ri { grid-row:span 2; width:38px; height:38px; border-radius:10px; background:var(--panel2); display:grid; place-items:center; color:var(--acc); }
+  .rec .ri svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .rec b { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .rec small { grid-column:2; color:var(--mut); font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .rec time { color:var(--mut); font-size:11.5px; white-space:nowrap; }
+  .rec .rx { grid-column:3; grid-row:2; justify-self:end; visibility:hidden; background:transparent; border:0; color:var(--mut); padding:0 4px; font-size:13px; }
+  .rec:hover .rx { visibility:visible; }
+  .rec .rx:hover { color:#ff6b8a; }
+  .rec.missing { opacity:.5; }
+  .rempty { color:var(--mut); font-size:13px; padding:14px 10px; border:1px dashed var(--line); border-radius:12px; }
+  @media (max-width:820px) { #welcome .wbox { grid-template-columns:1fr; gap:24px; } }
   #help { position:fixed; inset:0; background:rgba(0,0,0,.55); display:grid; place-items:center; z-index:10000; }
   #help[hidden] { display:none; }
   #help .box { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 22px; width:min(600px,92vw); max-height:90vh; overflow:auto; box-shadow:0 20px 60px rgba(0,0,0,.5); }
@@ -218,7 +253,7 @@
 </head>
 <body>
 <header id="bar1">
-  <div class="brand"><span class="logo"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span><span>TabLector</span></div>
+  <div class="brand" title="Inicio: tablaturas recientes"><span class="logo"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span><span>TabLector</span></div>
   <label class="btn" title="Abrir una tablatura (Ctrl+O)"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Abrir archivo…</span><input type="file" id="file" accept=".gp,.gp3,.gp4,.gp5,.gpx,.musicxml,.xml,.mxl" hidden></label>
   <span class="sep"></span>
   <div class="transport">
@@ -336,6 +371,7 @@
   </div>
   <span class="sp"></span>
   <span id="status"></span>
+  <select id="langSel" title="Idioma / Language"><option value="es">Español</option><option value="en">English</option></select>
   <button id="donate" title="TabLector es gratis: si te sirve, puedes apoyarlo con una donación">❤ Apoyar</button>
   <div id="donatePanel" class="pop" hidden>
     <b>Apoya TabLector</b>
@@ -358,6 +394,23 @@
       <div id="drop">Cargando…</div>
     </div>
     <div id="osd"></div>
+    <div id="welcome" hidden>
+      <div class="wbox">
+        <div>
+          <div class="whead"><span class="logo"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span><div><h1>TabLector</h1><p>Lee, escucha y practica tus tablaturas</p></div></div>
+          <h4>Empezar</h4>
+          <button class="wact" id="wOpen"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Abrir archivo…</span><kbd>Ctrl+O</kbd></button>
+          <div class="wdrop">O arrastra aquí una tablatura (.gp, .gp5, .gpx, MusicXML)</div>
+          <h4>Ayuda</h4>
+          <button class="wact" id="wHelp"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Atajos de teclado</span><kbd>?</kbd></button>
+          <button class="wact" id="wDonate"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Apoyar TabLector</span></button>
+        </div>
+        <div>
+          <h4>Recientes <button id="wClear" class="lite" hidden>Limpiar lista</button></h4>
+          <div id="recentList"></div>
+        </div>
+      </div>
+    </div>
     <div id="fretPanel">
       <div id="fretHead">
         <span class="icon" id="fretIcon"></span>
@@ -403,6 +456,249 @@
 <script>
 const CDN = new URL(window.AT_BASE, location.href).href;
 const $ = id => document.getElementById(id);
+
+// ---------- idioma (español / inglés) ----------
+// Los textos se escriben en español y se traducen con este diccionario.
+const I18N_EN = {
+  'Inicio: tablaturas recientes': 'Home: recent tabs',
+  'Lee, escucha y practica tus tablaturas': 'Read, hear and practice your tabs',
+  'Empezar': 'Start',
+  'O arrastra aquí una tablatura (.gp, .gp5, .gpx, MusicXML)': 'Or drop a tab here (.gp, .gp5, .gpx, MusicXML)',
+  'Ayuda': 'Help',
+  'Apoyar TabLector': 'Support TabLector',
+  'Recientes': 'Recent',
+  'Limpiar lista': 'Clear list',
+  'Todavía no has abierto ninguna tablatura. Las que abras aparecerán aquí para volver a ellas con un clic.': 'You haven\'t opened any tabs yet. The ones you open will show up here so you can get back to them in one click.',
+  'Quitar de la lista': 'Remove from the list',
+  'El archivo ya no está en esa carpeta': 'The file is no longer in that folder',
+  'No se encontró el archivo: lo quité de la lista': 'File not found: removed from the list',
+  'recién': 'just now', 'hace {0} min': '{0} min ago', 'hace {0} h': '{0} h ago', 'ayer': 'yesterday', 'hace {0} días': '{0} days ago',
+  // barra superior y paneles
+  'Abrir una tablatura (Ctrl+O)': 'Open a tab file (Ctrl+O)',
+  'Compás anterior (Ctrl+←)': 'Previous bar (Ctrl+←)',
+  'Reproducir / pausa (Espacio)': 'Play / pause (Space)',
+  'Compás siguiente (Ctrl+→)': 'Next bar (Ctrl+→)',
+  'Detener (Esc)': 'Stop (Esc)',
+  'Posición en la canción': 'Position in the song',
+  'Velocidad de reproducción (+ / −)': 'Playback speed (+ / −)',
+  'Más lento (−)': 'Slower (−)',
+  'Más rápido (+)': 'Faster (+)',
+  'Metrónomo (M)': 'Metronome (M)',
+  'Cuenta antes de empezar (C)': 'Count-in before playing (C)',
+  'Oír la nota al hacer clic sobre ella (O)': 'Hear a note when you click it (O)',
+  'Repetir (L). Marca el rango con A y B, o arrastra sobre la partitura': 'Loop (L). Set the range with A and B, or drag over the score',
+  'Mostrar u ocultar el mástil (F)': 'Show or hide the fretboard (F)',
+  'Imprimir y exportar': 'Print and export',
+  'Volumen, sonido y ecualizador': 'Volume, sound and equalizer',
+  'Buscar actualizaciones de TabLector': 'Check for TabLector updates',
+  'Atajos de teclado (?)': 'Keyboard shortcuts (?)',
+  'Doble clic: 100 %': 'Double-click: 100 %',
+  'Banco de sonidos con que se tocan los instrumentos': 'Sound bank used to play the instruments',
+  'Ajustes rápidos': 'Presets',
+  'Dejar todo en 0 dB': 'Reset everything to 0 dB',
+  'Cómo se ordenan los compases': 'How bars are laid out',
+  'Qué pentagramas mostrar': 'Which staves to show',
+  'Color de la hoja': 'Sheet color',
+  'Alejar': 'Zoom out',
+  'Acercar': 'Zoom in',
+  'Subir o bajar el tono de toda la canción (partitura, tablatura y sonido)': 'Transpose the whole song (score, tab and sound)',
+  'Bajar medio tono': 'Down a half step',
+  'Subir medio tono': 'Up a half step',
+  'Volver al tono original': 'Back to the original key',
+  'Más opciones de vista': 'More view options',
+  'TabLector es gratis: si te sirve, puedes apoyarlo con una donación': 'TabLector is free: if it helps you, you can support it with a donation',
+  'Cerrar': 'Close',
+  'Mostrar en el mástil el número de traste o el nombre de la nota (N)': 'Show fret numbers or note names on the fretboard (N)',
+  'Ocultar el mástil (F)': 'Hide the fretboard (F)',
+  'Cerrar (Esc)': 'Close (Esc)',
+  'Abrir archivo…': 'Open file…',
+  'Ninguna canción abierta': 'No song open',
+  'Arrastra un archivo .gp / .gp5 / .gpx aquí': 'Drop a .gp / .gp5 / .gpx file here',
+  'Compás': 'Bar',
+  'Tiempo': 'Time',
+  'Métrica': 'Meter',
+  'Velocidad': 'Speed',
+  'Imprimir o guardar como PDF': 'Print or save as PDF',
+  'Descargar MIDI (.mid)': 'Download MIDI (.mid)',
+  'Exportar audio (.wav)': 'Export audio (.wav)',
+  'Guardar como archivo .gp': 'Save as .gp file',
+  'Se exporta la canción completa, con los volúmenes, silencios y el tono actuales.': 'The whole song is exported with the current volumes, mutes and key.',
+  'Volumen general': 'Master volume',
+  'Sonido': 'Sound',
+  'Básico (liviano)': 'Basic (light)',
+  'GeneralUser GS (realista)': 'GeneralUser GS (realistic)',
+  'Cargar .sf2…': 'Load .sf2…',
+  'Ecualizador': 'Equalizer',
+  'Plano': 'Flat',
+  'Guitarra al frente': 'Guitar up front',
+  'Más graves': 'More bass',
+  'Más brillo': 'Brighter',
+  'Cálido': 'Warm',
+  'Personalizado': 'Custom',
+  'Vista': 'View',
+  'Página': 'Page',
+  'Partitura + tab': 'Score + tab',
+  'Tablatura': 'Tab',
+  'Partitura': 'Score',
+  'Hoja oscura': 'Dark sheet',
+  'Hoja clara': 'Light sheet',
+  'Solo tablatura': 'Tab only',
+  'Solo partitura': 'Score only',
+  'Oscura': 'Dark',
+  'Clara': 'Light',
+  'Tono': 'Key',
+  'Original': 'Original',
+  '⚠ Hay notas bajo el traste 0': '⚠ Some notes fall below fret 0',
+  'Opciones': 'Options',
+  'Ritmo en la tablatura': 'Rhythm in the tab',
+  'Automático': 'Automatic',
+  'Con plicas': 'With stems',
+  'Con barras': 'With beams',
+  'Oculto': 'Hidden',
+  'Compases por línea': 'Bars per line',
+  'Al reproducir': 'While playing',
+  'Seguir el cursor': 'Follow the cursor',
+  'Pasar de página al salir': 'Turn the page at the edge',
+  'Desplazamiento suave': 'Smooth scrolling',
+  'No mover la vista': 'Don\'t move the view',
+  'Notación extra': 'Extra notation',
+  'Notación numérica (cifrado)': 'Numbered notation (jianpu)',
+  'Notación rítmica con barras (slash)': 'Slash rhythm notation',
+  'Ocultar pentagramas vacíos': 'Hide empty staves',
+  'Mostrar en la partitura': 'Show on the score',
+  'Diagramas de acordes': 'Chord diagrams',
+  'Nombres de acordes': 'Chord names',
+  'Letra': 'Lyrics',
+  'Digitación': 'Fingering',
+  'Afinación al inicio': 'Tuning at the start',
+  'Resaltar las notas que suenan': 'Highlight the notes being played',
+  '❤ Apoyar': '❤ Support',
+  'Apoya TabLector': 'Support TabLector',
+  'Es gratis y sin publicidad. Si te sirve, puedes aportar lo que quieras:': 'It\'s free and ad-free. If it helps you, give whatever you like:',
+  'Ideal si estás en Chile': 'Best if you are in Chile',
+  'Desde cualquier país, con tarjeta o PayPal': 'From any country, by card or PayPal',
+  'Pistas': 'Tracks',
+  'cambia de pista ·': 'change track ·',
+  '+clic para ver varias a la vez': '+click to view several at once',
+  'Cargando…': 'Loading…',
+  'Mástil': 'Fretboard',
+  'Trastes': 'Frets',
+  'Notas': 'Notes',
+  'Idioma': 'Language',
+  // ayuda
+  'Atajos de teclado': 'Keyboard shortcuts',
+  'Espacio': 'Space',
+  'Reproducir / pausa': 'Play / pause',
+  'Detenido: nota anterior / siguiente.': 'Stopped: previous / next note.',
+  'Sonando: compás anterior / siguiente.': 'Playing: previous / next bar.',
+  'Compás anterior / siguiente': 'Previous / next bar',
+  'Inicio': 'Home',
+  'Fin': 'End',
+  'Ir al principio / al último compás': 'Go to the start / last bar',
+  'Pista anterior / siguiente': 'Previous / next track',
+  'Ir a la pista con ese número': 'Go to the track with that number',
+  '+ clic': '+ click',
+  'Sobre una pista: verla junto a las demás': 'On a track: view it together with the others',
+  'Detener y volver al principio': 'Stop and go back to the start',
+  'Mostrar / ocultar el mástil': 'Show / hide the fretboard',
+  'Mástil: ver número de traste o nombre de la nota': 'Fretboard: fret number or note name',
+  'Repetir · Metrónomo · Cuenta': 'Loop · Metronome · Count-in',
+  'Marcar el inicio (A) y el fin (B) del rango a repetir · quitar el rango (X)': 'Set the start (A) and end (B) of the loop range · clear the range (X)',
+  'Oír la nota al hacer clic sobre ella': 'Hear a note when you click it',
+  'Más / menos velocidad': 'Faster / slower',
+  'Subir / bajar medio tono': 'Up / down a half step',
+  'Esta ayuda': 'This help',
+  'TabLector © 2026 Sebastián Arévalo · Software libre bajo licencia': 'TabLector © 2026 Sebastián Arévalo · Free software under the',
+  'Código original en GitHub': 'Original code on GitHub',
+  // textos que arma el código
+  'Graves': 'Bass', 'Medios graves': 'Low mids', 'Medios': 'Mids', 'Presencia': 'Presence', 'Agudos': 'Treble',
+  'Guitarra acústica': 'Acoustic guitar', 'Guitarra eléctrica': 'Electric guitar', 'Guitarra': 'Guitar', 'Bajo': 'Bass',
+  'Batería': 'Drums', 'Piano': 'Piano', 'Teclado / órgano': 'Keys / organ', 'Sintetizador': 'Synth', 'Cuerdas': 'Strings',
+  'Voz': 'Vocals', 'Vientos': 'Winds', 'Instrumento': 'Instrument',
+  'Estándar': 'Standard', '½ tono abajo': 'Half step down', '1 tono abajo': 'Whole step down',
+  'Estándar 7 cuerdas': 'Standard 7-string', 'Estándar 5 cuerdas': 'Standard 5-string', 'Estándar 6 cuerdas': 'Standard 6-string',
+  'Cargando {0}…': 'Loading {0}…',
+  'No se pudo leer el archivo: {0}': 'Could not read the file: {0}',
+  'Sin título': 'Untitled',
+  'Dibujando…': 'Rendering…',
+  '{0} cuerdas': '{0} strings',
+  'afinación {0}': 'tuning {0}',
+  'cejilla {0}': 'capo {0}',
+  'cejilla en el traste {0}': 'capo on fret {0}',
+  '1 pista': '1 track', '{0} pistas': '{0} tracks',
+  'Silenciar': 'Mute', 'Solo': 'Solo',
+  'Volumen de la pista (doble clic: 100 %)': 'Track volume (double-click: 100 %)',
+  'Pista {0}': 'Track {0}',
+  'Clic: ver esta pista · Ctrl+clic: verla junto a las demás': 'Click: view this track · Ctrl+click: view it with the others',
+  'Pista {0}: {1}': 'Track {0}: {1}',
+  '{0} tono': '{0} step', '{0} tonos': '{0} steps',
+  'Abre una canción para ver dónde va cada nota': 'Open a song to see where every note goes',
+  'La batería no usa mástil: sigue los golpes en la partitura.': 'Drums have no fretboard: follow the hits on the score.',
+  'Mástil: nombres de las notas': 'Fretboard: note names',
+  'Mástil: números de traste': 'Fretboard: fret numbers',
+  'Compás {0}': 'Bar {0}',
+  'Último compás': 'Last bar',
+  'Principio': 'Start',
+  'Cargando sonidos {0}%': 'Loading sounds {0}%',
+  'Cargando sonidos…': 'Loading sounds…',
+  'Velocidad {0}': 'Speed {0}',
+  'Repetir compases {0} a {1}': 'Loop bars {0} to {1}',
+  'Inicio del rango: compás {0}': 'Range start: bar {0}',
+  'Fin del rango: compás {0}': 'Range end: bar {0}',
+  'Rango quitado: se toca la canción completa': 'Range cleared: the whole song plays',
+  'Primero abre una canción': 'Open a song first',
+  'Exportando audio {0}%': 'Exporting audio {0}%',
+  'Audio exportado': 'Audio exported',
+  'No se pudo exportar: {0}': 'Could not export: {0}',
+  'Mástil visible': 'Fretboard shown', 'Mástil oculto': 'Fretboard hidden',
+  'Repetir: sí': 'Loop: on', 'Repetir: no': 'Loop: off',
+  'Metrónomo: sí': 'Metronome: on', 'Metrónomo: no': 'Metronome: off',
+  'Cuenta: sí': 'Count-in: on', 'Cuenta: no': 'Count-in: off',
+  'Oír al hacer clic: sí': 'Hear on click: on', 'Oír al hacer clic: no': 'Hear on click: off',
+  'Propio: {0}': 'Custom: {0}',
+  '{0} — doble clic: 0 dB': '{0} — double-click: 0 dB',
+  'Buscando actualizaciones…': 'Checking for updates…',
+  'Hay una versión nueva: {0}': 'A new version is available: {0}',
+  'Hay una versión nueva de TabLector ({0}). Esta es la versión portable: descarga la nueva desde la página de TabLector.': 'A new version of TabLector is available ({0}). This is the portable version: download the new one from the TabLector page.',
+  'Ir a la descarga': 'Go to download',
+  'Más tarde': 'Later',
+  'Hay una versión nueva de TabLector ({0}).': 'A new version of TabLector is available ({0}).',
+  'Actualizar ahora': 'Update now',
+  'Descargando la actualización…': 'Downloading the update…',
+  'Descargando la actualización… {0}%': 'Downloading the update… {0}%',
+  'La versión {0} está lista. Se instala al reiniciar TabLector.': 'Version {0} is ready. It installs when TabLector restarts.',
+  'Reiniciar e instalar': 'Restart and install',
+  'Al cerrar la app': 'When I close the app',
+  'Ya tienes la última versión de TabLector ({0}).': 'You already have the latest version of TabLector ({0}).',
+  'Las actualizaciones solo funcionan en la app instalada, no al ejecutarla desde el código.': 'Updates only work in the installed app, not when running from source.',
+  'No se pudo buscar actualizaciones: {0}': 'Could not check for updates: {0}',
+  'error desconocido': 'unknown error',
+  'Abre una tablatura (.gp, .gp5, .gpx, MusicXML…) con «Abrir archivo…» (Ctrl+O) o arrástrala aquí': 'Open a tab (.gp, .gp5, .gpx, MusicXML…) with “Open file…” (Ctrl+O) or drop it here',
+  'Abre una tablatura (.gp, .gp5, .gpx, MusicXML…) con «Abrir archivo…» o arrástrala aquí': 'Open a tab (.gp, .gp5, .gpx, MusicXML…) with “Open file…” or drop it here'
+};
+let LANG = localStorage.getItem('lang') || ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en');
+function T(es, ...a) {
+  const s = LANG === 'en' && I18N_EN[es] != null ? I18N_EN[es] : es;
+  return a.length ? s.replace(/\{(\d)\}/g, (_, i) => a[i]) : s;
+}
+// Traduce los textos fijos de la página (se guarda el original para poder volver).
+function translateDom(root = document.body) {
+  const skip = el => el.closest('#at, #trackList, #recentList, svg, script, style');
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walk.nextNode());) {
+    if (!n.parentElement || skip(n.parentElement)) continue;
+    if (n.esOrig === undefined) { const k = n.nodeValue.trim(); if (!k || !(k in I18N_EN)) continue; n.esOrig = n.nodeValue; }
+    const k = n.esOrig.trim(); n.nodeValue = n.esOrig.replace(k, T(k));
+  }
+  root.querySelectorAll('[title]').forEach(el => {
+    if (skip(el)) return;
+    if (el.esTitle === undefined) { if (!(el.title in I18N_EN)) return; el.esTitle = el.title; }
+    el.title = T(el.esTitle);
+  });
+  document.documentElement.lang = LANG;
+}
+translateDom();
+$('langSel').value = LANG;
 const viewport = $('viewport');
 
 // ---------- banco de sonidos ----------
@@ -490,8 +786,11 @@ function osd(txt) {
 }
 
 // ---------- carga ----------
-function loadBytes(buf, name) {
-  $('drop').textContent = 'Cargando ' + name + '…';
+let curFile = null; // archivo que se está abriendo (para la lista de recientes)
+function loadBytes(buf, name, path) {
+  curFile = { name, path, data: PC ? null : buf.slice(0) };
+  hideWelcome();
+  $('drop').textContent = T('Cargando {0}…', name);
   $('drop').style.display = 'flex';
   api.settings.notation.transpositionPitches = []; // el archivo nuevo parte en su tono original
   transpose = 0; updateTransposeUI();
@@ -501,7 +800,7 @@ function loadBytes(buf, name) {
 function showError(e) {
   console.error(e);
   $('drop').style.display = 'flex';
-  $('drop').textContent = 'No se pudo leer el archivo: ' + (e && e.message ? e.message : e);
+  $('drop').textContent = T('No se pudo leer el archivo: {0}', e && e.message ? e.message : e);
 }
 api.error.on(showError);
 
@@ -541,7 +840,7 @@ api.scoreLoaded.on(s => {
   for (const t of s.tracks) for (const st of t.staves) st.tlOrig = { numbered: st.showNumbered, slash: st.showSlash };
   applyViewOptsToScore(s);
   score = s; selected = 0; shown = new Set([0]); posTick = 0; navCache = {};
-  $('songTitle').textContent = s.title || 'Sin título';
+  $('songTitle').textContent = s.title || T('Sin título');
   $('songSub').textContent = [s.artist, s.album].filter(Boolean).join('  ·  ');
   let tempo = s.tempo; tempoAt = s.masterBars.map(mb => { const a = mb.tempoAutomations; if (a && a.length) tempo = a[0].value; return tempo; });
   updateLcd(null);
@@ -554,8 +853,10 @@ api.scoreLoaded.on(s => {
   updateTransposeUI();
   buildTracks();
   drawFretboard();
+  hideWelcome();
+  if (curFile) { Recent.add({ id: curFile.path || curFile.name, name: curFile.name, path: curFile.path || '', title: s.title || '', artist: s.artist || '', time: Date.now(), data: curFile.data }).catch(() => {}); curFile = null; }
 });
-api.renderStarted.on(() => { $('drop').style.display = 'flex'; $('drop').textContent = 'Dibujando…'; });
+api.renderStarted.on(() => { $('drop').style.display = 'flex'; $('drop').textContent = T('Dibujando…'); });
 api.renderFinished.on(() => { $('drop').style.display = 'none'; refreshAt(posTick); });
 api.midiLoaded.on(() => { navCache = {}; soundKey = ''; markSounding(posTick); refreshAt(posTick); });
 
@@ -618,15 +919,15 @@ const STD_TUNINGS = [
 function tuningNotes(st) { return st.tuning.slice().reverse().map(p => NOTE[p % 12]).join(' '); }
 function tuningLabel(st) {
   const hit = STD_TUNINGS.find(([tu]) => tu.length === st.tuning.length && tu.every((p, i) => p === st.tuning[i]));
-  return hit ? hit[1] : tuningNotes(st);
+  return hit ? T(hit[1]) : tuningNotes(st);
 }
 function trackInfo(t) {
   const kind = KINDS[trackKind(t)], st = t.staves[0];
-  const parts = [kind.label], full = [kind.label];
+  const parts = [T(kind.label)], full = [T(kind.label)];
   if (st.isStringed && !st.isPercussion && st.tuning.length) {
-    parts.push(st.tuning.length + ' cuerdas', tuningLabel(st));
-    full.push(st.tuning.length + ' cuerdas', 'afinación ' + tuningNotes(st));
-    if (st.capo) { parts.push('cejilla ' + st.capo); full.push('cejilla en el traste ' + st.capo); }
+    parts.push(T('{0} cuerdas', st.tuning.length), tuningLabel(st));
+    full.push(T('{0} cuerdas', st.tuning.length), T('afinación {0}', tuningNotes(st)));
+    if (st.capo) { parts.push(T('cejilla {0}', st.capo)); full.push(T('cejilla en el traste {0}', st.capo)); }
   }
   return { kind, sub: parts.join(' · '), full: full.join(' · ') };
 }
@@ -636,7 +937,6 @@ let trackVol = [];
 function buildTracks() {
   trackVol = score.tracks.map(() => 1);
   const list = $('trackList'); list.innerHTML = '';
-  $('trackCount').textContent = score.tracks.length + (score.tracks.length === 1 ? ' pista' : ' pistas');
   score.tracks.forEach((t, i) => {
     const info = trackInfo(t);
     const row = document.createElement('div');
@@ -648,11 +948,8 @@ function buildTracks() {
     icon.innerHTML = ICONS[info.kind.icon]; icon.style.background = info.kind.color;
     row.style.setProperty('--kc', info.kind.color);
     row.insertAdjacentHTML('beforeend', '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>');
-    row.querySelector('.name').textContent = t.name || ('Pista ' + (i + 1));
     row.querySelector('.num').textContent = i < 9 ? String(i + 1) : '';
     if (i >= 9) row.querySelector('.num').remove();
-    row.querySelector('.sub').textContent = info.sub;
-    row.title = (t.name || 'Pista ' + (i + 1)) + '\n' + info.full + '\n\nClic: ver esta pista · Ctrl+clic: verla junto a las demás';
     const vol = row.querySelector('.ctl input');
     vol.addEventListener('input', () => {
       trackVol[i] = vol.value / 100;
@@ -674,7 +971,22 @@ function buildTracks() {
     list.appendChild(row);
   });
   soundKey = '';
+  labelTracks();
   markTracks();
+}
+// Textos de la lista de pistas (también al cambiar de idioma).
+function labelTracks() {
+  if (!score) return;
+  $('trackCount').textContent = score.tracks.length === 1 ? T('1 pista') : T('{0} pistas', score.tracks.length);
+  [...$('trackList').children].forEach((row, i) => {
+    const t = score.tracks[i], info = trackInfo(t), name = t.name || T('Pista {0}', i + 1);
+    row.querySelector('.name').textContent = name;
+    row.querySelector('.sub').textContent = info.sub;
+    row.title = name + '\n' + info.full + '\n\n' + T('Clic: ver esta pista · Ctrl+clic: verla junto a las demás');
+    row.querySelector('[data-k=m]').title = T('Silenciar');
+    row.querySelector('[data-k=s]').title = T('Solo');
+    row.querySelector('.ctl input').title = T('Volumen de la pista (doble clic: 100 %)');
+  });
 }
 // ---------- pistas que están sonando ----------
 // Para cada pista, los tramos (en ticks, con repeticiones) en que tiene notas.
@@ -749,7 +1061,7 @@ function selectTrack(i, multi = false) {
   if (row) row.scrollIntoView({ block: 'nearest' });
   drawFretboard();
   refreshAt(posTick);
-  osd('Pista ' + (selected + 1) + ': ' + (score.tracks[selected].name || trackInfo(score.tracks[selected]).kind.label));
+  osd(T('Pista {0}: {1}', selected + 1, score.tracks[selected].name || T(trackInfo(score.tracks[selected]).kind.label)));
 }
 
 // ---------- vista ----------
@@ -811,10 +1123,10 @@ syncControls();
 
 // ---------- tono ----------
 function toneText(n) {
-  if (n === 0) return 'Original';
+  if (n === 0) return T('Original');
   const a = Math.abs(n), whole = Math.floor(a / 2), half = a % 2;
   const txt = (whole ? whole : '') + (half ? '½' : '');
-  return (n > 0 ? '+' : '−') + txt + (a > 2 ? ' tonos' : ' tono');
+  return T(a > 2 ? '{0} tonos' : '{0} tono', (n > 0 ? '+' : '−') + txt);
 }
 function updateTransposeUI() {
   $('tVal').textContent = toneText(transpose);
@@ -872,14 +1184,14 @@ function drawFretboard() {
   // encabezado del panel
   const info = t ? trackInfo(t) : { kind: KINDS.guitar, sub: '', full: '' };
   $('fretIcon').innerHTML = ICONS[info.kind.icon]; $('fretIcon').style.background = info.kind.color;
-  $('fretName').textContent = t ? (t.name || 'Pista ' + (selected + 1)) : 'Mástil';
-  $('fretSub').textContent = t ? info.full : 'Abre una canción para ver dónde va cada nota';
-  $('fretLabelBtn').textContent = fretLabels === 'note' ? 'Notas' : 'Trastes';
+  $('fretName').textContent = t ? (t.name || T('Pista {0}', selected + 1)) : T('Mástil');
+  $('fretSub').textContent = t ? info.full : T('Abre una canción para ver dónde va cada nota');
+  $('fretLabelBtn').textContent = fretLabels === 'note' ? T('Notas') : T('Trastes');
 
   $('fretLabelBtn').hidden = !!(st && (st.isPercussion || !st.isStringed));
   if (st && st.isPercussion) {
     svg.setAttribute('viewBox', `0 0 ${FB_W} 70`);
-    svgEl('text', { x: FB_W / 2, y: 40, 'text-anchor': 'middle', 'font-size': 16, fill: '#8f97a5' }, svg, 'La batería no usa mástil: sigue los golpes en la partitura.');
+    svgEl('text', { x: FB_W / 2, y: 40, 'text-anchor': 'middle', 'font-size': 16, fill: '#8f97a5' }, svg, T('La batería no usa mástil: sigue los golpes en la partitura.'));
     fb.mode = 'drums'; return;
   }
   if (st && !st.isStringed) { drawPiano(svg); return; }
@@ -1017,9 +1329,9 @@ function setFretVisible(v) {
 function toggleFretLabels() {
   fretLabels = fretLabels === 'note' ? 'fret' : 'note';
   localStorage.setItem('fretLabels', fretLabels);
-  $('fretLabelBtn').textContent = fretLabels === 'note' ? 'Notas' : 'Trastes';
+  $('fretLabelBtn').textContent = fretLabels === 'note' ? T('Notas') : T('Trastes');
   refreshAt(posTick);
-  osd(fretLabels === 'note' ? 'Mástil: nombres de las notas' : 'Mástil: números de traste');
+  osd(fretLabels === 'note' ? T('Mástil: nombres de las notas') : T('Mástil: números de traste'));
 }
 $('fretBtn').onclick = () => setFretVisible(!fretVisible);
 $('fretClose').onclick = () => setFretVisible(false);
@@ -1057,7 +1369,7 @@ function barIndexAt(bars, tick) { let i = bars.length - 1; while (i > 0 && bars[
 function barLabel(tick) {
   const nd = navData(); if (!nd) return '';
   const mbl = api.tickCache.masterBars[barIndexAt(nd.bars, tick)];
-  return 'Compás ' + (mbl.masterBar.index + 1);
+  return T('Compás {0}', mbl.masterBar.index + 1);
 }
 function stepBar(dir) {
   const nd = navData(); if (!nd || !nd.bars.length) return;
@@ -1080,7 +1392,7 @@ function stepBeat(dir) {
 function goEdge(end) {
   const nd = navData(); if (!nd || !nd.bars.length) return;
   const target = end ? nd.bars[nd.bars.length - 1] : 0;
-  seek(target, end ? 'Último compás' : 'Inicio');
+  seek(target, end ? T('Último compás') : T('Principio'));
 }
 $('prevBar').onclick = () => stepBar(-1);
 $('nextBar').onclick = () => stepBar(1);
@@ -1091,7 +1403,7 @@ const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v
 const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>';
 $('play').innerHTML = ICON_PLAY;
 
-api.soundFontLoad.on(e => { $('status').textContent = 'Cargando sonidos ' + Math.round(e.loaded / e.total * 100) + '%'; });
+api.soundFontLoad.on(e => { $('status').textContent = T('Cargando sonidos {0}%', Math.round(e.loaded / e.total * 100)); });
 api.playerReady.on(() => {
   $('status').textContent = '';
   ['play','stop','prog','prevBar','nextBar'].forEach(id => $(id).disabled = false);
@@ -1124,7 +1436,7 @@ function stepSpeed(dir) {
   const s = $('speed'), i = s.selectedIndex + dir;
   if (i < 0 || i >= s.options.length) return;
   s.selectedIndex = i; api.playbackSpeed = parseFloat(s.value); syncControls();
-  osd('Velocidad ' + s.options[i].text);
+  osd(T('Velocidad {0}', s.options[i].text));
 }
 const toggle = (id, fn) => $(id).onclick = () => { const on = !$(id).classList.contains('on'); $(id).classList.toggle('on', on); fn(on); };
 toggle('metro', on => api.metronomeVolume = on ? 1 : 0);
@@ -1198,14 +1510,14 @@ function setRange(which) {
   api.applyPlaybackRangeFromHighlight();
   if (rangeA && rangeB && !$('loop').classList.contains('on')) $('loop').click();
   const bar = x => x.voice.bar.index + 1;
-  osd(rangeA && rangeB ? 'Repetir compases ' + Math.min(bar(rangeA), bar(rangeB)) + ' a ' + Math.max(bar(rangeA), bar(rangeB))
-    : (which === 'a' ? 'Inicio del rango: compás ' : 'Fin del rango: compás ') + bar(b));
+  osd(rangeA && rangeB ? T('Repetir compases {0} a {1}', Math.min(bar(rangeA), bar(rangeB)), Math.max(bar(rangeA), bar(rangeB)))
+    : T(which === 'a' ? 'Inicio del rango: compás {0}' : 'Fin del rango: compás {0}', bar(b)));
 }
 function clearRange() {
   rangeA = rangeB = null;
   api.clearPlaybackRangeHighlight();
   api.playbackRange = null;
-  osd('Rango quitado: se toca la canción completa');
+  osd(T('Rango quitado: se toca la canción completa'));
 }
 
 // ---------- imprimir y exportar ----------
@@ -1233,7 +1545,7 @@ function encodeWav(chunks, total, rate) {
 let exporting = false;
 async function doExport(kind) {
   closePops();
-  if (!score) { osd('Primero abre una canción'); return; }
+  if (!score) { osd(T('Primero abre una canción')); return; }
   if (exporting) return;
   try {
     if (kind === 'print') {
@@ -1258,17 +1570,17 @@ async function doExport(kind) {
           const c = await exp.render(2000);
           if (!c) break;
           chunks.push(c.samples); total += c.samples.length;
-          $('status').textContent = 'Exportando audio ' + (c.endTime ? Math.round(c.currentTime / c.endTime * 100) : 0) + '%';
+          $('status').textContent = T('Exportando audio {0}%', c.endTime ? Math.round(c.currentTime / c.endTime * 100) : 0);
         }
       } finally { if (exp.destroy) exp.destroy(); }
       saveBlob(encodeWav(chunks, total, 44100), fileBase() + '.wav', 'audio/wav');
       $('status').textContent = '';
-      osd('Audio exportado');
+      osd(T('Audio exportado'));
     }
   } catch (e) {
     console.error(e);
     $('status').textContent = '';
-    osd('No se pudo exportar: ' + (e && e.message ? e.message : e));
+    osd(T('No se pudo exportar: {0}', e && e.message ? e.message : e));
   } finally { exporting = false; }
 }
 $('exportPanel').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (b) doExport(b.dataset.x); });
@@ -1279,7 +1591,7 @@ $('helpBtn').onclick = () => toggleHelp(true);
 $('helpClose').onclick = () => toggleHelp(false);
 $('help').addEventListener('click', e => { if (e.target === $('help')) toggleHelp(false); });
 const isTyping = el => el && ((el.tagName === 'INPUT' && !['range', 'checkbox', 'button', 'file', 'radio'].includes(el.type)) || el.tagName === 'TEXTAREA' || el.isContentEditable);
-const flip = (id, on, off) => { $(id).click(); osd($(id).classList.contains('on') ? on : off); };
+const flip = (id, on, off) => { $(id).click(); osd(T($(id).classList.contains('on') ? on : off)); };
 
 // Se captura antes de que llegue al elemento con el foco, para que las teclas
 // funcionen aunque haya un botón, lista o barra seleccionada.
@@ -1301,10 +1613,11 @@ window.addEventListener('keydown', e => {
   else if (k === 'Escape') { if (!$('help').hidden) toggleHelp(false); else if (anyPopOpen()) closePops(); else api.stop(); }
   else if (k === 'F1') toggleHelp();
   else if (ctrl && k.toLowerCase() === 'p' && !e.altKey) doExport('print');
+  else if (ctrl && k.toLowerCase() === 'o' && !e.altKey && !PC) $('file').click();
   else if (ctrl || e.altKey) handled = false;
   else if (/^[1-9]$/.test(k)) selectTrack(Number(k) - 1);
   else switch (k.toLowerCase()) {
-    case 'f': setFretVisible(!fretVisible); osd(fretVisible ? 'Mástil visible' : 'Mástil oculto'); break;
+    case 'f': setFretVisible(!fretVisible); osd(T(fretVisible ? 'Mástil visible' : 'Mástil oculto')); break;
     case 'n': toggleFretLabels(); break;
     case 'l': flip('loop', 'Repetir: sí', 'Repetir: no'); break;
     case 'm': flip('metro', 'Metrónomo: sí', 'Metrónomo: no'); break;
@@ -1330,11 +1643,11 @@ window.addEventListener('keyup', e => { if (e.code === 'Space' && !isTyping(docu
 function useSoundFont(data, label) {
   api.stop();
   $('play').disabled = true;
-  $('status').textContent = 'Cargando sonidos…';
+  $('status').textContent = T('Cargando sonidos…');
   api.loadSoundFont(data, false);
   if (label) {
     const opt = $('sound').querySelector('[value=custom]');
-    opt.textContent = 'Propio: ' + label;
+    opt.textContent = T('Propio: {0}', label);
   }
 }
 let prevSound = $('sound').value;
@@ -1386,10 +1699,10 @@ function drawEq() {
   EQ_BANDS.forEach((b, i) => {
     const el = document.createElement('label');
     el.className = 'band';
-    el.title = b.label + ' (' + (b.f >= 1000 ? b.f / 1000 + ' kHz' : b.f + ' Hz') + ') — doble clic: 0 dB';
+    el.title = T('{0} — doble clic: 0 dB', T(b.label) + ' (' + (b.f >= 1000 ? b.f / 1000 + ' kHz' : b.f + ' Hz') + ')');
     el.innerHTML = '<span class="db"></span><input type="range" min="-12" max="12" step="1"><span></span>';
     const inp = el.querySelector('input'), db = el.querySelector('.db');
-    el.lastChild.textContent = b.label;
+    el.lastChild.textContent = T(b.label);
     const show = () => { db.textContent = (eqGains[i] > 0 ? '+' : '') + eqGains[i] + ' dB'; };
     inp.value = eqGains[i]; show();
     inp.addEventListener('input', () => { eqGains[i] = Number(inp.value); show(); applyEq(); $('eqPreset').value = eqPresetName(); });
@@ -1421,7 +1734,7 @@ drawEq();
 // ---------- versión PC (Electron) ----------
 const PC = window.lectorPC;
 if (PC) {
-  PC.onOpenFile(f => loadBytes(f.data, f.name));
+  PC.onOpenFile(f => loadBytes(f.data, f.name, f.path));
   if (soundChoice === 'custom') PC.savedSoundFont().then(f => {
     if (f) useSoundFont(f.data, f.name);
     else { $('sound').value = prevSound = 'sonivox'; localStorage.setItem('sound', 'sonivox'); }
@@ -1439,6 +1752,8 @@ if (PC) {
     if (action === 'fretboard') setFretVisible(!fretVisible);
     if (['print', 'midi', 'wav', 'gp'].includes(action)) doExport(action);
     if (action === 'checkUpdates') checkUpdates(true);
+    if (action === 'lang-es' || action === 'lang-en') setLang(action.slice(5));
+    if (action === 'home') showWelcome();
   });
   setupUpdates();
   // El botón "Abrir…" usa el diálogo nativo de Windows
@@ -1460,7 +1775,7 @@ function showUpd(msg, buttons = [], keep = true) {
 function checkUpdates(manual) {
   if (!window.lectorPC || !window.lectorPC.checkUpdates) return;
   updManual = manual;
-  if (manual) showUpd('Buscando actualizaciones…');
+  if (manual) showUpd(T('Buscando actualizaciones…'));
   window.lectorPC.checkUpdates();
 }
 function setupUpdates() {
@@ -1472,21 +1787,21 @@ function setupUpdates() {
   P.onUpdate(s => {
     if (s.status === 'available') {
       $('updBtn').classList.add('has');
-      $('updBtn').title = 'Hay una versión nueva: ' + s.version;
-      if (s.portable) showUpd('Hay una versión nueva de TabLector (' + s.version + '). Esta es la versión portable: descarga la nueva desde la página de TabLector.', [['Ir a la descarga', () => P.downloadUpdate(), true], ['Más tarde', () => { $('updBar').hidden = true; }]]);
-      else showUpd('Hay una versión nueva de TabLector (' + s.version + ').', [['Actualizar ahora', () => { showUpd('Descargando la actualización…'); P.downloadUpdate(); }, true], ['Más tarde', () => { $('updBar').hidden = true; }]]);
+      $('updBtn').title = T('Hay una versión nueva: {0}', s.version);
+      if (s.portable) showUpd(T('Hay una versión nueva de TabLector ({0}). Esta es la versión portable: descarga la nueva desde la página de TabLector.', s.version), [[T('Ir a la descarga'), () => P.downloadUpdate(), true], [T('Más tarde'), () => { $('updBar').hidden = true; }]]);
+      else showUpd(T('Hay una versión nueva de TabLector ({0}).', s.version), [[T('Actualizar ahora'), () => { showUpd(T('Descargando la actualización…')); P.downloadUpdate(); }, true], [T('Más tarde'), () => { $('updBar').hidden = true; }]]);
     } else if (s.status === 'downloading') {
-      showUpd('Descargando la actualización… ' + (s.percent || 0) + '%');
+      showUpd(T('Descargando la actualización… {0}%', s.percent || 0));
     } else if (s.status === 'ready') {
-      showUpd('La versión ' + s.version + ' está lista. Se instala al reiniciar TabLector.', [['Reiniciar e instalar', () => P.installUpdate(), true], ['Al cerrar la app', () => { $('updBar').hidden = true; }]]);
+      showUpd(T('La versión {0} está lista. Se instala al reiniciar TabLector.', s.version), [[T('Reiniciar e instalar'), () => P.installUpdate(), true], [T('Al cerrar la app'), () => { $('updBar').hidden = true; }]]);
     } else if (!updManual) {
       return; // las búsquedas automáticas no avisan si no hay nada nuevo
     } else if (s.status === 'none') {
-      showUpd('Ya tienes la última versión de TabLector (' + s.version + ').', [], false);
+      showUpd(T('Ya tienes la última versión de TabLector ({0}).', s.version), [], false);
     } else if (s.status === 'dev') {
-      showUpd('Las actualizaciones solo funcionan en la app instalada, no al ejecutarla desde el código.', [], false);
+      showUpd(T('Las actualizaciones solo funcionan en la app instalada, no al ejecutarla desde el código.'), [], false);
     } else if (s.status === 'error') {
-      showUpd('No se pudo buscar actualizaciones: ' + (s.message || 'error desconocido'), [], false);
+      showUpd(T('No se pudo buscar actualizaciones: {0}', s.message || T('error desconocido')), [], false);
     }
   });
   setTimeout(() => checkUpdates(false), 5000); // revisión silenciosa al abrir
@@ -1496,11 +1811,112 @@ function setupUpdates() {
 // (Antes se cargaba una canción de ejemplo, pero dejaba el sintetizador en un
 // estado en que la siguiente canción no sonaba durante los primeros segundos.)
 (PC ? PC.takeInitialFile() : Promise.resolve(null)).then(f => {
-  if (f) loadBytes(f.data, f.name);
-  else $('drop').textContent = PC
-    ? 'Abre una tablatura (.gp, .gp5, .gpx, MusicXML…) con «Abrir archivo…» (Ctrl+O) o arrástrala aquí'
-    : 'Abre una tablatura (.gp, .gp5, .gpx, MusicXML…) con «Abrir archivo…» o arrástrala aquí';
+  if (f) loadBytes(f.data, f.name, f.path);
+  else { $('drop').textContent = ''; showWelcome(); }
 });
+
+// ---------- pantalla de inicio: tablaturas recientes ----------
+// En la PC se guardan las rutas (las lleva Electron); en la web, una copia del
+// archivo en el navegador (IndexedDB), porque la web no puede volver a leer rutas.
+const webRecent = (() => {
+  const open = () => new Promise((ok, ko) => {
+    const r = indexedDB.open('tablector', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('recent', { keyPath: 'id' });
+    r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error);
+  });
+  const run = async (mode, fn) => {
+    const db = await open();
+    return new Promise((ok, ko) => {
+      const t = db.transaction('recent', mode), req = fn(t.objectStore('recent'));
+      t.oncomplete = () => ok(req ? req.result : undefined); t.onerror = () => ko(t.error);
+    });
+  };
+  const api_ = {
+    list: async () => ((await run('readonly', st => st.getAll())) || []).sort((a, b) => b.time - a.time).map(({ data, ...e }) => e),
+    add: async e => {
+      if (!e.data || e.data.byteLength > 8e6) return;
+      await run('readwrite', st => st.put(e));
+      for (const x of (await api_.list()).slice(12)) await run('readwrite', st => st.delete(x.id));
+    },
+    remove: id => run('readwrite', st => st.delete(id)),
+    clear: () => run('readwrite', st => st.clear()),
+    open: async id => { const e = await run('readonly', st => st.get(id)); if (!e) return false; loadBytes(e.data, e.name); return true; }
+  };
+  return api_;
+})();
+const Recent = PC && PC.recentList ? {
+  list: () => PC.recentList(), add: e => PC.recentAdd({ ...e, data: undefined }), remove: id => PC.recentRemove(id),
+  clear: () => PC.recentClear(), open: id => PC.recentOpen(id)
+} : webRecent;
+
+function whenText(t) {
+  const m = Math.round((Date.now() - t) / 60000);
+  if (m < 2) return T('recién');
+  if (m < 60) return T('hace {0} min', m);
+  const h = Math.round(m / 60);
+  if (h < 24) return T('hace {0} h', h);
+  const d = Math.round(h / 24);
+  if (d < 2) return T('ayer');
+  if (d < 30) return T('hace {0} días', d);
+  return new Date(t).toLocaleDateString(LANG === 'en' ? 'en' : 'es');
+}
+const REC_ICON = '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M10.5 17.5V12l4-1v5"/><circle cx="9.3" cy="17.5" r="1.3"/><circle cx="13.3" cy="16" r="1.3"/></svg>';
+async function renderRecent() {
+  let list = [];
+  try { list = await Recent.list(); } catch (e) { console.error(e); }
+  const box = $('recentList'); box.innerHTML = '';
+  $('wClear').hidden = !list.length;
+  if (!list.length) {
+    const p = document.createElement('div'); p.className = 'rempty';
+    p.textContent = T('Todavía no has abierto ninguna tablatura. Las que abras aparecerán aquí para volver a ellas con un clic.');
+    box.appendChild(p); return;
+  }
+  for (const e of list) {
+    const row = document.createElement('div');
+    row.className = 'rec' + (e.exists === false ? ' missing' : '');
+    row.innerHTML = '<div class="ri">' + REC_ICON + '</div><b></b><time></time><small></small><button class="rx">✕</button>';
+    row.querySelector('b').textContent = e.title || e.name;
+    const folder = e.path ? e.path.replace(/[\\/][^\\/]*$/, '') : '';
+    row.querySelector('small').textContent = [e.artist, e.title ? e.name : '', folder].filter(Boolean).join('  ·  ');
+    row.querySelector('time').textContent = whenText(e.time);
+    row.title = e.exists === false ? T('El archivo ya no está en esa carpeta') : (e.path || e.name);
+    row.querySelector('.rx').title = T('Quitar de la lista');
+    row.querySelector('.rx').onclick = async ev => { ev.stopPropagation(); await Recent.remove(e.id); renderRecent(); };
+    row.onclick = async () => {
+      const ok = await Recent.open(e.id);
+      if (!ok) { osd(T('No se encontró el archivo: lo quité de la lista')); await Recent.remove(e.id); renderRecent(); }
+    };
+    box.appendChild(row);
+  }
+}
+function showWelcome() {
+  $('welcome').hidden = false;
+  document.body.classList.add('home');
+  renderRecent();
+}
+function hideWelcome() { if ($('welcome').hidden) return; $('welcome').hidden = true; document.body.classList.remove('home'); }
+$('wOpen').onclick = () => { if (PC) PC.openDialog(); else $('file').click(); };
+$('wHelp').onclick = () => toggleHelp(true);
+$('wDonate').onclick = e => { e.stopPropagation(); togglePop('donate'); };
+$('wClear').onclick = async () => { await Recent.clear(); renderRecent(); };
+document.querySelector('.brand').onclick = () => { if (!$('welcome').hidden) { if (score) hideWelcome(); } else showWelcome(); };
+
+// ---------- cambiar de idioma ----------
+function setLang(l) {
+  LANG = l === 'en' ? 'en' : 'es';
+  localStorage.setItem('lang', LANG);
+  $('langSel').value = LANG;
+  translateDom();
+  if (PC && PC.setLang) PC.setLang(LANG);
+  labelTracks();
+  drawFretboard(); fb.key = ''; refreshAt(posTick);
+  updateTransposeUI();
+  if (score) $('songTitle').textContent = score.title || T('Sin título');
+  drawEq();
+  if (!$('welcome').hidden) renderRecent();
+}
+$('langSel').onchange = e => setLang(e.target.value);
+if (PC && PC.setLang) PC.setLang(LANG);
 </script>
 </body>
 </html>
