@@ -1,0 +1,76 @@
+# 🎸 TabLector
+
+[English](README.md) · **Español**
+
+Lector y reproductor de **tablaturas** para PC: abre tus archivos `.gp`, `.gp5`, `.gpx` o MusicXML, los dibuja (partitura + tablatura) y los reproduce con sonido, con un cursor que sigue las notas. Pensado para practicar: cambia la velocidad, el tono, repite tramos y equilibra los instrumentos.
+
+🌐 **Sitio web:** https://sebastianarevalo87.github.io/TabLector/ · **[Usar en el navegador](https://sebastianarevalo87.github.io/TabLector/app/)** sin instalar nada.
+
+![TabLector](site/img/captura-principal.png)
+
+## Descargar (Windows)
+
+Entra a **[Releases](https://github.com/SebastianArevalo87/TabLector/releases/latest)** y descarga uno de estos archivos:
+
+| Archivo | Qué es |
+|---|---|
+| `TabLector-Setup-x.y.z.exe` | **Instalador**: crea accesos directos, hace que las tablaturas se abran con doble clic y se actualiza solo |
+| `TabLector-Portable-x.y.z.exe` | **Portable**: se ejecuta sin instalar (por ejemplo, desde un pendrive) |
+
+No necesita internet: todo (incluidos los sonidos) va dentro del programa.
+
+> Windows puede mostrar el aviso de SmartScreen ("Windows protegió su PC") porque el ejecutable no está firmado. Pulsa **Más información → Ejecutar de todas formas**.
+
+### Con un comando (Scoop)
+
+```powershell
+scoop bucket add tablector https://github.com/SebastianArevalo87/TabLector
+scoop install tablector
+```
+
+Para actualizar: `scoop update tablector`.
+
+## Funciones
+
+- Abre tablaturas **.gp, .gp3, .gp4, .gp5, .gpx** y **MusicXML** (.musicxml, .xml, .mxl): con **Abrir archivo… (Ctrl+O)**, arrastrándolas a la ventana o con doble clic en el archivo. La pantalla de inicio muestra las que abriste hace poco.
+- **Reproductor**: reproducir / pausa con la **barra espaciadora**, detener y barra de progreso para saltar.
+- **Pistas**: clic para verla, **M** para silenciarla, **S** para escucharla sola y **volumen** propio para cada una.
+- **Mástil y teclado**: muestra en un mástil de guitarra (o en un teclado, para piano y otros instrumentos) las notas que van sonando (**F**).
+- **Tono**: sube o baja la canción completa de a medio tono (partitura, trastes y sonido) con **Ctrl+↑ / Ctrl+↓**.
+- **Práctica**: velocidad de 25 % a 125 %, metrónomo, cuenta de entrada y **repetir** un tramo (arrastra sobre los compases para seleccionarlo).
+- **Sonido**: banco de sonidos realista [GeneralUser GS](https://schristiancollins.com/generaluser.php), uno básico más liviano, o **cualquier .sf2** que descargues.
+- **Ecualizador** de 5 bandas con ajustes rápidos (*Guitarra al frente*, *Más graves*…) y **volumen general**.
+- **Vista**: página u horizontal, partitura + tab / solo tab / solo partitura, y zoom (**Ctrl + / Ctrl −**).
+- **Imprimir y exportar**: imprimir o guardar como PDF, y descargar MIDI, audio (.wav) o archivo .gp.
+- En **español e inglés**.
+
+## ❤ Apoya el proyecto
+
+TabLector es gratis y lo seguirá siendo. Si te sirve para practicar y quieres apoyar su desarrollo, puedes hacer una donación:
+
+[![Donar con Mercado Pago](https://img.shields.io/badge/Donar-Mercado%20Pago-00B1EA?style=for-the-badge)](https://link.mercadopago.cl/se1sd0ce) [![Donar con Ko-fi](https://img.shields.io/badge/Donar-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/sebastianalonso0893)
+
+¡Gracias! 🎸
+
+## Código fuente
+
+TabLector está construido sobre [alphaTab](https://github.com/CoderLine/alphaTab) y [Electron](https://www.electronjs.org/). Cómo compilarlo y publicar versiones está en [DESARROLLO.md](DESARROLLO.md).
+
+## Licencias y avisos
+
+- alphaTab se distribuye bajo licencia MPL-2.0.
+- GeneralUser GS es de S. Christian Collins y se incluye según su licencia, que permite redistribuirlo.
+- Guitar Pro es una marca registrada de Arobas Music. TabLector es un proyecto independiente: solo es capaz de abrir ese formato de archivo y no está afiliado ni respaldado por Arobas Music.
+- Usa solo tablaturas que tengas derecho a usar.
+
+## Licencia
+
+TabLector © 2026 Sebastián Arévalo. Es software libre bajo la licencia **GNU GPL v3.0** (ver [LICENSE](LICENSE)).
+
+Puedes usar, estudiar, modificar y compartir el código, siempre que:
+
+- mantengas el aviso de autoría y enlaces a este repositorio original (https://github.com/SebastianArevalo87/TabLector);
+- publiques tu versión con su código fuente y bajo la misma licencia GPL-3.0;
+- indiques claramente qué cambiaste.
+
+El nombre **TabLector** y su logo no están incluidos en la licencia: las versiones modificadas deben usar otro nombre y otro logo (GPL-3.0, sección 7).

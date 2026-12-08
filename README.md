@@ -1,113 +1,76 @@
 # 🎸 TabLector
 
-Lector y reproductor de **tablaturas** para PC: abre tus archivos `.gp`, `.gp5`, `.gpx` o MusicXML, los dibuja (partitura + tablatura) y los reproduce con sonido, con un cursor que sigue las notas. Pensado para practicar: cambia la velocidad, el tono, repite tramos y equilibra los instrumentos.
+**English** · [Español](README.es.md)
 
-🌐 **Sitio web:** https://sebastianarevalo87.github.io/TabLector/ · **[Usar en el navegador](https://sebastianarevalo87.github.io/TabLector/app/)** sin instalar nada.
+A **tablature** reader and player for your PC: it opens your `.gp`, `.gp5`, `.gpx` or MusicXML files, draws them (standard notation + tab) and plays them back with sound, with a cursor that follows the notes. Made for practice: change the speed and the key, loop sections and balance the instruments.
 
-## Descargar (Windows)
+🌐 **Website:** https://sebastianarevalo87.github.io/TabLector/en/ · **[Use it in your browser](https://sebastianarevalo87.github.io/TabLector/app/)** with nothing to install.
 
-Entra a **[Releases](https://github.com/SebastianArevalo87/TabLector/releases/latest)** y descarga uno de estos archivos:
+![TabLector](site/img/captura-principal-en.png)
 
-| Archivo | Qué es |
+## Download (Windows)
+
+Go to **[Releases](https://github.com/SebastianArevalo87/TabLector/releases/latest)** and download one of these files:
+
+| File | What it is |
 |---|---|
-| `TabLector-Setup-x.y.z.exe` | **Instalador**: crea accesos directos y hace que las tablaturas se abran con doble clic |
-| `TabLector-Portable-x.y.z.exe` | **Portable**: se ejecuta sin instalar (por ejemplo, desde un pendrive) |
+| `TabLector-Setup-x.y.z.exe` | **Installer**: adds shortcuts, opens tabs with a double click and updates itself |
+| `TabLector-Portable-x.y.z.exe` | **Portable**: runs without installing (from a USB stick, for example) |
 
-No necesita internet: todo (incluidos los sonidos) va dentro del programa.
+No internet needed: everything (sounds included) is inside the app.
 
-> Windows puede mostrar el aviso de SmartScreen ("Windows protegió su PC") porque el ejecutable no está firmado. Pulsa **Más información → Ejecutar de todas formas**.
+> Windows may show a SmartScreen warning ("Windows protected your PC") because the app is not signed. Click **More info → Run anyway**.
 
-## ❤ Apoya el proyecto
+### With one command (Scoop)
 
-TabLector es gratis y lo seguirá siendo. Si te sirve para practicar y quieres apoyar su desarrollo, puedes hacer una donación:
-
-[![Donar con Mercado Pago](https://img.shields.io/badge/Donar-Mercado%20Pago-00B1EA?style=for-the-badge)](https://link.mercadopago.cl/se1sd0ce) [![Donar con Ko-fi](https://img.shields.io/badge/Donar-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/sebastianalonso0893)
-
-¡Gracias! 🎸
-
-## Funciones
-
-- Abre tablaturas **.gp, .gp3, .gp4, .gp5, .gpx** y **MusicXML** (.musicxml, .xml, .mxl): con **Abrir archivo… (Ctrl+O)**, arrastrándolas a la ventana o con doble clic en el archivo.
-- **Reproductor**: reproducir / pausa con la **barra espaciadora**, detener y barra de progreso para saltar.
-- **Pistas**: clic para verla, **M** para silenciarla, **S** para escucharla sola y **volumen** propio para cada una.
-- **Tono**: sube o baja la canción completa de a medio tono (partitura, trastes y sonido) con **Ctrl+↑ / Ctrl+↓**.
-- **Práctica**: velocidad de 25 % a 125 %, metrónomo, cuenta de entrada y **repetir** un tramo (arrastra sobre los compases para seleccionarlo).
-- **Sonido**: banco de sonidos realista [GeneralUser GS](https://schristiancollins.com/generaluser.php), uno básico más liviano, o **cualquier .sf2** que descargues.
-- **Ecualizador** de 5 bandas con ajustes rápidos (*Guitarra al frente*, *Más graves*…) y **volumen general**.
-- **Vista**: página u horizontal, partitura + tab / solo tab / solo partitura, y zoom (**Ctrl + / Ctrl −**).
-
-## Para desarrolladores
-
-TabLector está construido sobre [alphaTab](https://github.com/CoderLine/alphaTab), una librería open source que lee el formato, dibuja la partitura y sintetiza el audio. La versión PC es la misma página empaquetada con [Electron](https://www.electronjs.org/).
-
-### Probar o compilar la versión PC
-
-Requiere **Node.js** 18 o superior.
-
-```bash
-git clone https://github.com/SebastianArevalo87/TabLector.git
-cd TabLector/pc
-npm install
-npm start        # abre la app sin instalar
-npm run dist     # genera el instalador y el portable en pc/dist/
+```powershell
+scoop bucket add tablector https://github.com/SebastianArevalo87/TabLector
+scoop install tablector
 ```
 
-La primera vez se descarga el banco de sonidos GeneralUser GS (~31 MB) y queda guardado en `pc/soundfonts/`.
+To update: `scoop update tablector`.
 
-### Publicar una versión
+## Features
 
-No hace falta compilar en tu PC: basta con crear una etiqueta de versión y subirla.
+- Opens **.gp, .gp3, .gp4, .gp5, .gpx** tabs and **MusicXML** (.musicxml, .xml, .mxl): with **Open file… (Ctrl+O)**, by dragging them onto the window or by double-clicking the file. The start screen lists the ones you opened recently.
+- **Player**: play / pause with the **space bar**, stop, and a progress bar to jump around.
+- **Tracks**: click to view one, **M** to mute it, **S** to solo it, and its own **volume** for each.
+- **Fretboard and keyboard**: shows the notes being played on a guitar fretboard (or on a keyboard, for piano and other instruments) (**F**).
+- **Key**: move the whole song up or down by half steps (notation, frets and sound) with **Ctrl+↑ / Ctrl+↓**.
+- **Practice**: speed from 25 % to 125 %, metronome, count-in and **loop** a section (drag over the bars to select it).
+- **Sound**: realistic [GeneralUser GS](https://schristiancollins.com/generaluser.php) sound bank, a lighter basic one, or **any .sf2** you download.
+- 5-band **equalizer** with quick presets (*Guitar up front*, *More bass*…) and **master volume**.
+- **View**: page or horizontal, notation + tab / tab only / notation only, and zoom (**Ctrl + / Ctrl −**).
+- **Print and export**: print or save as PDF, and download MIDI, audio (.wav) or a .gp file.
+- In **English and Spanish**.
 
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
+## ❤ Support the project
 
-GitHub Actions ([`.github/workflows/release.yml`](.github/workflows/release.yml)) compila el instalador y la versión portable en Windows y los publica en un Release llamado *TabLector v1.0.0*. La versión de la app se toma de la etiqueta. Tarda unos 5 minutos y se puede seguir en la pestaña **Actions**.
+TabLector is free and will stay free. If it helps you practice and you'd like to support its development, you can make a donation:
 
-También se puede lanzar a mano desde **Actions → Release PC → Run workflow**: así solo compila y deja los `.exe` como artefacto, sin publicar nada.
+[![Donate with Ko-fi](https://img.shields.io/badge/Donate-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/sebastianalonso0893) [![Donate with Mercado Pago](https://img.shields.io/badge/Donate-Mercado%20Pago-00B1EA?style=for-the-badge)](https://link.mercadopago.cl/se1sd0ce)
 
-### Versión web
+Thank you! 🎸
 
-`index.html` también funciona en el navegador, con alphaTab y los sonidos básicos desde el CDN de jsDelivr. Hay que servirlo desde un servidor local (abrirlo con doble clic, `file://`, bloquea los *workers* que usa alphaTab):
+## Source code
 
-```bash
-python -m http.server 8765     # o: npx serve -l 8765
-```
+TabLector is built on [alphaTab](https://github.com/CoderLine/alphaTab) and [Electron](https://www.electronjs.org/). How to build it and publish releases is in [DESARROLLO.md](DESARROLLO.md) (in Spanish).
 
-y entrar a **http://localhost:8765**.
+## Licenses and notices
 
-### Estructura
+- alphaTab is distributed under the MPL-2.0 license.
+- GeneralUser GS is by S. Christian Collins and is included under its license, which allows redistribution.
+- Guitar Pro is a registered trademark of Arobas Music. TabLector is an independent project: it can only open that file format and is not affiliated with or endorsed by Arobas Music.
+- Only use tabs you have the right to use.
 
-```
-index.html                # toda la aplicación (HTML + CSS + JavaScript)
-pc/                       # versión PC (Electron)
-  main.js                 # ventana, menú, apertura de archivos
-  preload.js              # puente entre la ventana y Electron
-  scripts/prepare-web.js  # copia index.html, alphaTab y los sonidos a pc/web/
-  build/icon.png          # ícono de la app
-site/                     # sitio web (GitHub Pages): portada en español e inglés
-  scripts/build-app.js    # copia index.html a site/app/ (versión web)
-.github/workflows/        # compilación de los .exe y publicación del sitio
-```
+## License
 
-## Licencias y avisos
+TabLector © 2026 Sebastián Arévalo. It is free software under the **GNU GPL v3.0** license (see [LICENSE](LICENSE)).
 
-- alphaTab se distribuye bajo licencia MPL-2.0.
-- GeneralUser GS es de S. Christian Collins y se incluye según su licencia, que permite redistribuirlo.
-- Guitar Pro es una marca registrada de Arobas Music. TabLector es un proyecto independiente: solo es capaz de abrir ese formato de archivo y no está afiliado ni respaldado por Arobas Music.
-- Usa solo tablaturas que tengas derecho a usar.
+You may use, study, modify and share the code, as long as you:
 
-## Licencia
+- keep the authorship notice and link to this original repository (https://github.com/SebastianArevalo87/TabLector);
+- publish your version with its source code and under the same GPL-3.0 license;
+- clearly state what you changed.
 
-TabLector © 2026 Sebastián Arévalo. Es software libre bajo la licencia **GNU GPL v3.0** (ver [LICENSE](LICENSE)).
-
-Puedes usar, estudiar, modificar y compartir el código, siempre que:
-
-- mantengas el aviso de autoría y enlaces a este repositorio original (https://github.com/SebastianArevalo87/TabLector);
-- publiques tu versión con su código fuente y bajo la misma licencia GPL-3.0;
-- indiques claramente qué cambiaste.
-
-El nombre **TabLector** y su logo no están incluidos en la licencia: las versiones modificadas deben usar otro nombre y otro logo (GPL-3.0, sección 7).
-
-TabLector usa [alphaTab](https://alphatab.net) (MPL-2.0).
+The **TabLector** name and logo are not covered by the license: modified versions must use a different name and logo (GPL-3.0, section 7).
