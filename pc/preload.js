@@ -12,6 +12,8 @@ contextBridge.exposeInMainWorld('lectorPC', {
   onMenu: cb => ipcRenderer.on('menu', (_e, action) => cb(action)),
   // Actualizaciones desde GitHub Releases
   checkUpdates: () => ipcRenderer.invoke('update-check'),
+  // true si es la versión de Microsoft Store (se actualiza sola desde la Store)
+  isStore: () => ipcRenderer.invoke('is-store'),
   downloadUpdate: () => ipcRenderer.invoke('update-download'),
   installUpdate: () => ipcRenderer.invoke('update-install'),
   onUpdate: cb => ipcRenderer.on('update', (_e, s) => cb(s)),

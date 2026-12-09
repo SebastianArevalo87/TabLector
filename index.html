@@ -2232,9 +2232,10 @@ function checkUpdates(manual) {
   if (manual) showUpd(T('Buscando actualizaciones…'));
   window.lectorPC.checkUpdates();
 }
-function setupUpdates() {
+async function setupUpdates() {
   const P = window.lectorPC;
   if (!P.checkUpdates) return; // versión antigua del puente
+  if (P.isStore && await P.isStore()) return; // Microsoft Store la actualiza sola
   $('updBtn').hidden = false;
   $('updBtn').onclick = () => checkUpdates(true);
   $('updClose').onclick = () => { $('updBar').hidden = true; };

@@ -1,0 +1,48 @@
+# Compila el paquete para Microsoft Store (.appx / MSIX) y lo deja como artefacto.
+# Se lanza a mano desde la pestaña Actions ("Run workflow"). Después se descarga el
+# artefacto "TabLector-Microsoft-Store" y el .appx se sube en Partner Center
+# (Paquetes). No hace falta firmarlo: la Store lo firma al publicarlo.
+name: Microsoft Store
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versión (ej. 1.3.0). Vacío = la de pc/package.json'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  appx:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: pc
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pc/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Usar la versión indicada
+        if: inputs.version != ''
+        shell: bash
+        run: npm version "${{ inputs.version }}" --no-git-tag-version --allow-same-version
+
+      - name: Compilar paquete de la Store
+        run: |
+          npm run prepare-web
+          npx electron-builder --win appx --publish never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TabLector-Microsoft-Store
+          path: pc/dist/*.appx

@@ -12,8 +12,13 @@ const RELEASES_API = 'https://api.github.com/repos/SebastianArevalo87/TabLector/
 // La versión portable (un solo .exe) no se puede actualizar sola: solo avisa.
 // Lo mismo si la instaló Scoop: se actualiza con `scoop update tablector`.
 const IS_PORTABLE = !!process.env.PORTABLE_EXECUTABLE_DIR || /[\\/]scoop[\\/]apps[\\/]/i.test(process.execPath);
+// Instalada desde Microsoft Store (paquete MSIX): la Store se encarga de
+// actualizarla, así que no se busca ni se descarga nada desde GitHub.
+const IS_STORE = !!process.windowsStore;
 let autoUpdater = null;
-try { ({ autoUpdater } = require('electron-updater')); } catch { /* sin electron-updater: solo aviso */ }
+if (!IS_STORE) {
+  try { ({ autoUpdater } = require('electron-updater')); } catch { /* sin electron-updater: solo aviso */ }
+}
 const EXTS = ['gp', 'gp3', 'gp4', 'gp5', 'gpx', 'musicxml', 'xml', 'mxl'];
 
 // Esquema propio app:// para que alphaTab pueda usar workers y descargar
@@ -109,6 +114,7 @@ if (autoUpdater) {
   autoUpdater.on('error', e => sendUpdate({ status: 'error', message: String((e && e.message) || e).split('\n')[0] }));
 }
 async function checkUpdates() {
+  if (IS_STORE) return; // las actualiza Microsoft Store
   if (!app.isPackaged) return sendUpdate({ status: 'dev' });
   if (IS_PORTABLE || !autoUpdater) {
     try {
@@ -122,6 +128,7 @@ async function checkUpdates() {
   try { await autoUpdater.checkForUpdates(); } catch (e) { sendUpdate({ status: 'error', message: String(e.message || e).split('\n')[0] }); }
 }
 async function downloadUpdate() {
+  if (IS_STORE) return;
   if (IS_PORTABLE || !autoUpdater) { shell.openExternal(RELEASES_URL); return; }
   try { await autoUpdater.downloadUpdate(); } catch (e) { sendUpdate({ status: 'error', message: String(e.message || e).split('\n')[0] }); }
 }
@@ -164,7 +171,7 @@ function buildMenu() {
       { label: L('Herramientas de desarrollo', 'Developer tools'), role: 'toggleDevTools' }
     ] },
     { label: L('Ayuda', 'Help'), submenu: [
-      { label: L('Buscar actualizaciones…', 'Check for updates…'), click: send('checkUpdates') },
+      ...(IS_STORE ? [] : [{ label: L('Buscar actualizaciones…', 'Check for updates…'), click: send('checkUpdates') }]),
       { label: L('Atajos de teclado', 'Keyboard shortcuts'), accelerator: 'F1', registerAccelerator: false, click: send('help') },
       { type: 'separator' },
       { label: L('❤ Apoyar TabLector…', '❤ Support TabLector…'), click: () => shell.openExternal(donateUrl()) },
@@ -227,6 +234,7 @@ if (!app.requestSingleInstanceLock()) {
     ipcMain.handle('pick-soundfont', pickSoundFont);
     ipcMain.handle('saved-soundfont', savedSoundFont);
     ipcMain.handle('update-check', checkUpdates);
+    ipcMain.handle('is-store', () => IS_STORE);
     ipcMain.handle('update-download', downloadUpdate);
     // tablaturas recientes (pantalla de inicio)
     const RECENT_MAX = 12;
@@ -246,7 +254,7 @@ if (!app.requestSingleInstanceLock()) {
       if (v === lang) return;
       lang = v; writeConfig({ ...readConfig(), lang }); buildMenu();
     });
-    ipcMain.handle('update-install', () => { if (autoUpdater) autoUpdater.quitAndInstall(); });
+    ipcMain.handle('update-install', () => { if (autoUpdater && !IS_STORE) autoUpdater.quitAndInstall(); });
 
     const f = fileFromArgs(process.argv);
     if (f) openPath(f);
