@@ -25,7 +25,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "TabLector",
-  "description": "Free player and viewer for .gp, .gp3, .gp4, .gp5, .gpx and MusicXML tabs, with speed control, transposition, section looping, per-track volume and an equalizer.",
+  "description": "Free player and viewer for .gp, .gp3, .gp4, .gp5, .gpx and MusicXML tabs, with speed control, transposition, section looping, metronome, tuner, per-track volume and an equalizer.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Windows, web browser",
   "url": "https://sebastianarevalo87.github.io/TabLector/en/",
@@ -53,7 +53,9 @@
     { "@type": "Question", "name": "Does it work on Mac or Linux?",
       "acceptedAnswer": { "@type": "Answer", "text": "The desktop app is for Windows. On Mac, Linux or any other computer you can use the web version in a modern browser such as Chrome, Edge or Firefox." } },
     { "@type": "Question", "name": "Does it need an internet connection?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The Windows version works offline: everything is included, sounds too. The web version needs a connection to load." } }
+      "acceptedAnswer": { "@type": "Answer", "text": "The Windows version works offline: everything is included, sounds too. The web version needs a connection to load." } },
+    { "@type": "Question", "name": "Is there a phone version?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The web version adapts to phones (Android and iPhone). The Android app is in closed testing on Google Play and you can join as a tester." } }
   ]
 }
 </script>
@@ -65,8 +67,9 @@
     <a class="brand" href="./"><img src="../img/icono-64.png" alt="" width="32" height="32">TabLector</a>
     <nav>
       <a class="opt" href="#features">Features</a>
-      <a class="opt" href="#faq">FAQ</a>
+      <a class="opt" href="#download">Download</a>
       <a class="opt" href="#android">Android</a>
+      <a class="opt" href="#faq">FAQ</a>
       <a href="../app/">Use in browser</a>
       <a href="../" hreflang="es" lang="es" title="Español">ES</a>
     </nav>
@@ -79,15 +82,109 @@
       <h1>Free guitar <span>tab</span> player and viewer</h1>
       <p class="lead">Open <b>.gp, .gp5, .gpx</b> and <b>MusicXML</b> files, listen to them with a cursor that follows every note, and practice at your own pace: slow down, transpose, loop sections and balance the instruments.</p>
       <div class="cta">
-        <a class="btn primary" id="dlSetup" href="https://github.com/SebastianArevalo87/TabLector/releases/latest">⬇ Download for Windows <small id="dlVer"></small></a>
-        <a class="btn" href="../app/">▶ Use in your browser</a>
+        <a class="btn primary" id="dlSetup" data-dl="setup" href="https://github.com/SebastianArevalo87/TabLector/releases/latest">⬇ Download for Windows <small class="dlVer"></small></a>
+        <a class="btn web" href="../app/">▶ Use in your browser</a>
       </div>
-      <p class="under">Can't install software? <a id="dlPortable" href="https://github.com/SebastianArevalo87/TabLector/releases/latest">Get the portable version</a> · <a href="https://github.com/SebastianArevalo87/TabLector">Source on GitHub</a> · <a href="code-signing/">Code signing policy</a></p>
+      <p class="under">Works on Windows, in any browser and soon on Android · <a href="#download">See all options</a></p>
       <div class="badges"><span>Free</span><span>No ads</span><span>No sign-up</span><span>Works offline</span><span>Open source</span></div>
       <p class="under">The app is available in English and Spanish.</p>
       <img class="shot" src="../img/captura-principal-en.png" width="1280" height="760" alt="TabLector showing guitar and bass score and tablature on a dark page, with chord diagrams, the track list with instrument icons and the fretboard with the notes being played">
     </div>
   </div>
+
+  <a class="banner" href="#android">
+    <span class="wrap"><b>📱 TabLector for Android is in closed testing.</b> Help us get on Google Play: it takes just a minute. <u>Become a tester →</u></span>
+  </a>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Everything you need to practice</h2>
+      <p class="sub">Built for learning songs: hear how every part sounds and play it at your speed.</p>
+
+      <h3 class="group">Read and listen</h3>
+      <div class="grid g3">
+        <div class="card"><div class="ico">📂</div><h3>Open your tabs</h3><p>.gp, .gp3, .gp4, .gp5, .gpx and MusicXML. Drag them onto the window or double-click them.</p></div>
+        <div class="card"><div class="ico">🎧</div><h3>Listen with a cursor</h3><p>Play the song with a cursor that follows every note in the score and the tab.</p></div>
+        <div class="card"><div class="ico">👀</div><h3>Flexible view</h3><p>Score and tab, tab only or score only; dark or light page, page or horizontal layout, zoom, chord diagrams and lyrics.</p></div>
+      </div>
+
+      <h3 class="group">Practice</h3>
+      <div class="grid g3">
+        <div class="card"><div class="ico">🐢</div><h3>Slow down</h3><p>From 25% to 150% to learn hard passages, without changing the pitch.</p></div>
+        <div class="card"><div class="ico">🎚️</div><h3>Transpose</h3><p>Move the whole song up or down by semitones: score, fret numbers and sound all update.</p></div>
+        <div class="card"><div class="ico">🔁</div><h3>Loop sections</h3><p>Mark the start and end with A and B, or drag over the score, and loop it with metronome and count-in.</p></div>
+        <div class="card"><div class="ico">🎙️</div><h3>Tuner</h3><p>Tune with your microphone using the track's tuning. It recognizes the string you play.</p></div>
+        <div class="card"><div class="ico">🎸</div><h3>Live fretboard</h3><p>See on the guitar or bass neck where every note being played goes, using the track's tuning.</p></div>
+        <div class="card"><div class="ico">⌨️</div><h3>Keyboard shortcuts</h3><p>Step note by note or bar by bar with the arrow keys, switch tracks with ↑ ↓ and play with the space bar.</p></div>
+      </div>
+
+      <h3 class="group">Mix and export</h3>
+      <div class="grid g3">
+        <div class="card"><div class="ico">🎛️</div><h3>Your own mix</h3><p>Volume, mute and solo per track, master volume and a 5-band equalizer.</p></div>
+        <div class="card"><div class="ico">🎹</div><h3>Realistic sounds</h3><p>The Windows version includes the GeneralUser GS sound bank, and both versions can load any SoundFont (.sf2).</p></div>
+        <div class="card"><div class="ico">🖨️</div><h3>Print and export</h3><p>Print or save as PDF, and export to MIDI, WAV audio or a .gp file.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap split">
+      <div>
+        <h2>See where every note goes</h2>
+        <p class="sub">Below the score you get the fretboard of the track you choose, showing the notes that are playing at each moment.</p>
+        <ul>
+          <li>Guitars and basses with 4 to 8 strings, with their tuning and capo.</li>
+          <li>Shows fret numbers or note names (N key).</li>
+          <li>With the song stopped, step note by note with the arrow keys and see the next position.</li>
+          <li>For piano and other non-string instruments, it shows a keyboard.</li>
+        </ul>
+      </div>
+      <img class="shot" src="../img/captura-mastil-en.png" width="1280" height="760" loading="lazy" alt="TabLector fretboard showing a G chord with note names while stepping through the song">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split rev">
+      <div>
+        <h2>Make the guitar stand out</h2>
+        <p class="sub">Many tabs come with every instrument at the same volume. TabLector lets you fix the mix in seconds.</p>
+        <ul>
+          <li>Equalizer presets: <i>Guitar up front</i>, <i>More bass</i>, <i>Brighter</i>…</li>
+          <li>Individual volume for every track.</li>
+          <li>Your settings are remembered next time.</li>
+        </ul>
+      </div>
+      <img class="shot" src="../img/captura-ecualizador-en.png" width="1280" height="760" loading="lazy" alt="TabLector 5-band equalizer with the Guitar up front preset">
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <h2>Use it anywhere</h2>
+      <p class="sub">Free in every version. Open your file with “Open file…” or by dragging it in, and press the space bar to hear it.</p>
+      <div class="grid g3 plats">
+        <div class="card">
+          <div class="ico">💻</div><h3>Windows</h3>
+          <p>Works offline with the sounds included, and updates itself when a new version is out.</p>
+          <a class="btn primary" data-dl="setup" href="https://github.com/SebastianArevalo87/TabLector/releases/latest">⬇ Download <small class="dlVer"></small></a>
+          <p class="mini">Can't install software? <a id="dlPortable" data-dl="portable" href="https://github.com/SebastianArevalo87/TabLector/releases/latest">Portable version</a></p>
+        </div>
+        <div class="card">
+          <div class="ico">🌐</div><h3>Browser</h3>
+          <p>Nothing to install, on Mac, Linux, Chromebook or your phone. Use Chrome, Edge, Firefox or Safari.</p>
+          <a class="btn" href="../app/">▶ Open in your browser</a>
+          <p class="mini">Needs a connection to load.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🤖</div><h3>Android</h3>
+          <p>In closed testing on Google Play. Join as a tester and get it before anyone else.</p>
+          <a class="btn" href="#android">📱 Become a tester</a>
+          <p class="mini">Coming soon to everyone on Google Play.</p>
+        </div>
+      </div>
+      <p class="under center"><a href="https://github.com/SebastianArevalo87/TabLector">Source on GitHub</a> · <a href="code-signing/">Code signing policy</a></p>
+    </div>
+  </section>
 
   <section id="android" class="alt play">
     <div class="wrap">
@@ -117,70 +214,6 @@
     </div>
   </section>
 
-  <section id="features">
-    <div class="wrap">
-      <h2>Everything you need to practice</h2>
-      <p class="sub">Built for learning songs: hear how every part sounds and play it at your speed.</p>
-      <div class="grid">
-        <div class="card"><div class="ico">📂</div><h3>Open your tabs</h3><p>.gp, .gp3, .gp4, .gp5, .gpx and MusicXML. Drag them onto the window or double-click them.</p></div>
-        <div class="card"><div class="ico">🎧</div><h3>Listen with a cursor</h3><p>Play the song with realistic sound and a cursor that follows every note in the score and the tab.</p></div>
-        <div class="card"><div class="ico">🐢</div><h3>Slow down</h3><p>From 25% to 150% to learn hard passages, without changing the pitch.</p></div>
-        <div class="card"><div class="ico">🎚️</div><h3>Transpose</h3><p>Move the whole song up or down by semitones: score, fret numbers and sound all update.</p></div>
-        <div class="card"><div class="ico">🔁</div><h3>Loop sections</h3><p>Mark the start and end with the A and B keys, or drag over the score, and loop it with metronome and count-in.</p></div>
-        <div class="card"><div class="ico">🎛️</div><h3>Your own mix</h3><p>Volume, mute and solo per track, master volume and a 5-band equalizer.</p></div>
-        <div class="card"><div class="ico">🎸</div><h3>Realistic sounds</h3><p>The Windows version includes the GeneralUser GS sound bank, and both versions can load any SoundFont (.sf2).</p></div>
-        <div class="card"><div class="ico">👀</div><h3>Flexible view</h3><p>Score and tab, tab only or score only; dark or light page, page or horizontal layout, zoom, numbered notation, chord diagrams and lyrics.</p></div>
-        <div class="card"><div class="ico">🎸</div><h3>Live fretboard</h3><p>See on the guitar or bass neck where every note being played goes, using the track's tuning and number of strings.</p></div>
-        <div class="card"><div class="ico">⌨️</div><h3>Keyboard shortcuts</h3><p>Step note by note or bar by bar with the arrow keys, switch tracks with ↑ ↓ and play with the space bar.</p></div>
-        <div class="card"><div class="ico">🖨️</div><h3>Print and export</h3><p>Print or save as PDF, and export to MIDI, WAV audio or a .gp file.</p></div>
-        <div class="card"><div class="ico">🔄</div><h3>Automatic updates</h3><p>The installed version tells you when a new version is out and updates with one click.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="wrap split">
-      <div>
-        <h2>See where every note goes</h2>
-        <p class="sub">Below the score you get the fretboard of the track you choose, showing the notes that are playing at each moment.</p>
-        <ul>
-          <li>Guitars and basses with 4 to 8 strings, with their tuning and capo.</li>
-          <li>Shows fret numbers or note names (N key).</li>
-          <li>With the song stopped, step note by note with the arrow keys and see the next position.</li>
-          <li>For piano and other non-string instruments, it shows a keyboard.</li>
-        </ul>
-      </div>
-      <img class="shot" src="../img/captura-mastil-en.png" width="1280" height="760" loading="lazy" alt="TabLector fretboard showing a G chord with note names while stepping through the song">
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap split">
-      <div>
-        <h2>Make the guitar stand out</h2>
-        <p class="sub">Many tabs come with every instrument at the same volume. TabLector lets you fix the mix in seconds.</p>
-        <ul>
-          <li>Equalizer presets: <i>Guitar up front</i>, <i>More bass</i>, <i>Brighter</i>…</li>
-          <li>Individual volume for every track.</li>
-          <li>Your settings are remembered next time.</li>
-        </ul>
-      </div>
-      <img class="shot" src="../img/captura-ecualizador-en.png" width="1280" height="760" loading="lazy" alt="TabLector 5-band equalizer with the Guitar up front preset">
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="wrap">
-      <h2>Get started</h2>
-      <p class="sub">You'll be listening to your tab in under a minute.</p>
-      <div class="steps">
-        <div><b>Download</b>The installer or the portable version for Windows. Or use the web version.</div>
-        <div><b>Open your file</b>With “Abrir archivo…” (Ctrl+O), by dragging it in, or by double-clicking it.</div>
-        <div><b>Practice</b>Space bar to play, arrow keys to move around and <b style="display:inline">?</b> to see every shortcut.</div>
-      </div>
-    </div>
-  </section>
-
   <section id="faq">
     <div class="wrap">
       <h2>Frequently asked questions</h2>
@@ -193,6 +226,7 @@
         <details><summary>Does it work on Mac or Linux?</summary><p>The desktop app is for Windows. On Mac, Linux or any other computer, use the <a href="../app/">web version</a> in Chrome, Edge or Firefox.</p></details>
         <details><summary>Does it need an internet connection?</summary><p>The Windows version works offline: everything is included, sounds too. The web version needs a connection to load.</p></details>
         <details><summary>Windows says “Windows protected your PC”. Is it safe?</summary><p>It shows up because the installer doesn't have a paid code-signing certificate, which is common for free software. Click <b>More info → Run anyway</b>. The code is open and you can review it on <a href="https://github.com/SebastianArevalo87/TabLector">GitHub</a>.</p></details>
+        <details><summary>Is there a phone version?</summary><p>Yes. The <a href="app/">web version</a> adapts to phones (Android and iPhone). The Android app is in closed testing on Google Play: you can <a href="#android">join as a tester</a>.</p></details>
       </div>
     </div>
   </section>
@@ -210,6 +244,7 @@
   </section>
 </main>
 
+
 <footer>
   <div class="wrap">
     <p>TabLector is an independent, open-source project built with <a href="https://alphatab.net">alphaTab</a>. Guitar Pro is a registered trademark of Arobas Music; TabLector only opens that file format and is not affiliated with or endorsed by Arobas Music. Open source under the <a href="https://github.com/SebastianArevalo87/TabLector/blob/main/LICENSE">GPL-3.0</a> license.</p>
@@ -225,9 +260,9 @@ fetch('https://api.github.com/repos/SebastianArevalo87/TabLector/releases/latest
     if (!rel || !rel.assets) return;
     const find = re => rel.assets.find(a => re.test(a.name));
     const setup = find(/Setup.*\.exe$/i), portable = find(/Portable.*\.exe$/i);
-    if (setup) document.getElementById('dlSetup').href = setup.browser_download_url;
-    if (portable) document.getElementById('dlPortable').href = portable.browser_download_url;
-    if (rel.tag_name) document.getElementById('dlVer').textContent = rel.tag_name;
+    const set = (k, a) => { if (a) document.querySelectorAll('[data-dl=' + k + ']').forEach(el => el.href = a.browser_download_url); };
+    set('setup', setup); set('portable', portable);
+    if (rel.tag_name) document.querySelectorAll('.dlVer').forEach(el => el.textContent = rel.tag_name);
   })
   .catch(() => {});
 </script>

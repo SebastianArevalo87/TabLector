@@ -26,7 +26,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "TabLector",
-  "description": "Lector y reproductor gratuito de tablaturas .gp, .gp3, .gp4, .gp5, .gpx y MusicXML, con control de velocidad, tono, repetición de tramos, volumen por pista y ecualizador.",
+  "description": "Lector y reproductor gratuito de tablaturas .gp, .gp3, .gp4, .gp5, .gpx y MusicXML, con control de velocidad, tono, repetición de tramos, metrónomo, afinador, volumen por pista y ecualizador.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Windows, navegador web",
   "url": "https://sebastianarevalo87.github.io/TabLector/",
@@ -54,7 +54,9 @@
     { "@type": "Question", "name": "¿Funciona en Mac o Linux?",
       "acceptedAnswer": { "@type": "Answer", "text": "La aplicación de escritorio es para Windows. En Mac, Linux o cualquier otro equipo puedes usar la versión web en un navegador moderno como Chrome, Edge o Firefox." } },
     { "@type": "Question", "name": "¿Necesita internet?",
-      "acceptedAnswer": { "@type": "Answer", "text": "La versión para Windows funciona sin internet: trae todo incluido, también los sonidos. La versión web necesita conexión para cargarse." } }
+      "acceptedAnswer": { "@type": "Answer", "text": "La versión para Windows funciona sin internet: trae todo incluido, también los sonidos. La versión web necesita conexión para cargarse." } },
+    { "@type": "Question", "name": "¿Hay versión para celular?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sí. La versión web se adapta al celular (Android y iPhone). La app para Android está en prueba cerrada en Google Play y puedes sumarte como tester." } }
   ]
 }
 </script>
@@ -66,8 +68,9 @@
     <a class="brand" href="./"><img src="img/icono-64.png" alt="" width="32" height="32">TabLector</a>
     <nav>
       <a class="opt" href="#funciones">Funciones</a>
-      <a class="opt" href="#preguntas">Preguntas</a>
+      <a class="opt" href="#descargar">Descargar</a>
       <a class="opt" href="#android">Android</a>
+      <a class="opt" href="#preguntas">Preguntas</a>
       <a href="app/">Usar en el navegador</a>
       <a href="en/" hreflang="en" lang="en" title="English">EN</a>
     </nav>
@@ -80,14 +83,108 @@
       <h1>Lector y reproductor de <span>tablaturas</span> gratis</h1>
       <p class="lead">Abre archivos <b>.gp, .gp5, .gpx</b> y <b>MusicXML</b>, escúchalos con un cursor que sigue las notas y practica a tu ritmo: cambia la velocidad y el tono, repite tramos y equilibra los instrumentos.</p>
       <div class="cta">
-        <a class="btn primary" id="dlSetup" href="https://github.com/SebastianArevalo87/TabLector/releases/latest">⬇ Descargar para Windows <small id="dlVer"></small></a>
-        <a class="btn" href="app/">▶ Usar en el navegador</a>
+        <a class="btn primary" id="dlSetup" data-dl="setup" href="https://github.com/SebastianArevalo87/TabLector/releases/latest">⬇ Descargar para Windows <small class="dlVer"></small></a>
+        <a class="btn web" href="app/">▶ Usar en el navegador</a>
       </div>
-      <p class="under">¿Sin permisos para instalar? <a id="dlPortable" href="https://github.com/SebastianArevalo87/TabLector/releases/latest">Descarga la versión portable</a> · <a href="https://github.com/SebastianArevalo87/TabLector">Código en GitHub</a> · <a href="firma/">Code signing policy</a></p>
+      <p class="under">Funciona en Windows, en cualquier navegador y pronto en Android · <a href="#descargar">Ver todas las opciones</a></p>
       <div class="badges"><span>Gratis</span><span>Sin anuncios</span><span>Sin registro</span><span>Funciona sin internet</span><span>Código abierto</span></div>
       <img class="shot" src="img/captura-principal.png" width="1280" height="760" alt="TabLector mostrando partitura y tablatura de guitarra y bajo sobre hoja oscura, con diagramas de acordes, la lista de pistas con iconos y el mástil con las notas que suenan">
     </div>
   </div>
+
+  <a class="banner" href="#android">
+    <span class="wrap"><b>📱 TabLector para Android está en prueba cerrada.</b> Ayúdanos a llegar a Google Play: solo toma un minuto. <u>Quiero ser tester →</u></span>
+  </a>
+
+  <section id="funciones">
+    <div class="wrap">
+      <h2>Todo lo que necesitas para practicar</h2>
+      <p class="sub">Pensado para aprender canciones: escucha cómo suena cada parte y tócala a tu velocidad.</p>
+
+      <h3 class="group">Lee y escucha</h3>
+      <div class="grid g3">
+        <div class="card"><div class="ico">📂</div><h3>Abre tus tablaturas</h3><p>.gp, .gp3, .gp4, .gp5, .gpx y MusicXML. Arrástralas a la ventana o ábrelas con doble clic.</p></div>
+        <div class="card"><div class="ico">🎧</div><h3>Escucha con cursor</h3><p>Reproduce la canción con un cursor que sigue cada nota en la partitura y la tab.</p></div>
+        <div class="card"><div class="ico">👀</div><h3>Vista flexible</h3><p>Partitura y tab, solo tab o solo partitura; hoja oscura o clara, página u horizontal, zoom, diagramas de acordes y letra.</p></div>
+      </div>
+
+      <h3 class="group">Practica</h3>
+      <div class="grid g3">
+        <div class="card"><div class="ico">🐢</div><h3>Velocidad</h3><p>De 25 % a 150 % para aprender pasajes difíciles, sin cambiar el tono.</p></div>
+        <div class="card"><div class="ico">🎚️</div><h3>Cambia el tono</h3><p>Sube o baja toda la canción de a medio tono: se actualizan la partitura, los trastes y el sonido.</p></div>
+        <div class="card"><div class="ico">🔁</div><h3>Repite tramos</h3><p>Marca el inicio y el fin con A y B, o arrastra sobre la partitura, y repítelo con metrónomo y cuenta de entrada.</p></div>
+        <div class="card"><div class="ico">🎙️</div><h3>Afinador</h3><p>Afina con el micrófono según la afinación de la pista. Reconoce la cuerda que tocas.</p></div>
+        <div class="card"><div class="ico">🎸</div><h3>Mástil en vivo</h3><p>Ve en el mástil de la guitarra o el bajo dónde va cada nota que suena, con la afinación de la pista.</p></div>
+        <div class="card"><div class="ico">⌨️</div><h3>Atajos de teclado</h3><p>Avanza nota por nota o compás por compás con las flechas, cambia de pista con ↑ ↓ y reproduce con la barra espaciadora.</p></div>
+      </div>
+
+      <h3 class="group">Mezcla y exporta</h3>
+      <div class="grid g3">
+        <div class="card"><div class="ico">🎛️</div><h3>Mezcla a tu gusto</h3><p>Volumen, silencio y solo para cada pista, volumen general y ecualizador de 5 bandas.</p></div>
+        <div class="card"><div class="ico">🎹</div><h3>Sonidos realistas</h3><p>La versión para Windows incluye el banco GeneralUser GS, y en ambas puedes cargar cualquier SoundFont (.sf2).</p></div>
+        <div class="card"><div class="ico">🖨️</div><h3>Imprime y exporta</h3><p>Imprime o guarda en PDF, y exporta a MIDI, a audio WAV o a archivo .gp.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap split">
+      <div>
+        <h2>Mira dónde va cada nota</h2>
+        <p class="sub">Debajo de la partitura aparece el mástil de la pista que elijas, con las notas que suenan en cada momento.</p>
+        <ul>
+          <li>Guitarras y bajos de 4 a 8 cuerdas, con su afinación y cejilla.</li>
+          <li>Muestra el número de traste o el nombre de la nota (tecla N).</li>
+          <li>Con la canción detenida, avanza nota por nota con las flechas y ve la posición siguiente.</li>
+          <li>Para piano y otros instrumentos sin cuerdas, muestra un teclado.</li>
+        </ul>
+      </div>
+      <img class="shot" src="img/captura-mastil.png" width="1280" height="760" loading="lazy" alt="Mástil de TabLector mostrando el acorde de Sol con los nombres de las notas mientras se recorre la canción">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split rev">
+      <div>
+        <h2>Haz que la guitarra se escuche</h2>
+        <p class="sub">Muchas tablaturas traen todos los instrumentos al mismo volumen. Con TabLector ajustas la mezcla en segundos.</p>
+        <ul>
+          <li>Ecualizador con ajustes rápidos: <i>Guitarra al frente</i>, <i>Más graves</i>, <i>Más brillo</i>…</li>
+          <li>Volumen propio para cada pista.</li>
+          <li>Tu configuración se guarda para la próxima vez.</li>
+        </ul>
+      </div>
+      <img class="shot" src="img/captura-ecualizador.png" width="1280" height="760" loading="lazy" alt="Ecualizador de 5 bandas de TabLector con el ajuste Guitarra al frente">
+    </div>
+  </section>
+
+  <section id="descargar">
+    <div class="wrap">
+      <h2>Úsalo donde quieras</h2>
+      <p class="sub">Gratis en todas sus versiones. Abre tu archivo con «Abrir archivo…» o arrastrándolo, y pulsa la barra espaciadora para escucharlo.</p>
+      <div class="grid g3 plats">
+        <div class="card">
+          <div class="ico">💻</div><h3>Windows</h3>
+          <p>Funciona sin internet, con los sonidos incluidos, y se actualiza sola cuando hay una versión nueva.</p>
+          <a class="btn primary" data-dl="setup" href="https://github.com/SebastianArevalo87/TabLector/releases/latest">⬇ Descargar <small class="dlVer"></small></a>
+          <p class="mini">¿Sin permisos para instalar? <a id="dlPortable" data-dl="portable" href="https://github.com/SebastianArevalo87/TabLector/releases/latest">Versión portable</a></p>
+        </div>
+        <div class="card">
+          <div class="ico">🌐</div><h3>Navegador</h3>
+          <p>Sin instalar nada, en Mac, Linux, Chromebook o el celular. Usa Chrome, Edge, Firefox o Safari.</p>
+          <a class="btn" href="app/">▶ Abrir en el navegador</a>
+          <p class="mini">Necesita internet para cargarse.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🤖</div><h3>Android</h3>
+          <p>En prueba cerrada en Google Play. Súmate como tester y tenla antes que nadie.</p>
+          <a class="btn" href="#android">📱 Quiero ser tester</a>
+          <p class="mini">Pronto, para todos en Google Play.</p>
+        </div>
+      </div>
+      <p class="under center"><a href="https://github.com/SebastianArevalo87/TabLector">Código en GitHub</a> · <a href="firma/">Code signing policy</a></p>
+    </div>
+  </section>
 
   <section id="android" class="alt play">
     <div class="wrap">
@@ -117,70 +214,6 @@
     </div>
   </section>
 
-  <section id="funciones">
-    <div class="wrap">
-      <h2>Todo lo que necesitas para practicar</h2>
-      <p class="sub">Pensado para aprender canciones: escucha cómo suena cada parte y tócala a tu velocidad.</p>
-      <div class="grid">
-        <div class="card"><div class="ico">📂</div><h3>Abre tus tablaturas</h3><p>.gp, .gp3, .gp4, .gp5, .gpx y MusicXML. Arrástralas a la ventana o ábrelas con doble clic.</p></div>
-        <div class="card"><div class="ico">🎧</div><h3>Escucha con cursor</h3><p>Reproduce la canción con sonido realista y un cursor que sigue cada nota en la partitura y la tab.</p></div>
-        <div class="card"><div class="ico">🐢</div><h3>Velocidad</h3><p>De 25 % a 150 % para aprender pasajes difíciles, sin cambiar el tono.</p></div>
-        <div class="card"><div class="ico">🎚️</div><h3>Cambia el tono</h3><p>Sube o baja toda la canción de a medio tono: se actualizan la partitura, los trastes y el sonido.</p></div>
-        <div class="card"><div class="ico">🔁</div><h3>Repite tramos</h3><p>Marca el inicio y el fin con las teclas A y B, o arrastra sobre la partitura, y repítelo en bucle con metrónomo y cuenta de entrada.</p></div>
-        <div class="card"><div class="ico">🎛️</div><h3>Mezcla a tu gusto</h3><p>Volumen, silencio y solo para cada pista, volumen general y ecualizador de 5 bandas.</p></div>
-        <div class="card"><div class="ico">🎸</div><h3>Sonidos realistas</h3><p>La versión para Windows incluye el banco GeneralUser GS, y en ambas versiones puedes cargar cualquier SoundFont (.sf2).</p></div>
-        <div class="card"><div class="ico">👀</div><h3>Vista flexible</h3><p>Partitura y tab, solo tab o solo partitura; hoja oscura o clara, página u horizontal, zoom, notación numérica, diagramas de acordes y letra.</p></div>
-        <div class="card"><div class="ico">🎸</div><h3>Mástil en vivo</h3><p>Ve en el mástil de la guitarra o el bajo dónde va cada nota que suena, con la afinación y la cantidad de cuerdas de la pista.</p></div>
-        <div class="card"><div class="ico">⌨️</div><h3>Atajos de teclado</h3><p>Avanza o retrocede nota por nota o compás por compás con las flechas, cambia de pista con ↑ ↓ y reproduce con la barra espaciadora.</p></div>
-        <div class="card"><div class="ico">🖨️</div><h3>Imprime y exporta</h3><p>Imprime o guarda en PDF, y exporta a MIDI, a audio WAV o a archivo .gp.</p></div>
-        <div class="card"><div class="ico">🔄</div><h3>Se actualiza sola</h3><p>La versión instalada avisa cuando hay una versión nueva y se actualiza con un clic.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="wrap split">
-      <div>
-        <h2>Mira dónde va cada nota</h2>
-        <p class="sub">Debajo de la partitura aparece el mástil de la pista que elijas, con las notas que suenan en cada momento.</p>
-        <ul>
-          <li>Guitarras y bajos de 4 a 8 cuerdas, con su afinación y cejilla.</li>
-          <li>Muestra el número de traste o el nombre de la nota (tecla N).</li>
-          <li>Con la canción detenida, avanza nota por nota con las flechas y ve la posición siguiente.</li>
-          <li>Para piano y otros instrumentos sin cuerdas, muestra un teclado.</li>
-        </ul>
-      </div>
-      <img class="shot" src="img/captura-mastil.png" width="1280" height="760" loading="lazy" alt="Mástil de TabLector mostrando el acorde de Sol con los nombres de las notas mientras se recorre la canción">
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap split">
-      <div>
-        <h2>Haz que la guitarra se escuche</h2>
-        <p class="sub">Muchas tablaturas traen todos los instrumentos al mismo volumen. Con TabLector ajustas la mezcla en segundos.</p>
-        <ul>
-          <li>Ecualizador con ajustes rápidos: <i>Guitarra al frente</i>, <i>Más graves</i>, <i>Más brillo</i>…</li>
-          <li>Volumen propio para cada pista.</li>
-          <li>Tu configuración se guarda para la próxima vez.</li>
-        </ul>
-      </div>
-      <img class="shot" src="img/captura-ecualizador.png" width="1280" height="760" loading="lazy" alt="Ecualizador de 5 bandas de TabLector con el ajuste Guitarra al frente">
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="wrap">
-      <h2>Cómo empezar</h2>
-      <p class="sub">En menos de un minuto estás escuchando tu tablatura.</p>
-      <div class="steps">
-        <div><b>Descarga</b>El instalador o la versión portable para Windows. O usa la versión web.</div>
-        <div><b>Abre tu archivo</b>Con «Abrir archivo…» (Ctrl+O), arrastrándolo o con doble clic.</div>
-        <div><b>Practica</b>Barra espaciadora para reproducir, flechas para moverte y <b style="display:inline">?</b> para ver todos los atajos.</div>
-      </div>
-    </div>
-  </section>
-
   <section id="preguntas">
     <div class="wrap">
       <h2>Preguntas frecuentes</h2>
@@ -193,6 +226,7 @@
         <details><summary>¿Funciona en Mac o Linux?</summary><p>La aplicación de escritorio es para Windows. En Mac, Linux o cualquier otro equipo puedes usar la <a href="app/">versión web</a> en Chrome, Edge o Firefox.</p></details>
         <details><summary>¿Necesita internet?</summary><p>La versión para Windows funciona sin internet: trae todo incluido, también los sonidos. La versión web necesita conexión para cargarse.</p></details>
         <details><summary>Windows dice «Windows protegió su PC». ¿Es seguro?</summary><p>Aparece porque el instalador no tiene una firma digital de pago, algo común en programas gratuitos. Pulsa <b>Más información → Ejecutar de todas formas</b>. El código es abierto y lo puedes revisar en <a href="https://github.com/SebastianArevalo87/TabLector">GitHub</a>.</p></details>
+        <details><summary>¿Hay versión para celular?</summary><p>Sí. La <a href="app/">versión web</a> se adapta al celular (Android y iPhone). La app para Android está en prueba cerrada en Google Play: puedes <a href="#android">sumarte como tester</a>.</p></details>
       </div>
     </div>
   </section>
@@ -210,6 +244,7 @@
   </section>
 </main>
 
+
 <footer>
   <div class="wrap">
     <p>TabLector es un proyecto independiente y de código abierto, construido con <a href="https://alphatab.net">alphaTab</a>. Guitar Pro es una marca registrada de Arobas Music; TabLector solo abre ese formato de archivo y no está afiliado ni respaldado por Arobas Music. Código abierto bajo licencia <a href="https://github.com/SebastianArevalo87/TabLector/blob/main/LICENSE">GPL-3.0</a>.</p>
@@ -226,9 +261,9 @@ fetch('https://api.github.com/repos/SebastianArevalo87/TabLector/releases/latest
     if (!rel || !rel.assets) return;
     const find = re => rel.assets.find(a => re.test(a.name));
     const setup = find(/Setup.*\.exe$/i), portable = find(/Portable.*\.exe$/i);
-    if (setup) document.getElementById('dlSetup').href = setup.browser_download_url;
-    if (portable) document.getElementById('dlPortable').href = portable.browser_download_url;
-    if (rel.tag_name) document.getElementById('dlVer').textContent = rel.tag_name;
+    const set = (k, a) => { if (a) document.querySelectorAll('[data-dl=' + k + ']').forEach(el => el.href = a.browser_download_url); };
+    set('setup', setup); set('portable', portable);
+    if (rel.tag_name) document.querySelectorAll('.dlVer').forEach(el => el.textContent = rel.tag_name);
   })
   .catch(() => {});
 </script>
