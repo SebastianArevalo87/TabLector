@@ -85,3 +85,5 @@ footer p { margin: 0; max-width: 640px; }
 .doc li { margin-bottom: 8px; }
 .doc b, .doc i { color: inherit; }
 .doc .signpath { color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.play .steps { margin-bottom: 28px; }
+.play .steps a { color: var(--acc); }
