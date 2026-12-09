@@ -76,18 +76,6 @@ npm run sync                 # copia la app web y los sonidos a android/proyecto
 cd proyecto && ./gradlew assembleDebug
 ```
 
-## Firma de código (SignPath)
-
-El workflow de release ya trae los pasos para firmar el instalador y el portable con [SignPath Foundation](https://signpath.org). Están apagados hasta que existan, en **Settings → Secrets and variables → Actions** del repo:
-
-| Tipo | Nombre | Valor |
-|---|---|---|
-| Secret | `SIGNPATH_API_TOKEN` | Token de API del usuario de CI en SignPath |
-| Variable | `SIGNPATH_ORGANIZATION_ID` | ID de la organización en SignPath |
-| Variable (opcional) | `SIGNPATH_PROJECT_SLUG` | Si el proyecto no se llama `TabLector` |
-| Variable (opcional) | `SIGNPATH_POLICY_SLUG` | Si la política no se llama `release-signing` |
-
-Con eso, al subir una etiqueta: se compila, se envían los `.exe` a SignPath, el workflow espera a que apruebes la firma en SignPath (hasta 5 horas), recalcula `latest.yml` con `pc/scripts/despues-de-firmar.js` (si no, la actualización automática fallaría) y publica el Release ya firmado. La política pública está en el sitio: [es](https://sebastianarevalo87.github.io/TabLector/firma/) · [en](https://sebastianarevalo87.github.io/TabLector/en/code-signing/).
 
 ## Estructura
 

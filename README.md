@@ -30,10 +30,6 @@ scoop install tablector
 
 To update: `scoop update tablector`.
 
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org). Team roles and privacy policy: [Code signing policy](https://sebastianarevalo87.github.io/TabLector/en/code-signing/).
-
 ## Features
 
 - Opens **.gp, .gp3, .gp4, .gp5, .gpx** tabs and **MusicXML** (.musicxml, .xml, .mxl): with **Open file… (Ctrl+O)**, by dragging them onto the window or by double-clicking the file. The start screen lists the ones you opened recently.
