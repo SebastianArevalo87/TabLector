@@ -94,13 +94,24 @@
       <h2>📱 Help us get on Google Play</h2>
       <p class="sub">TabLector for Android is in closed testing. To publish it, Google requires 12 testers for 14 days. It's free and takes just a minute.</p>
       <div class="steps">
-        <div><b>Join the group</b>Go to <a href="https://groups.google.com/g/tablectortesters" rel="noopener">TabLectorTesters</a> with the same Google account you use on your phone.</div>
-        <div><b>Become a tester</b>Open <a href="https://play.google.com/apps/testing/com.tablector" rel="noopener">this link</a>, tap “Become a tester” and install from the Play Store.</div>
+        <div><b>Join the group</b>Tap “Join the group” and sign in with the <b class="in">same Google account you use on your phone</b>.</div>
+        <div><b>Become a tester</b>Come back here, tap “Install from Google Play”, then “Become a tester” and install the app.</div>
         <div><b>Keep it installed</b>Keep the app for at least 14 days. Thank you! 🙌</div>
       </div>
       <div class="dons">
-        <a class="btn" href="https://groups.google.com/g/tablectortesters" rel="noopener">👥 Join the group</a>
-        <a class="btn primary" href="https://play.google.com/apps/testing/com.tablector" rel="noopener">▶ Install from Google Play</a>
+        <a class="btn primary" id="gGroup" href="https://groups.google.com/g/tablectortesters" target="_blank" rel="noopener">👥 1. Join the group</a>
+        <a class="btn off" id="gPlay" data-href="https://play.google.com/apps/testing/com.tablector" role="link" aria-disabled="true" rel="noopener">▶ 2. Install from Google Play</a>
+      </div>
+      <p class="sub dnote" id="gNote" data-ok="Use the same Google account as on your phone. If Play says the app is not available, wait a few minutes and try again.">Join the group first: without that step, Google Play says the app is not available. Already in the group? <a href="#" id="gYa">Enable the button</a></p>
+      <div class="trust">
+        <h3>🔒 Is it safe?</h3>
+        <ul>
+          <li>The group exists only because Google requires 12 testers for 14 days before a new app can be published.</li>
+          <li>The group doesn't send emails or posts, and members can't see each other's addresses.</li>
+          <li>Once the app is published you can leave the group, and the app stays installed.</li>
+          <li>TabLector is free, with no ads or sign-up, and its <a href="https://github.com/SebastianArevalo87/TabLector">code is open source</a>.</li>
+          <li>The only permission it asks for is the microphone, and only if you open the tuner: sound is never recorded or sent. Read the <a href="privacy/">privacy policy</a>.</li>
+        </ul>
       </div>
       <p class="sub dnote">Android only.</p>
     </div>
@@ -219,6 +230,21 @@ fetch('https://api.github.com/repos/SebastianArevalo87/TabLector/releases/latest
     if (rel.tag_name) document.getElementById('dlVer').textContent = rel.tag_name;
   })
   .catch(() => {});
+</script>
+<script>
+// Testers: el botón de Google Play se activa después de unirse al grupo.
+(function () {
+  const play = document.getElementById('gPlay'), note = document.getElementById('gNote');
+  function on() {
+    play.href = play.dataset.href; play.target = '_blank';
+    play.classList.remove('off'); play.removeAttribute('aria-disabled');
+    note.textContent = note.dataset.ok;
+    try { localStorage.setItem('tlGrupo', '1'); } catch (e) {}
+  }
+  document.getElementById('gGroup').addEventListener('click', on);
+  note.addEventListener('click', e => { if (e.target.id === 'gYa') { e.preventDefault(); on(); } });
+  try { if (localStorage.getItem('tlGrupo')) on(); } catch (e) {}
+})();
 </script>
 </body>
 </html>
