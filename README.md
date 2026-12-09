@@ -21,14 +21,22 @@ No internet needed: everything (sounds included) is inside the app.
 
 > Windows may show a SmartScreen warning ("Windows protected your PC") because the app is not signed. Click **More info → Run anyway**.
 
-### With one command (Scoop)
+### With one command
+
+With [Chocolatey](https://community.chocolatey.org/packages/tablector):
+
+```powershell
+choco install tablector
+```
+
+With [Scoop](https://scoop.sh):
 
 ```powershell
 scoop bucket add tablector https://github.com/SebastianArevalo87/TabLector
 scoop install tablector
 ```
 
-To update: `scoop update tablector`.
+To update: `choco upgrade tablector` or `scoop update tablector`.
 
 ## Features
 

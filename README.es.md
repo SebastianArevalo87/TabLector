@@ -21,14 +21,22 @@ No necesita internet: todo (incluidos los sonidos) va dentro del programa.
 
 > Windows puede mostrar el aviso de SmartScreen ("Windows protegió su PC") porque el ejecutable no está firmado. Pulsa **Más información → Ejecutar de todas formas**.
 
-### Con un comando (Scoop)
+### Con un comando
+
+Con [Chocolatey](https://community.chocolatey.org/packages/tablector):
+
+```powershell
+choco install tablector
+```
+
+Con [Scoop](https://scoop.sh):
 
 ```powershell
 scoop bucket add tablector https://github.com/SebastianArevalo87/TabLector
 scoop install tablector
 ```
 
-Para actualizar: `scoop update tablector`.
+Para actualizar: `choco upgrade tablector` o `scoop update tablector`.
 
 ## Funciones
 
