@@ -378,10 +378,57 @@
   .mob .wact { min-height:52px; font-size:16px; padding:12px 14px; margin-bottom:8px; border-radius:14px; }
   .mob .wact kbd, .mob .wdrop, .mob #wHelp { display:none; }
   .mob #wOpen { background:var(--acc); color:#fff; font-weight:600; }
-  .mob #wSample { background:var(--panel); border-color:var(--line); color:var(--txt); font-weight:600; }
+  .mob #wSample, .mob #wTuner { background:var(--panel); border-color:var(--line); color:var(--txt); font-weight:600; }
   .mob .rec { padding:12px 10px; }
   .mob .rec .rx { visibility:visible; min-width:36px; min-height:32px; }
   @media (prefers-reduced-motion:reduce) { .mob #tracks, #mMenu, #mDim { transition:none; } }
+  /* ---------- afinador ---------- */
+  #tunerPanel { width:420px; padding:14px 16px 14px; display:flex; flex-direction:column; gap:10px; }
+  #tunerPanel .th { display:flex; align-items:center; gap:8px; }
+  #tunerPanel .th b { font-size:13px; margin-right:auto; }
+  #tunerPanel .th select { padding:3px 6px; font-size:12px; }
+  #tunerPanel .a4 { display:flex; align-items:center; gap:2px; font-size:11.5px; color:var(--mut); background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:1px 3px 1px 8px; }
+  #tunerPanel .a4 button { width:22px; height:22px; padding:0; background:transparent; border-color:transparent; }
+  #tunerPanel .a4 span { min-width:52px; text-align:center; color:var(--txt); font-variant-numeric:tabular-nums; }
+  #tunTuning { width:100%; padding:6px 8px; }
+  .tunMeter { position:relative; background:linear-gradient(180deg,#090b0f,#0e1117); border:1px solid #272c36; border-radius:14px; box-shadow:inset 0 2px 10px rgba(0,0,0,.65); padding:10px 10px 12px; text-align:center; }
+  .tunMeter svg { width:100%; height:auto; display:block; }
+  .tunMeter .hint { margin-top:6px; font-size:13.5px; font-weight:600; min-height:20px; transition:color .15s; }
+  .tunMeter { color:var(--txt); }
+  .tunMeter.ok #tunNote, .tunMeter.ok .hint { fill:#46d39a; color:#46d39a; }
+  .tunMeter.lo .hint, .tunMeter.hi .hint { color:#f7a94f; }
+  .tunMeter.idle #tunNote { fill:#3a404c; }
+  .tunMeter.idle .hint { color:var(--mut); font-weight:400; }
+  #tunNeedle { transition:transform .09s linear; transform-origin:150px 150px; color:#e8eaee; }
+  .tunMeter.ok #tunNeedle { color:#46d39a; } .tunMeter.lo #tunNeedle, .tunMeter.hi #tunNeedle { color:#f7a94f; } .tunMeter.idle #tunNeedle { color:#3a404c; }
+  #tunStart[hidden], .tunMeter[hidden], .tunStrings[hidden] { display:none !important; }
+  .tunStrings { display:flex; justify-content:space-between; gap:6px; }
+  .tunStrings button { flex:1; position:relative; height:46px; padding:0; border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.05; background:var(--panel2); font-weight:700; font-size:15px; }
+  .tunStrings button small { font-size:9.5px; font-weight:500; color:var(--mut); }
+  .tunStrings button.cur { border-color:var(--acc); box-shadow:0 0 0 3px rgba(79,156,247,.22); }
+  .tunStrings button.lock { background:var(--acc); border-color:var(--acc); color:#fff; }
+  .tunStrings button.lock small { color:#dbeaff; }
+  .tunStrings button.done::after { content:"✓"; position:absolute; top:-6px; right:-5px; width:17px; height:17px; border-radius:50%; background:#2fb07c; color:#fff; font-size:10px; display:grid; place-items:center; }
+  .tunFoot { display:flex; align-items:center; gap:10px; font-size:11.5px; color:var(--mut); }
+  .tunFoot .lvl { width:70px; height:6px; border-radius:3px; background:var(--panel2); overflow:hidden; }
+  .tunFoot .lvl i { display:block; height:100%; width:0; background:linear-gradient(90deg,#2fb07c,#f7a94f); transition:width .08s; }
+  .tseg { display:flex; background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:2px; gap:2px; }
+  .tseg button { background:transparent; border:1px solid transparent; padding:2px 8px; border-radius:7px; font-size:11.5px; color:var(--mut); }
+  .tseg button.on { background:#2a303c; color:var(--txt); }
+  #tunMsg { flex:1; }
+  #tunStart { display:flex; flex-direction:column; align-items:center; gap:10px; padding:18px 10px; text-align:center; color:var(--mut); font-size:12.5px; }
+  #tunStart button { background:var(--acc); border-color:var(--acc); color:#fff; font-weight:600; padding:9px 16px; display:flex; gap:8px; align-items:center; }
+  /* celular */
+  .mob #tunerPanel { gap:14px; }
+  .mob .tunMeter .hint { font-size:16px; }
+  .mob .tunStrings button { height:58px; font-size:18px; border-radius:14px; }
+  .mob .tunStrings button small { font-size:11px; }
+  .mob .tunFoot { font-size:13px; }
+  .mob #tunerPanel .a4 { font-size:13px; }
+  .mob #tunerPanel .a4 button { min-height:34px; width:34px; }
+  .mob #tunerPanel .th select { min-height:36px; }
+  .mob .tseg button { min-height:36px; font-size:13px; }
+  .mob #tunMsg { display:none; } .mob .tunFoot .lvl { flex:1; }
 </style>
 </head>
 <body>
@@ -419,6 +466,7 @@
   </div>
   <span class="sp"></span>
   <div class="tools">
+    <button class="ib" id="tunerBtn" title="Afinador (T)"><svg class="ico" viewBox="0 0 24 24"><path d="M9 2v8a3 3 0 0 0 6 0V2"/><path d="M12 13v9"/><path d="M9.5 22h5"/></svg></button>
     <button class="ib" id="fretBtn" title="Mostrar u ocultar el mástil (F)"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6.5" width="20" height="11" rx="1.5"/><path d="M7.5 6.5v11M12.5 6.5v11M17.5 6.5v11M2 10.2h20M2 13.8h20"/></svg></button>
     <button class="ib" id="exportBtn" title="Imprimir y exportar"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>
     <button class="ib" id="audioBtn" title="Volumen, sonido y ecualizador"><svg class="ico" viewBox="0 0 24 24"><path d="M5 21v-6M5 11V3M12 21v-9M12 8V3M19 21v-4M19 13V3M2.5 15h5M9.5 8h5M16.5 17h5"/></svg></button>
@@ -434,6 +482,21 @@
     <button data-x="wav"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12h2l2-6 3 12 3-9 2 5 2-2h4"/></svg>Exportar audio (.wav)</button>
     <button data-x="gp"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>Guardar como archivo .gp</button>
     <small>Se exporta la canción completa, con los volúmenes, silencios y el tono actuales.</small>
+  </div>
+  <div id="tunerPanel" class="pop" hidden>
+    <div class="th"><b>Afinador</b><span class="a4" title="Frecuencia de referencia del La (A4). Doble clic: 440 Hz">La<button id="a4Down">−</button><span id="a4Val">440 Hz</span><button id="a4Up">+</button></span></div>
+    <select id="tunTuning" title="Qué afinación buscar"></select>
+    <div id="tunStart" hidden><svg class="ico" viewBox="0 0 24 24" style="width:34px;height:34px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>El afinador escucha tu instrumento con el micrófono. El sonido no sale de tu equipo.</span><button id="tunMicBtn">Activar el micrófono</button></div>
+    <div class="tunMeter idle" id="tunMeter">
+      <svg viewBox="0 0 300 150" id="tunGauge"></svg>
+      <div class="hint" id="tunHint">Toca una cuerda al aire</div>
+    </div>
+    <div class="tunStrings" id="tunStrings"></div>
+    <div class="tunFoot">
+      <span class="lvl" title="Nivel del micrófono"><i id="tunLvl"></i></span>
+      <span id="tunMsg">Reconoce la cuerda sola</span>
+      <div class="tseg" id="tunMode"><button data-v="auto" class="on">Automático</button><button data-v="ref" title="Toca la nota de la cuerda para afinar de oído">Oír nota</button></div>
+    </div>
   </div>
   <div id="eqPanel" class="pop" hidden>
     <div class="row"><b>Volumen general</b><label class="master" title="Doble clic: 100 %"><input type="range" id="master" min="0" max="150" step="5" value="100"><span id="masterVal">100%</span></label></div>
@@ -536,6 +599,7 @@
           <h4>Empezar</h4>
           <button class="wact" id="wOpen"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Abrir archivo…</span><kbd>Ctrl+O</kbd></button>
           <button class="wact" id="wSample"><svg class="ico" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg><span>Probar con una canción de ejemplo</span></button>
+          <button class="wact" id="wTuner"><svg class="ico" viewBox="0 0 24 24"><path d="M9 2v8a3 3 0 0 0 6 0V2"/><path d="M12 13v9"/><path d="M9.5 22h5"/></svg><span>Afinar mi instrumento</span><kbd>T</kbd></button>
           <div class="wdrop">O arrastra aquí una tablatura (.gp, .gp5, .gpx, MusicXML)</div>
           <h4>Ayuda</h4>
           <button class="wact" id="wHelp"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Atajos de teclado</span><kbd>?</kbd></button>
@@ -578,6 +642,7 @@
     <button class="mi" data-pop="optsBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Más opciones de vista</span></button>
     <h5>Práctica</h5>
     <div class="mstep"><span>Tono</span><div><button data-do="tDown" title="Bajar medio tono">−</button><span id="mTone">Original</span><button data-do="tUp" title="Subir medio tono">+</button></div></div>
+    <button class="mi" data-pop="tunerBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M9 2v8a3 3 0 0 0 6 0V2"/><path d="M12 13v9"/><path d="M9.5 22h5"/></svg><span>Afinador</span></button>
     <button class="mi" data-do="fretBtn" data-tg><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6.5" width="20" height="11" rx="1.5"/><path d="M7.5 6.5v11M12.5 6.5v11M17.5 6.5v11M2 10.2h20M2 13.8h20"/></svg><span>Mástil</span><em></em></button>
     <button class="mi" data-do="metro" data-tg><svg class="ico" viewBox="0 0 24 24"><path d="M9.5 3h5l4.5 18H5z"/><path d="M12 16l5.5-10"/><path d="M7 16h10"/></svg><span>Metrónomo</span><em></em></button>
     <button class="mi" data-do="countin" data-tg><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2.5M9.5 2.5h5M12 2.5V6"/></svg><span>Cuenta antes de empezar</span><em></em></button>
@@ -607,6 +672,7 @@
       <tr><td><kbd>N</kbd></td><td>Mástil: ver número de traste o nombre de la nota</td></tr>
       <tr><td><kbd>L</kbd> <kbd>M</kbd> <kbd>C</kbd></td><td>Repetir · Metrónomo · Cuenta</td></tr>
       <tr><td><kbd>A</kbd> <kbd>B</kbd> <kbd>X</kbd></td><td>Marcar el inicio (A) y el fin (B) del rango a repetir · quitar el rango (X)</td></tr>
+      <tr><td><kbd>T</kbd></td><td>Afinador</td></tr>
       <tr><td><kbd>O</kbd></td><td>Oír la nota al hacer clic sobre ella</td></tr>
       <tr><td><kbd>Ctrl</kbd> + <kbd>P</kbd></td><td>Imprimir o guardar como PDF</td></tr>
       <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td>Más / menos velocidad</td></tr>
@@ -624,6 +690,17 @@ const $ = id => document.getElementById(id);
 // ---------- idioma (español / inglés) ----------
 // Los textos se escriben en español y se traducen con este diccionario.
 const I18N_EN = {
+  // afinador
+  'Afinador': 'Tuner', 'Afinador (T)': 'Tuner (T)', 'Afinar mi instrumento': 'Tune my instrument', 'La': 'A',
+  'Frecuencia de referencia del La (A4). Doble clic: 440 Hz': 'Reference pitch for A4. Double-click: 440 Hz', 'Qué afinación buscar': 'Which tuning to aim for',
+  'El afinador escucha tu instrumento con el micrófono. El sonido no sale de tu equipo.': 'The tuner listens to your instrument through the microphone. The sound never leaves your device.',
+  'Activar el micrófono': 'Turn on the microphone', 'Toca una cuerda al aire': 'Play an open string', 'Nivel del micrófono': 'Microphone level',
+  'Reconoce la cuerda sola': 'Detects the string by itself', 'Oír nota': 'Hear note', 'Toca la nota de la cuerda para afinar de oído': 'Plays the string\'s note so you can tune by ear',
+  'De la pista: {0} · {1}': 'From the track: {0} · {1}', 'Pista': 'Track', 'Otros': 'Other', 'Cromático (cualquier nota)': 'Chromatic (any note)',
+  'Ukelele (GCEA)': 'Ukulele (GCEA)', '{0}ª': 'Str {0}', 'Afinar solo esta cuerda (clic de nuevo: automático)': 'Tune only this string (click again: automatic)',
+  'Solo la cuerda {0}': 'String {0} only', '¡Afinada!': 'In tune!', 'Muy baja: aprieta la clavija': 'Too low: tighten the string', 'Muy alta: suelta la clavija': 'Too high: loosen the string',
+  'Sube un poco ▲': 'Tune up a bit ▲', 'Baja un poco ▼': 'Tune down a bit ▼', 'Toca una cuerda de abajo para oírla': 'Tap a string below to hear it',
+  'No se pudo usar el micrófono. Revisa el permiso del micrófono para TabLector e inténtalo de nuevo.': 'Couldn\'t use the microphone. Check TabLector\'s microphone permission and try again.',
   'Inicio: tablaturas recientes': 'Home: recent tabs',
   'Lee, escucha y practica tus tablaturas': 'Read, hear and practice your tabs',
   'Empezar': 'Start',
@@ -1824,6 +1901,7 @@ window.addEventListener('keydown', e => {
     case 'f': setFretVisible(!fretVisible); osd(T(fretVisible ? 'Mástil visible' : 'Mástil oculto')); break;
     case 'n': toggleFretLabels(); break;
     case 'l': flip('loop', 'Repetir: sí', 'Repetir: no'); break;
+    case 't': togglePop('tunerBtn'); break;
     case 'm': flip('metro', 'Metrónomo: sí', 'Metrónomo: no'); break;
     case 'c': flip('countin', 'Cuenta: sí', 'Cuenta: no'); break;
     case 'o': flip('clickPlay', 'Oír al hacer clic: sí', 'Oír al hacer clic: no'); break;
@@ -1921,7 +1999,7 @@ $('eqPreset').addEventListener('change', () => {
 });
 $('eqReset').onclick = () => { eqGains = EQ_PRESETS.flat.slice(); applyEq(); drawEq(); };
 // ventanas emergentes: audio, exportar y opciones de vista (solo una abierta a la vez)
-const POPS = [['audioBtn', 'eqPanel'], ['exportBtn', 'exportPanel'], ['optsBtn', 'optsPanel'], ['donate', 'donatePanel']];
+const POPS = [['audioBtn', 'eqPanel'], ['exportBtn', 'exportPanel'], ['optsBtn', 'optsPanel'], ['donate', 'donatePanel'], ['tunerBtn', 'tunerPanel']];
 function togglePop(btn) {
   for (const [b, p] of POPS) { const open = b === btn && $(p).hidden; $(p).hidden = !open; $(b).classList.toggle('on', open); }
   if (btn === 'optsBtn' && !$('optsPanel').hidden) {
@@ -1935,6 +2013,177 @@ const anyPopOpen = () => POPS.some(([, p]) => !$(p).hidden);
 for (const [b, p] of POPS) { $(b).onclick = e => { e.stopPropagation(); togglePop(b); }; $(p).addEventListener('click', e => e.stopPropagation()); }
 document.addEventListener('click', closePops);
 drawEq();
+
+// ---------- afinador (micrófono) ----------
+// Detección de tono con el método de McLeod (NSDF) sobre ~85 ms de audio. Funciona sin conexión.
+const TUN_EXTRA = [
+  [[62,57,55,50,45,38], 'DADGAD'], [[62,59,55,50,43,38], 'Open G'], [[64,59,56,52,47,40], 'Open E'],
+  [[69,64,60,67], 'Ukelele (GCEA)']
+];
+const TUN_GROUPS = [
+  ['Guitarra', [0, 1, 2, 3, 4, 'x0', 'x1', 'x2', 5]], ['Bajo', [6, 7, 8, 9, 10]], ['Otros', ['x3']]
+];
+const tun = { a4: +(localStorage.getItem('tunA4') || 440), tuning: null, lock: -1, done: new Set(), ref: false,
+  ctx: null, an: null, stream: null, buf: null, raf: 0, hist: [], cents: 0, okSince: 0, sim: 0 }; // sim: Hz de prueba en vez del micrófono
+const tunFreq = m => tun.a4 * Math.pow(2, (m - 69) / 12);
+function tunTuningList() {
+  const t = score && score.tracks[selected], st = t && t.staves[0];
+  const list = [];
+  if (st && st.isStringed && !st.isPercussion && st.tuning.length)
+    list.push({ id: 'track', label: T('De la pista: {0} · {1}', t.name || T('Pista'), tuningLabel(st)), tu: st.tuning.slice() });
+  for (const [g, ids] of TUN_GROUPS) for (const i of ids) {
+    const [tu, name] = typeof i === 'string' ? TUN_EXTRA[+i.slice(1)] : STD_TUNINGS[i];
+    list.push({ id: String(i), group: T(g), label: T(name) + ' · ' + tu.slice().reverse().map(p => NOTE[p % 12]).join(' '), tu });
+  }
+  list.push({ id: 'chrom', label: T('Cromático (cualquier nota)'), tu: [] });
+  return list;
+}
+function tunFill() {
+  const sel = $('tunTuning'), list = tunTuningList(), prev = sel.value;
+  sel.innerHTML = ''; let og = null, last = null;
+  for (const o of list) {
+    if (o.group !== last) { og = o.group ? Object.assign(document.createElement('optgroup'), { label: o.group }) : null; if (og) sel.append(og); last = o.group; }
+    (og || sel).append(Object.assign(document.createElement('option'), { value: o.id, textContent: o.label }));
+  }
+  sel.value = list.some(o => o.id === prev) ? prev : list[0].id;
+  tunSetTuning(list.find(o => o.id === sel.value).tu);
+  sel.onchange = () => tunSetTuning(list.find(o => o.id === sel.value).tu);
+}
+function tunSetTuning(tu) {
+  tun.tuning = tu.slice().reverse(); // de grave a aguda
+  tun.lock = -1; tun.done.clear();
+  const box = $('tunStrings'); box.innerHTML = ''; box.hidden = !tu.length;
+  tun.tuning.forEach((m, i) => {
+    const b = document.createElement('button');
+    b.innerHTML = NOTE[m % 12] + '<small>' + T('{0}ª', tun.tuning.length - i) + ' · ' + Math.floor(m / 12 - 1) + '</small>';
+    b.title = T('Afinar solo esta cuerda (clic de nuevo: automático)');
+    b.onclick = () => { tun.lock = tun.lock === i ? -1 : i; if (tun.ref) tunPlayRef(m); tunPaintStrings(-1); };
+    box.append(b);
+  });
+  tunPaintStrings(-1);
+}
+function tunPaintStrings(cur) {
+  [...$('tunStrings').children].forEach((b, i) => {
+    b.classList.toggle('cur', i === cur && tun.lock < 0); b.classList.toggle('lock', i === tun.lock); b.classList.toggle('done', tun.done.has(i));
+  });
+  $('tunMsg').textContent = tun.lock >= 0 ? T('Solo la cuerda {0}', tun.tuning.length - tun.lock) : T('Reconoce la cuerda sola');
+}
+function tunDrawGauge() {
+  const s = $('tunGauge'), cx = 150, cy = 146, r = 120; let h = '';
+  const pt = (c, rr) => { const a = (c / 50) * 60 * Math.PI / 180; return [cx + rr * Math.sin(a), cy - rr * Math.cos(a)]; };
+  const arc = (c1, c2, rr) => { const [x1, y1] = pt(c1, rr), [x2, y2] = pt(c2, rr); return `M${x1} ${y1}A${rr} ${rr} 0 0 1 ${x2} ${y2}`; };
+  h += `<path d="${arc(-50, 50, r)}" stroke="#262b35" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+  h += `<path d="${arc(-5, 5, r)}" stroke="#2fb07c" stroke-width="12" fill="none"/>`;
+  for (let c = -50; c <= 50; c += 5) {
+    const big = c % 25 === 0, [x1, y1] = pt(c, r - 12), [x2, y2] = pt(c, r - (big ? 23 : 18));
+    h += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c === 0 ? '#46d39a' : big ? '#7d8596' : '#3a404c'}" stroke-width="${big ? 2 : 1.3}"/>`;
+  }
+  [['−50', -50], ['−25', -25], ['+25', 25], ['+50', 50]].forEach(([t, c]) => { const [x, y] = pt(c, r + 16); h += `<text x="${x}" y="${y + 4}" fill="#646c7b" font-size="10" text-anchor="middle">${t}</text>`; });
+  h += `<text id="tunNote" x="150" y="118" text-anchor="middle" font-size="58" font-weight="700" fill="currentColor">–</text>`;
+  h += `<text id="tunHz" x="150" y="142" text-anchor="middle" font-size="12" fill="#8f97a5"></text>`;
+  h += `<g id="tunNeedle"><line x1="150" y1="${cy - r + 9}" x2="150" y2="${cy - r + 30}" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="${cy - r}" r="9.5" fill="currentColor" stroke="#0b0d12" stroke-width="3"/></g>`;
+  s.innerHTML = h;
+}
+// tono por McLeod (NSDF): devuelve Hz o 0 si no hay una nota clara
+function tunPitch(b, sr) {
+  let rms = 0; for (let i = 0; i < b.length; i++) rms += b[i] * b[i]; rms = Math.sqrt(rms / b.length);
+  $('tunLvl').style.width = Math.min(100, rms * 900) + '%';
+  if (rms < 0.006) return 0;
+  const n = b.length, maxLag = Math.min(n >> 1, Math.floor(sr / 27)), minLag = Math.floor(sr / 1400), nsdf = new Float32Array(maxLag);
+  for (let t = minLag; t < maxLag; t++) {
+    let ac = 0, m = 0; for (let i = 0; i < n - t; i++) { ac += b[i] * b[i + t]; m += b[i] * b[i] + b[i + t] * b[i + t]; }
+    nsdf[t] = m ? 2 * ac / m : 0;
+  }
+  let best = 0; const peaks = [];
+  for (let t = minLag + 1; t < maxLag - 1; t++) if (nsdf[t] > 0 && nsdf[t] >= nsdf[t - 1] && nsdf[t] > nsdf[t + 1]) { peaks.push(t); if (nsdf[t] > best) best = nsdf[t]; }
+  if (best < 0.6) return 0;
+  const t = peaks.find(p => nsdf[p] >= 0.9 * best);
+  const a = nsdf[t - 1], c = nsdf[t + 1], d = a - 2 * nsdf[t] + c, sh = d ? (a - c) / (2 * d) : 0;
+  return sr / (t + sh);
+}
+function tunTick() {
+  tun.raf = requestAnimationFrame(tunTick);
+  tun.an.getFloatTimeDomainData(tun.buf);
+  const f = tunPitch(tun.buf, tun.ctx.sampleRate), m = $('tunMeter');
+  if (!f) { if (performance.now() - (tun.last || 0) > 900) { m.className = 'tunMeter idle'; $('tunHint').textContent = T('Toca una cuerda al aire'); $('tunHz').textContent = ''; $('tunNote').textContent = '–'; $('tunNeedle').style.transform = 'rotate(0deg)'; tunPaintStrings(-1); } return; }
+  tun.last = performance.now();
+  tun.hist.push(f); if (tun.hist.length > 5) tun.hist.shift();
+  const fm = tun.hist.slice().sort((x, y) => x - y)[tun.hist.length >> 1];
+  const midi = 69 + 12 * Math.log2(fm / tun.a4);
+  let target = Math.round(midi), si = -1;
+  if (tun.tuning.length) {
+    if (tun.lock >= 0) si = tun.lock;
+    else { let bd = 1e9; tun.tuning.forEach((p, i) => { const d = Math.abs(midi - p); if (d < bd) { bd = d; si = i; } }); }
+    target = tun.tuning[si];
+  }
+  let cents = (midi - target) * 100;
+  tun.cents += (cents - tun.cents) * 0.35;
+  const shown = Math.max(-50, Math.min(50, tun.cents));
+  $('tunNeedle').style.transform = `rotate(${shown / 50 * 60}deg)`;
+  $('tunNote').innerHTML = NOTE[target % 12] + '<tspan font-size="22" fill="#8f97a5" dx="2">' + Math.floor(target / 12 - 1) + '</tspan>';
+  $('tunHz').textContent = fm.toFixed(1) + ' Hz · ' + (tun.cents >= 0 ? '+' : '−') + Math.abs(Math.round(tun.cents)) + ' cents';
+  const ok = Math.abs(tun.cents) <= 5, far = Math.abs(cents) > 50;
+  m.className = 'tunMeter ' + (ok ? 'ok' : tun.cents < 0 ? 'lo' : 'hi');
+  $('tunHint').textContent = ok ? T('¡Afinada!') : far ? (cents < 0 ? T('Muy baja: aprieta la clavija') : T('Muy alta: suelta la clavija')) : cents < 0 ? T('Sube un poco ▲') : T('Baja un poco ▼');
+  if (ok && si >= 0) { if (!tun.okSince) tun.okSince = performance.now(); else if (performance.now() - tun.okSince > 600) tun.done.add(si); } else tun.okSince = 0;
+  tunPaintStrings(si);
+}
+async function tunStartMic() {
+  try {
+    // iPhone: para usar el micrófono la sesión de audio debe permitir grabar
+    try { if (navigator.audioSession && !tun.sim) navigator.audioSession.type = 'play-and-record'; } catch {}
+    tun.ctx = tun.ctx || new (window.AudioContext || window.webkitAudioContext)();
+    await tun.ctx.resume();
+    let src;
+    if (tun.sim) { src = tun.ctx.createOscillator(); src.type = 'sawtooth'; src.frequency.value = tun.sim; src.start(); }
+    else {
+      tun.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      src = tun.ctx.createMediaStreamSource(tun.stream);
+    }
+    tun.src = src;
+    tun.an = tun.ctx.createAnalyser(); tun.an.fftSize = 4096; src.connect(tun.an);
+    tun.buf = new Float32Array(tun.an.fftSize);
+    $('tunStart').hidden = true; $('tunMeter').hidden = false;
+    localStorage.setItem('tunMicOk', '1');
+    cancelAnimationFrame(tun.raf); tunTick();
+  } catch (e) {
+    $('tunStart').hidden = false; $('tunMeter').hidden = true;
+    $('tunStart').querySelector('span').textContent = T('No se pudo usar el micrófono. Revisa el permiso del micrófono para TabLector e inténtalo de nuevo.');
+  }
+}
+function tunStop() {
+  cancelAnimationFrame(tun.raf);
+  if (tun.stream) tun.stream.getTracks().forEach(t => t.stop());
+  if (tun.src && tun.src.stop) tun.src.stop();
+  tun.stream = tun.src = null;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+}
+function tunPlayRef(m) {
+  const c = tun.ctx || (tun.ctx = new (window.AudioContext || window.webkitAudioContext)()), t0 = c.currentTime;
+  const o = c.createOscillator(), g = c.createGain(); o.type = 'triangle'; o.frequency.value = tunFreq(m);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.35, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.2);
+  o.connect(g).connect(c.destination); o.start(t0); o.stop(t0 + 2.3);
+}
+function tunOpen(open) {
+  if (open) {
+    if (playing) api.pause();
+    tunFill();
+    const asked = localStorage.getItem('tunMicOk');
+    if (asked || tun.sim) tunStartMic(); else { $('tunStart').hidden = false; $('tunMeter').hidden = true; }
+  } else tunStop();
+}
+$('tunMicBtn').onclick = tunStartMic;
+$('a4Down').onclick = () => { tun.a4 = Math.max(415, tun.a4 - 1); $('a4Val').textContent = tun.a4 + ' Hz'; localStorage.setItem('tunA4', tun.a4); };
+$('a4Up').onclick = () => { tun.a4 = Math.min(466, tun.a4 + 1); $('a4Val').textContent = tun.a4 + ' Hz'; localStorage.setItem('tunA4', tun.a4); };
+$('a4Val').textContent = tun.a4 + ' Hz';
+$('a4Val').ondblclick = () => { tun.a4 = 440; $('a4Val').textContent = '440 Hz'; localStorage.setItem('tunA4', 440); };
+$('tunMode').onclick = e => { const b = e.target.closest('button'); if (!b) return; tun.ref = b.dataset.v === 'ref'; [...$('tunMode').children].forEach(x => x.classList.toggle('on', x === b)); $('tunMsg').textContent = tun.ref ? T('Toca una cuerda de abajo para oírla') : T('Reconoce la cuerda sola'); };
+tunDrawGauge();
+// se abre y cierra como las demás ventanas
+new MutationObserver(() => tunOpen(!$('tunerPanel').hidden)).observe($('tunerPanel'), { attributes: true, attributeFilter: ['hidden'] });
+// al pasar a otra app o pestaña se suelta el micrófono
+document.addEventListener('visibilitychange', () => { if (document.hidden && !$('tunerPanel').hidden) closePops(); });
+$('wTuner').onclick = e => { e.stopPropagation(); togglePop('tunerBtn'); };
 
 // ---------- versión PC (Electron) ----------
 const PC = window.lectorPC;
