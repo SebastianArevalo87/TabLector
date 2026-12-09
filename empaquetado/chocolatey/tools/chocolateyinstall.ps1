@@ -3,8 +3,8 @@ $ErrorActionPreference = 'Stop'
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
   fileType       = 'exe'
-  url64bit       = 'https://github.com/SebastianArevalo87/TabLector/releases/download/v1.2.1/TabLector-Setup-1.2.1.exe'
-  checksum64     = '56e9cffd79942eefd409e3f05edacc956811bdfd464ac7d3da1775c2f00cafdb'
+  url64bit       = 'https://github.com/SebastianArevalo87/TabLector/releases/download/v1.3.0/TabLector-Setup-1.3.0.exe'
+  checksum64     = '1ef7479def55a4175cc3ab9a230030c66fb1d86be044fe50b46c97e8188c8dc2'
   checksumType64 = 'sha256'
   softwareName   = 'TabLector*'
   # Instalador NSIS de electron-builder: /S = silencioso, /allusers = para todos los usuarios
