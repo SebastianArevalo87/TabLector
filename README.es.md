@@ -10,6 +10,10 @@ Lector y reproductor de **tablaturas** para PC: abre tus archivos `.gp`, `.gp5`,
 
 ## Descargar (Windows)
 
+**Recomendado:** [Obtener en la Microsoft Store](https://apps.microsoft.com/detail/9PBCPWHNNSST). Se instala y se actualiza como cualquier app de la Store, sin el aviso de SmartScreen.
+
+### Descarga directa
+
 Entra a **[Releases](https://github.com/SebastianArevalo87/TabLector/releases/latest)** y descarga uno de estos archivos:
 
 | Archivo | Qué es |

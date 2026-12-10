@@ -10,6 +10,10 @@ A **tablature** reader and player for your PC: it opens your `.gp`, `.gp5`, `.gp
 
 ## Download (Windows)
 
+**Recommended:** [Get it from the Microsoft Store](https://apps.microsoft.com/detail/9PBCPWHNNSST). It installs and updates like any Store app, without the SmartScreen warning.
+
+### Direct download
+
 Go to **[Releases](https://github.com/SebastianArevalo87/TabLector/releases/latest)** and download one of these files:
 
 | File | What it is |
