@@ -139,6 +139,8 @@ function buildMenu() {
     { label: L('Archivo', 'File'), submenu: [
       { label: L('Abrir…', 'Open…'), accelerator: 'CmdOrCtrl+O', click: showOpenDialog },
       { label: L('Inicio (recientes)', 'Home (recent files)'), click: send('home') },
+      { label: L('Practicar escalas…', 'Practice scales…'), click: send('scales') },
+      { label: L('Aprender las notas del mástil…', 'Learn the notes on the neck…'), click: send('notes') },
       { type: 'separator' },
       { label: L('Imprimir o guardar como PDF…', 'Print or save as PDF…'), accelerator: 'CmdOrCtrl+P', registerAccelerator: false, click: send('print') },
       { label: L('Descargar MIDI…', 'Download MIDI…'), click: send('midi') },

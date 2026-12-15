@@ -49,7 +49,10 @@ To update: `choco upgrade tablector` or `scoop update tablector`.
 - **Tracks**: click to view one, **M** to mute it, **S** to solo it, and its own **volume** for each.
 - **Fretboard and keyboard**: shows the notes being played on a guitar fretboard (or on a keyboard, for piano and other instruments) (**F**).
 - **Key**: move the whole song up or down by half steps (notation, frets and sound) with **Ctrl+↑ / Ctrl+↓**.
-- **Practice**: speed from 25 % to 125 %, metronome, count-in and **loop** a section (drag over the bars to select it).
+- **Practice**: tempo in **BPM** (1 at a time, or click to type it), count-in and **loop** a section (drag over the bars to select it). Each tab **remembers** its volumes, equalizer, key, tempo and section.
+- **Metronome** that also works on its own: 10 to 300 BPM, tap tempo, any time signature with accents, subdivisions, silent bars, gradual tempo increase and a needle that shows where you are within the beat. With a tab it follows the tab's tempo (**M**).
+- **Scales**: 23 scales in all 12 keys, on the fretboard and as a playable tab with every position (*Practice scales* button on the start screen, or File → *Practice scales…*).
+- **Notes on the neck**: a trainer with four modes, even playing with the microphone (start screen, or File → *Learn the notes on the neck…*).
 - **Sound**: realistic [GeneralUser GS](https://schristiancollins.com/generaluser.php) sound bank, a lighter basic one, or **any .sf2** you download.
 - 5-band **equalizer** with quick presets (*Guitar up front*, *More bass*…) and **master volume**.
 - **View**: page or horizontal, notation + tab / tab only / notation only, and zoom (**Ctrl + / Ctrl −**).

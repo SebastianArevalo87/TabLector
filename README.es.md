@@ -49,7 +49,10 @@ Para actualizar: `choco upgrade tablector` o `scoop update tablector`.
 - **Pistas**: clic para verla, **M** para silenciarla, **S** para escucharla sola y **volumen** propio para cada una.
 - **Mástil y teclado**: muestra en un mástil de guitarra (o en un teclado, para piano y otros instrumentos) las notas que van sonando (**F**).
 - **Tono**: sube o baja la canción completa de a medio tono (partitura, trastes y sonido) con **Ctrl+↑ / Ctrl+↓**.
-- **Práctica**: velocidad de 25 % a 125 %, metrónomo, cuenta de entrada y **repetir** un tramo (arrastra sobre los compases para seleccionarlo).
+- **Práctica**: tempo en **BPM** (de a 1, o escríbelo con un clic), cuenta de entrada y **repetir** un tramo (arrastra sobre los compases para seleccionarlo). Cada tablatura **recuerda** sus volúmenes, ecualizador, tono, tempo y tramo.
+- **Metrónomo** que también funciona solo: de 10 a 300 BPM, marcar tempo, cualquier compás con acentos, subdivisiones, compases en silencio, subida gradual del tempo y una aguja que muestra en qué parte del tiempo vas. Con la tablatura sigue su tempo (**M**).
+- **Escalas**: 23 escalas en las 12 tonalidades, en el mástil y como tablatura que suena con todas sus posiciones (botón *Practicar escalas* de la pantalla de inicio, o Archivo → *Practicar escalas…*).
+- **Notas del mástil**: entrenador con cuatro modos, incluso tocando con el micrófono (pantalla de inicio, o Archivo → *Aprender las notas del mástil…*).
 - **Sonido**: banco de sonidos realista [GeneralUser GS](https://schristiancollins.com/generaluser.php), uno básico más liviano, o **cualquier .sf2** que descargues.
 - **Ecualizador** de 5 bandas con ajustes rápidos (*Guitarra al frente*, *Más graves*…) y **volumen general**.
 - **Vista**: página u horizontal, partitura + tab / solo tab / solo partitura, y zoom (**Ctrl + / Ctrl −**).
