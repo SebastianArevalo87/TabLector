@@ -31,7 +31,7 @@
   "operatingSystem": "Windows, navegador web",
   "url": "https://sebastianarevalo87.github.io/TabLector/",
   "downloadUrl": "https://github.com/SebastianArevalo87/TabLector/releases/latest",
-  "image": "https://sebastianarevalo87.github.io/TabLector/img/captura-principal.png",
+  "image": "https://sebastianarevalo87.github.io/TabLector/img/app-principal.webp",
   "inLanguage": "es",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -50,7 +50,7 @@
     { "@type": "Question", "name": "¿TabLector es gratis?",
       "acceptedAnswer": { "@type": "Answer", "text": "Sí. Es gratis, sin anuncios y sin registro. Es un proyecto de código abierto; si te sirve, puedes apoyarlo con una donación voluntaria." } },
     { "@type": "Question", "name": "¿Puedo cambiar el tono o la velocidad de una tablatura?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Sí. Puedes subir o bajar el tono de toda la canción de a medio tono (se actualizan la partitura, los trastes y el sonido) y cambiar la velocidad de 25 % a 150 % sin cambiar el tono." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "Sí. Puedes subir o bajar el tono de toda la canción de a medio tono (se actualizan la partitura, los trastes y el sonido) y cambiar el tempo de a 1 BPM sin cambiar el tono." } },
     { "@type": "Question", "name": "¿Funciona en Mac o Linux?",
       "acceptedAnswer": { "@type": "Answer", "text": "La aplicación de escritorio es para Windows. En Mac, Linux o cualquier otro equipo puedes usar la versión web en un navegador moderno como Chrome, Edge o Firefox." } },
     { "@type": "Question", "name": "¿Necesita internet?",
@@ -62,16 +62,39 @@
 </script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-metro" viewBox="0 0 24 24"><path d="M9.5 3h5l4.5 18H5z"/><path d="M12 16l5.5-10"/><path d="M7 16h10"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="7" cy="6" r="1.6" fill="currentColor"/><circle cx="13" cy="12" r="1.6" fill="currentColor"/><circle cx="17" cy="18" r="1.6" fill="currentColor"/><circle cx="9" cy="18" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M8 6v12M13.5 6v12M2.5 10h19M2.5 14h19"/></symbol>
+  <symbol id="i-tuner" viewBox="0 0 24 24"><path d="M9 2v8a3 3 0 0 0 6 0V2"/><path d="M12 13v9"/><path d="M9.5 22h5"/></symbol>
+  <symbol id="i-mix" viewBox="0 0 24 24"><path d="M6 3v18M12 3v18M18 3v18"/><rect x="4" y="13" width="4" height="3" rx="1" fill="currentColor"/><rect x="10" y="6" width="4" height="3" rx="1" fill="currentColor"/><rect x="16" y="10" width="4" height="3" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M7 4v16M7 4l-3 3M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+  <symbol id="i-guitar" viewBox="0 0 24 24"><path d="M14 10l6-6M18 2l4 4"/><path d="M11.5 9.5a4 4 0 0 0-5.3.3c-1 1-1 2.3-.6 3.3-1.5.3-2.8 1.4-3 3-.3 2.6 2.2 5.1 4.8 4.8 1.6-.2 2.7-1.5 3-3 1 .4 2.3.4 3.3-.6a4 4 0 0 0 .3-5.3z"/><circle cx="9" cy="15" r="1.3"/></symbol>
+  <symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.2L6 21z"/><path d="M9.2 9.6l2 2 3.8-4"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.5l8-1.2v7.2H3zM13 4l8-1.2v8.7h-8zM3 12.5h8v7.2l-8-1.2zM13 12.5h8v8.7L13 20z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+</svg>
 
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="img/icono-64.png" alt="" width="32" height="32">TabLector</a>
     <nav>
+      <a class="opt" href="#practica">Practicar</a>
       <a class="opt" href="#funciones">Funciones</a>
       <a class="opt" href="#descargar">Descargar</a>
-      <a class="opt" href="#android">Android</a>
       <a class="opt" href="#preguntas">Preguntas</a>
-      <a href="app/">Usar en el navegador</a>
+      <a class="go" href="app/">Usar en el navegador</a>
       <a href="en/" hreflang="en" lang="en" title="English">EN</a>
     </nav>
   </div>
@@ -80,113 +103,153 @@
 <main>
   <div class="hero">
     <div class="wrap">
-      <h1>Lector y reproductor de <span>tablaturas</span> gratis</h1>
-      <p class="lead">Abre archivos <b>.gp, .gp5, .gpx</b> y <b>MusicXML</b>, escúchalos con un cursor que sigue las notas y practica a tu ritmo: cambia la velocidad y el tono, repite tramos y equilibra los instrumentos.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://apps.microsoft.com/detail/9PBCPWHNNSST" rel="noopener">⊞ Obtener en Microsoft Store</a>
-        <a class="btn web" href="app/">▶ Usar en el navegador</a>
+      <div>
+        <a class="pill" href="#practica"><b>Nuevo 1.4</b> Escalas, notas del mástil y metrónomo →</a>
+        <h1>Lee, escucha y practica tus <span>tablaturas</span></h1>
+        <p class="lead">Abre archivos <b>.gp, .gp5, .gpx</b> y <b>MusicXML</b> gratis. Un cursor sigue cada nota, el mástil te muestra dónde tocarla y tú eliges el tempo, el tono y qué tramo repetir.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://apps.microsoft.com/detail/9PBCPWHNNSST" rel="noopener"><svg class="ic"><use href="#i-win"/></svg>Obtener en Microsoft Store</a>
+          <a class="btn web" href="app/"><svg class="ic"><use href="#i-play"/></svg>Usar en el navegador</a>
+        </div>
+        <p class="under">¿Prefieres el instalador? <a id="dlSetup" data-dl="setup" href="https://github.com/SebastianArevalo87/TabLector/releases/latest">Descarga directa <small class="dlVer"></small></a> · <a href="#descargar">Todas las opciones</a></p>
+        <ul class="checks">
+          <li><svg class="ic"><use href="#i-ok"/></svg>Gratis</li>
+          <li><svg class="ic"><use href="#i-ok"/></svg>Sin anuncios</li>
+          <li><svg class="ic"><use href="#i-ok"/></svg>Sin registro</li>
+          <li><svg class="ic"><use href="#i-ok"/></svg>Funciona sin internet</li>
+          <li><svg class="ic"><use href="#i-ok"/></svg>Código abierto</li>
+        </ul>
       </div>
-      <p class="under">¿Prefieres el instalador? <a id="dlSetup" data-dl="setup" href="https://github.com/SebastianArevalo87/TabLector/releases/latest">Descarga directa <small class="dlVer"></small></a> · <a href="#descargar">Ver todas las opciones</a></p>
-      <div class="badges"><span>Gratis</span><span>Sin anuncios</span><span>Sin registro</span><span>Funciona sin internet</span><span>Código abierto</span></div>
-      <img class="shot" src="img/captura-principal.png" width="1280" height="760" alt="TabLector mostrando partitura y tablatura de guitarra y bajo sobre hoja oscura, con diagramas de acordes, la lista de pistas con iconos y el mástil con las notas que suenan">
+      <div class="stage">
+        <div class="win"><div class="bar"><i></i><i></i><i></i></div>
+          <img src="img/app-principal.webp" width="1600" height="1000" alt="TabLector reproduciendo una canción: partitura y tablatura con el cursor, la lista de pistas con volumen y el mástil mostrando el acorde que suena">
+        </div>
+        <div class="phone"><img src="img/cel-principal.webp" width="600" height="1299" alt="TabLector en el celular, con la tablatura y la barra de reproducción abajo"></div>
+      </div>
     </div>
+  </div>
+
+  <div class="formats">
+    <div class="wrap">Abre <code>.gp</code><code>.gp3</code><code>.gp4</code><code>.gp5</code><code>.gpx</code><code>MusicXML</code> en Windows, en el navegador y en Android</div>
   </div>
 
   <a class="banner" href="#android">
     <span class="wrap"><b>📱 TabLector para Android está en prueba cerrada.</b> Ayúdanos a llegar a Google Play: solo toma un minuto. <u>Quiero ser tester →</u></span>
   </a>
 
+  <section id="escuchar">
+    <div class="wrap">
+      <div class="row rv">
+        <div class="txt">
+          <span class="kicker">Lee y escucha</span>
+          <h2>Mira y escucha cada nota mientras suena</h2>
+          <p class="sub">Partitura y tablatura con un cursor que avanza con la música, y debajo el mástil de la pista que elijas con las notas que suenan en cada momento.</p>
+          <ul class="ticks">
+            <li><svg class="ic"><use href="#i-guitar"/></svg><span><b>Guitarras y bajos de 4 a 8 cuerdas</b>, con su afinación y cejilla. Para piano, un teclado.</span></li>
+            <li><svg class="ic"><use href="#i-eye"/></svg><span><b>Como prefieras leer:</b> partitura y tab, solo tab o solo partitura; hoja oscura o clara; página u horizontal.</span></li>
+            <li><svg class="ic"><use href="#i-kbd"/></svg><span><b>Nota por nota:</b> con la canción detenida, avanza con las flechas y mira la posición siguiente.</span></li>
+          </ul>
+        </div>
+        <div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-mastil.webp" width="1600" height="1000" loading="lazy" alt="TabLector con hoja clara: el cursor avanza por la tablatura y el mástil muestra el nombre de la nota que suena"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="practica" class="alt">
+    <div class="wrap">
+      <span class="kicker">Practica</span>
+      <h2>Todo para practicar, en una sola app</h2>
+      <p class="sub">Herramientas pensadas para aprender: úsalas con tu tablatura o por su cuenta.</p>
+      <div class="tabs rv">
+        <div class="tlist" role="tablist">
+          <button class="tbtn on" role="tab" aria-selected="true" data-t="metro"><span class="ico"><svg class="ic"><use href="#i-metro"/></svg></span><h3>Metrónomo <span class="new">Nuevo</span></h3><p>De 10 a 300 BPM, con acentos, subdivisiones y aguja.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="escalas"><span class="ico"><svg class="ic"><use href="#i-scale"/></svg></span><h3>Escalas <span class="new">Nuevo</span></h3><p>23 escalas en las 12 tonalidades, listas para tocar.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="notas"><span class="ico"><svg class="ic"><use href="#i-notes"/></svg></span><h3>Notas del mástil <span class="new">Nuevo</span></h3><p>Memoriza el mástil jugando, incluso con el micrófono.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="afinador"><span class="ico"><svg class="ic"><use href="#i-tuner"/></svg></span><h3>Afinador</h3><p>Reconoce la cuerda que tocas y te dice cuánto falta.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="mezcla"><span class="ico"><svg class="ic"><use href="#i-mix"/></svg></span><h3>Mezcla y ecualizador</h3><p>Haz que tu instrumento se escuche por sobre el resto.</p></button>
+        </div>
+        <div class="tview">
+          <div class="tpane" data-p="metro"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-metronomo.webp" width="1600" height="1000" loading="lazy" alt="Metrónomo de TabLector con la aguja, la barra del compás y el tempo en 80 BPM"></div>
+            <p class="cap"><b>Aprende a tocar a tiempo.</b> Marca el tempo con un toque, elige cualquier compás y qué tiempos acentuar, deja compases en silencio para ponerte a prueba o sube el tempo de a poco. La aguja y la barra te muestran en qué parte del tiempo vas.</p></div>
+          <div class="tpane" data-p="escalas" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-escalas.webp" width="1600" height="1000" loading="lazy" alt="Página de escalas de TabLector con un teclado para elegir la tonalidad, tarjetas de escalas y la pentatónica menor de La en el mástil"></div>
+            <p class="cap"><b>De la pentatónica a los modos.</b> Elige la tonalidad en el teclado, mira la escala en el mástil y abre al instante una tablatura que suena, con todas sus posiciones y las tónicas marcadas.</p></div>
+          <div class="tpane" data-p="notas" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-notas.webp" width="1600" height="1000" loading="lazy" alt="Entrenador de notas de TabLector preguntando qué nota es un traste marcado en el mástil"></div>
+            <p class="cap"><b>Cuatro modos para aprender el mástil</b> de la guitarra o el bajo: adivina la nota, encuéntrala, tócala de verdad con el micrófono o busca todas sus posiciones. La app repite más las notas que te cuestan.</p></div>
+          <div class="tpane" data-p="afinador" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-afinador.webp" width="1600" height="1000" loading="lazy" alt="Afinador de TabLector mostrando la cuerda La afinada"></div>
+            <p class="cap"><b>Afina con el micrófono</b> según la afinación de la pista que vas a tocar. Reconoce la cuerda sola y el sonido nunca sale de tu equipo.</p></div>
+          <div class="tpane" data-p="mezcla" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-mezcla.webp" width="1600" height="1000" loading="lazy" alt="Ecualizador de 5 bandas de TabLector con el ajuste Guitarra al frente"></div>
+            <p class="cap"><b>Muchas tablaturas traen todo al mismo volumen.</b> Ajusta cada pista, usa el ecualizador con ajustes rápidos como <i>Guitarra al frente</i> y TabLector lo recuerda para la próxima vez que abras esa canción.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="funciones">
     <div class="wrap">
-      <h2>Todo lo que necesitas para practicar</h2>
-      <p class="sub">Pensado para aprender canciones: escucha cómo suena cada parte y tócala a tu velocidad.</p>
-
-      <h3 class="group">Nuevo en la versión 1.4</h3>
-      <div class="grid g3">
-        <div class="card"><div class="ico">🎼</div><h3>Escalas para practicar</h3><p>23 escalas, desde pentatónicas y blues hasta los modos y la menor armónica, en las 12 tonalidades. Mírala en el mástil y abre al instante una tablatura que suena, con todas sus posiciones y las tónicas marcadas.</p></div>
-        <div class="card"><div class="ico">🧠</div><h3>Aprende las notas del mástil</h3><p>Cuatro modos para memorizar el mástil de la guitarra o el bajo, incluso tocando de verdad con el micrófono. La app te repite más las notas que te cuestan.</p></div>
-        <div class="card"><div class="ico">⏱️</div><h3>Metrónomo completo</h3><p>Úsalo solo o con la tablatura: de 10 a 300 BPM, marcar tempo, cualquier compás con acentos, subdivisiones, compases en silencio y subida gradual del tempo. Una aguja y una barra te muestran en qué parte del tiempo vas.</p></div>
-      </div>
-
-      <h3 class="group">Lee y escucha</h3>
-      <div class="grid g3">
-        <div class="card"><div class="ico">📂</div><h3>Abre tus tablaturas</h3><p>.gp, .gp3, .gp4, .gp5, .gpx y MusicXML. Arrástralas a la ventana o ábrelas con doble clic.</p></div>
-        <div class="card"><div class="ico">🎧</div><h3>Escucha con cursor</h3><p>Reproduce la canción con un cursor que sigue cada nota en la partitura y la tab.</p></div>
-        <div class="card"><div class="ico">👀</div><h3>Vista flexible</h3><p>Partitura y tab, solo tab o solo partitura; hoja oscura o clara, página u horizontal, zoom, diagramas de acordes y letra.</p></div>
-      </div>
-
-      <h3 class="group">Practica</h3>
-      <div class="grid g3">
-        <div class="card"><div class="ico">🐢</div><h3>Tempo en BPM</h3><p>Baja o sube el tempo de a 1 BPM, o escribe el que quieras, para aprender pasajes difíciles sin cambiar el tono.</p></div>
-        <div class="card"><div class="ico">🎚️</div><h3>Cambia el tono</h3><p>Sube o baja toda la canción de a medio tono: se actualizan la partitura, los trastes y el sonido.</p></div>
-        <div class="card"><div class="ico">🔁</div><h3>Repite tramos</h3><p>Marca el inicio y el fin con A y B, o arrastra sobre la partitura, y repítelo con metrónomo y cuenta de entrada.</p></div>
-        <div class="card"><div class="ico">🎙️</div><h3>Afinador</h3><p>Afina con el micrófono según la afinación de la pista. Reconoce la cuerda que tocas.</p></div>
-        <div class="card"><div class="ico">🎸</div><h3>Mástil en vivo</h3><p>Ve en el mástil de la guitarra o el bajo dónde va cada nota que suena, con la afinación de la pista.</p></div>
-        <div class="card"><div class="ico">⌨️</div><h3>Atajos de teclado</h3><p>Avanza nota por nota o compás por compás con las flechas, cambia de pista con ↑ ↓ y reproduce con la barra espaciadora.</p></div>
-      </div>
-
-      <h3 class="group">Mezcla y exporta</h3>
-      <div class="grid g3">
-        <div class="card"><div class="ico">🎛️</div><h3>Mezcla a tu gusto</h3><p>Volumen, silencio y solo para cada pista, volumen general y ecualizador de 5 bandas. Cada tablatura recuerda tu mezcla, el tono y el tempo.</p></div>
-        <div class="card"><div class="ico">🎹</div><h3>Sonidos realistas</h3><p>La versión para Windows incluye el banco GeneralUser GS, y en ambas puedes cargar cualquier SoundFont (.sf2).</p></div>
-        <div class="card"><div class="ico">🖨️</div><h3>Imprime y exporta</h3><p>Imprime o guarda en PDF, y exporta a MIDI, a audio WAV o a archivo .gp.</p></div>
+      <span class="kicker">Funciones</span>
+      <h2>Y mucho más</h2>
+      <p class="sub">Todo lo que necesitas para sacar una canción, sin pagar ni crear una cuenta.</p>
+      <div class="feat rv">
+        <div><svg class="ic"><use href="#i-speed"/></svg><h3>Tempo en BPM</h3><p>Baja o sube de a 1 BPM, o escribe el que quieras, sin cambiar el tono.</p></div>
+        <div><svg class="ic"><use href="#i-key"/></svg><h3>Cambia el tono</h3><p>Sube o baja la canción de a medio tono: cambian la partitura, los trastes y el sonido.</p></div>
+        <div><svg class="ic"><use href="#i-loop"/></svg><h3>Repite tramos</h3><p>Marca A y B, o arrastra sobre la partitura, con cuenta de entrada.</p></div>
+        <div><svg class="ic"><use href="#i-save"/></svg><h3>Recuerda tus ajustes</h3><p>Cada tablatura guarda su mezcla, tono, tempo y tramo.</p></div>
+        <div><svg class="ic"><use href="#i-file"/></svg><h3>Abre y arrastra</h3><p>Arrastra el archivo a la ventana o ábrelo con doble clic. Tus recientes, a un clic.</p></div>
+        <div><svg class="ic"><use href="#i-kbd"/></svg><h3>Atajos de teclado</h3><p>Barra espaciadora para tocar, flechas para avanzar, ↑ ↓ para cambiar de pista.</p></div>
+        <div><svg class="ic"><use href="#i-sound"/></svg><h3>Sonidos realistas</h3><p>En Windows trae el banco GeneralUser GS, y puedes cargar cualquier SoundFont (.sf2).</p></div>
+        <div><svg class="ic"><use href="#i-print"/></svg><h3>Imprime y exporta</h3><p>A PDF, MIDI, audio WAV o archivo .gp.</p></div>
       </div>
     </div>
   </section>
 
   <section class="alt">
-    <div class="wrap split">
-      <div>
-        <h2>Mira dónde va cada nota</h2>
-        <p class="sub">Debajo de la partitura aparece el mástil de la pista que elijas, con las notas que suenan en cada momento.</p>
-        <ul>
-          <li>Guitarras y bajos de 4 a 8 cuerdas, con su afinación y cejilla.</li>
-          <li>Muestra el número de traste o el nombre de la nota (tecla N).</li>
-          <li>Con la canción detenida, avanza nota por nota con las flechas y ve la posición siguiente.</li>
-          <li>Para piano y otros instrumentos sin cuerdas, muestra un teclado.</li>
-        </ul>
+    <div class="wrap">
+      <div class="row rev rv">
+        <div class="txt">
+          <span class="kicker">En el celular</span>
+          <h2>También en tu bolsillo</h2>
+          <p class="sub">En el celular, TabLector se adapta a la pantalla: la tablatura arriba, los controles al alcance del pulgar y el mástil cuando lo necesites.</p>
+          <ul class="ticks">
+            <li><svg class="ic"><use href="#i-web"/></svg><span><b>En el navegador</b> de cualquier celular, Android o iPhone, sin instalar nada.</span></li>
+            <li><svg class="ic"><use href="#i-phone"/></svg><span><b>App para Android</b> en prueba cerrada: súmate como tester y tenla antes que nadie.</span></li>
+          </ul>
+          <div class="cta">
+            <a class="btn primary" href="app/"><svg class="ic"><use href="#i-play"/></svg>Abrir en el navegador</a>
+            <a class="btn" href="#android"><svg class="ic"><use href="#i-phone"/></svg>Quiero ser tester</a>
+          </div>
+        </div>
+        <div class="phones">
+          <div class="phone p1"><img src="img/cel-escalas.webp" width="600" height="1299" loading="lazy" alt="Página de escalas en el celular"></div>
+          <div class="phone p2"><img src="img/cel-principal.webp" width="600" height="1299" loading="lazy" alt="Tablatura reproduciéndose en el celular"></div>
+          <div class="phone p3"><img src="img/cel-notas.webp" width="600" height="1299" loading="lazy" alt="Entrenador de notas en el celular, con el mástil vertical"></div>
+        </div>
       </div>
-      <img class="shot" src="img/captura-mastil.png" width="1280" height="760" loading="lazy" alt="Mástil de TabLector mostrando el acorde de Sol con los nombres de las notas mientras se recorre la canción">
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap split rev">
-      <div>
-        <h2>Haz que la guitarra se escuche</h2>
-        <p class="sub">Muchas tablaturas traen todos los instrumentos al mismo volumen. Con TabLector ajustas la mezcla en segundos.</p>
-        <ul>
-          <li>Ecualizador con ajustes rápidos: <i>Guitarra al frente</i>, <i>Más graves</i>, <i>Más brillo</i>…</li>
-          <li>Volumen propio para cada pista.</li>
-          <li>Tu configuración se guarda para la próxima vez.</li>
-        </ul>
-      </div>
-      <img class="shot" src="img/captura-ecualizador.png" width="1280" height="760" loading="lazy" alt="Ecualizador de 5 bandas de TabLector con el ajuste Guitarra al frente">
     </div>
   </section>
 
   <section id="descargar">
     <div class="wrap">
+      <span class="kicker">Descargar</span>
       <h2>Úsalo donde quieras</h2>
-      <p class="sub">Gratis en todas sus versiones. Abre tu archivo con «Abrir archivo…» o arrastrándolo, y pulsa la barra espaciadora para escucharlo.</p>
-      <div class="grid g3 plats">
-        <div class="card">
-          <div class="ico">💻</div><h3>Windows</h3>
+      <p class="sub">Gratis en todas sus versiones. Abre tu archivo y pulsa la barra espaciadora para escucharlo.</p>
+      <div class="plats rv">
+        <div class="plat main">
+          <svg class="ic"><use href="#i-win"/></svg><h3>Windows</h3>
           <p>Funciona sin internet, con los sonidos incluidos, y se actualiza sola cuando hay una versión nueva.</p>
-          <a class="btn primary" href="https://apps.microsoft.com/detail/9PBCPWHNNSST" rel="noopener">⊞ Microsoft Store</a>
+          <a class="btn primary" href="https://apps.microsoft.com/detail/9PBCPWHNNSST" rel="noopener"><svg class="ic"><use href="#i-win"/></svg>Microsoft Store</a>
           <p class="mini">Descarga directa: <a data-dl="setup" href="https://github.com/SebastianArevalo87/TabLector/releases/latest">instalador</a> · <a id="dlPortable" data-dl="portable" href="https://github.com/SebastianArevalo87/TabLector/releases/latest">portable</a> (sin instalar)</p>
           <p class="mini">O con un comando: <code>choco install tablector</code></p>
         </div>
-        <div class="card">
-          <div class="ico">🌐</div><h3>Navegador</h3>
+        <div class="plat">
+          <svg class="ic"><use href="#i-web"/></svg><h3>Navegador</h3>
           <p>Sin instalar nada, en Mac, Linux, Chromebook o el celular. Usa Chrome, Edge, Firefox o Safari.</p>
-          <a class="btn" href="app/">▶ Abrir en el navegador</a>
+          <a class="btn" href="app/"><svg class="ic"><use href="#i-play"/></svg>Abrir en el navegador</a>
           <p class="mini">Necesita internet para cargarse.</p>
         </div>
-        <div class="card">
-          <div class="ico">🤖</div><h3>Android</h3>
+        <div class="plat">
+          <svg class="ic"><use href="#i-phone"/></svg><h3>Android</h3>
           <p>En prueba cerrada en Google Play. Súmate como tester y tenla antes que nadie.</p>
-          <a class="btn" href="#android">📱 Quiero ser tester</a>
+          <a class="btn" href="#android"><svg class="ic"><use href="#i-phone"/></svg>Quiero ser tester</a>
           <p class="mini">Pronto, para todos en Google Play.</p>
         </div>
       </div>
@@ -224,13 +287,14 @@
 
   <section id="preguntas">
     <div class="wrap">
+      <span class="kicker">Ayuda</span>
       <h2>Preguntas frecuentes</h2>
-      <p class="sub">&nbsp;</p>
+      <p class="sub">Lo que más nos preguntan.</p>
       <div class="faq">
-        <details open><summary>¿Cómo abro un archivo .gp5 o .gpx sin Guitar Pro?</summary><p>Descarga TabLector (gratis) y abre el archivo con «Abrir archivo…», arrastrándolo a la ventana o con doble clic si usaste el instalador. También puedes abrirlo directo en el <a href="app/">navegador</a>, sin instalar nada.</p></details>
+        <details><summary>¿Cómo abro un archivo .gp5 o .gpx sin Guitar Pro?</summary><p>Descarga TabLector (gratis) y abre el archivo con «Abrir archivo…», arrastrándolo a la ventana o con doble clic si usaste el instalador. También puedes abrirlo directo en el <a href="app/">navegador</a>, sin instalar nada.</p></details>
         <details><summary>¿Qué formatos de tablatura abre?</summary><p>Archivos .gp (Guitar Pro 7 y 8), .gp3, .gp4, .gp5, .gpx (Guitar Pro 6) y MusicXML (.musicxml, .xml, .mxl).</p></details>
         <details><summary>¿Es gratis?</summary><p>Sí: gratis, sin anuncios y sin registro. Es de código abierto; si te sirve, puedes <a href="#apoyar">apoyarlo</a> con una donación voluntaria.</p></details>
-        <details><summary>¿Puedo cambiar el tono o la velocidad?</summary><p>Sí. Sube o baja el tono de toda la canción de a medio tono (se actualizan la partitura, los trastes y el sonido) y cambia la velocidad de 25 % a 150 % sin alterar el tono.</p></details>
+        <details><summary>¿Puedo cambiar el tono o la velocidad?</summary><p>Sí. Sube o baja el tono de toda la canción de a medio tono (se actualizan la partitura, los trastes y el sonido) y cambia el tempo de a 1 BPM sin alterar el tono.</p></details>
         <details><summary>¿Funciona en Mac o Linux?</summary><p>La aplicación de escritorio es para Windows. En Mac, Linux o cualquier otro equipo puedes usar la <a href="app/">versión web</a> en Chrome, Edge o Firefox.</p></details>
         <details><summary>¿Necesita internet?</summary><p>La versión para Windows funciona sin internet: trae todo incluido, también los sonidos. La versión web necesita conexión para cargarse.</p></details>
         <details><summary>Windows dice «Windows protegió su PC». ¿Es seguro?</summary><p>Aparece porque el instalador no tiene una firma digital de pago, algo común en programas gratuitos. Pulsa <b>Más información → Ejecutar de todas formas</b>. Si la instalas desde la <a href="https://apps.microsoft.com/detail/9PBCPWHNNSST">Microsoft Store</a>, este aviso no aparece. El código es abierto y lo puedes revisar en <a href="https://github.com/SebastianArevalo87/TabLector">GitHub</a>.</p></details>
@@ -241,13 +305,15 @@
 
   <section id="apoyar" class="love">
     <div class="wrap">
-      <h2>❤ Apoya TabLector</h2>
-      <p class="sub">TabLector es gratis y lo seguirá siendo. Si te ayuda a practicar, puedes apoyar su desarrollo con una donación.</p>
-      <div class="dons">
-        <a class="btn mp" href="https://link.mercadopago.cl/se1sd0ce" rel="noopener">Donar con Mercado Pago</a>
-        <a class="btn kofi" href="https://ko-fi.com/sebastianalonso0893" rel="noopener">☕ Donar con Ko-fi</a>
+      <div class="box">
+        <h2><svg class="ic"><use href="#i-heart"/></svg> Apoya TabLector</h2>
+        <p class="sub">TabLector es gratis y lo seguirá siendo. Si te ayuda a practicar, puedes apoyar su desarrollo con una donación.</p>
+        <div class="dons">
+          <a class="btn mp" href="https://link.mercadopago.cl/se1sd0ce" rel="noopener">Donar con Mercado Pago</a>
+          <a class="btn kofi" href="https://ko-fi.com/sebastianalonso0893" rel="noopener">☕ Donar con Ko-fi</a>
+        </div>
+        <p class="sub dnote">Ko-fi acepta tarjeta o PayPal desde cualquier país. Mercado Pago es ideal si estás en Chile.</p>
       </div>
-      <p class="sub dnote">Ko-fi acepta tarjeta o PayPal desde cualquier país. Mercado Pago es ideal si estás en Chile.</p>
     </div>
   </section>
 </main>
@@ -288,6 +354,18 @@ fetch('https://api.github.com/repos/SebastianArevalo87/TabLector/releases/latest
   note.addEventListener('click', e => { if (e.target.id === 'gYa') { e.preventDefault(); on(); } });
   try { if (localStorage.getItem('tlGrupo')) on(); } catch (e) {}
 })();
+</script>
+<script>
+// Pestañas de la sección de práctica
+document.querySelectorAll('.tbtn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tbtn').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+  document.querySelectorAll('.tpane').forEach(p => p.hidden = p.dataset.p !== b.dataset.t);
+}));
+// Aparecer al hacer scroll
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+} else document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
 </script>
 </body>
 </html>

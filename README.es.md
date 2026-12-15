@@ -6,7 +6,7 @@ Lector y reproductor de **tablaturas** para PC: abre tus archivos `.gp`, `.gp5`,
 
 🌐 **Sitio web:** https://sebastianarevalo87.github.io/TabLector/ · **[Usar en el navegador](https://sebastianarevalo87.github.io/TabLector/app/)** sin instalar nada.
 
-![TabLector](site/img/captura-principal.png)
+![TabLector](site/img/app-principal.webp)
 
 ## Descargar (Windows)
 

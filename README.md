@@ -6,7 +6,7 @@ A **tablature** reader and player for your PC: it opens your `.gp`, `.gp5`, `.gp
 
 🌐 **Website:** https://sebastianarevalo87.github.io/TabLector/en/ · **[Use it in your browser](https://sebastianarevalo87.github.io/TabLector/app/)** with nothing to install.
 
-![TabLector](site/img/captura-principal-en.png)
+![TabLector](site/img/app-principal-en.webp)
 
 ## Download (Windows)
 
