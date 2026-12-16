@@ -69,6 +69,7 @@ img { max-width: 100%; height: auto; display: block; }
 .banner .wrap { display: block; }
 .banner u { color: var(--acc); text-decoration: none; font-weight: 600; white-space: nowrap; }
 .banner:hover u { text-decoration: underline; }
+.banner.vote { border-top: 1px solid rgba(255,255,255,.05); }
 
 /* secciones */
 section { padding: 90px 0; }
