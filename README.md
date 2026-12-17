@@ -2,11 +2,13 @@
 
 **English** · [Español](README.es.md)
 
-A **tablature** reader and player for your PC: it opens your `.gp`, `.gp5`, `.gpx` or MusicXML files, draws them (standard notation + tab) and plays them back with sound, with a cursor that follows the notes. Made for practice: change the speed and the key, loop sections and balance the instruments.
+[![Latest release](https://img.shields.io/github/v/release/SebastianArevalo87/TabLector?label=version)](https://github.com/SebastianArevalo87/TabLector/releases/latest) [![Downloads](https://img.shields.io/github/downloads/SebastianArevalo87/TabLector/total?label=downloads)](https://github.com/SebastianArevalo87/TabLector/releases) [![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-get%20it-0078D4?logo=microsoft&logoColor=white)](https://apps.microsoft.com/detail/9PBCPWHNNSST) [![License: GPL-3.0](https://img.shields.io/github/license/SebastianArevalo87/TabLector?label=license)](LICENSE)
+
+A free **tablature** reader and player for **Windows, the web and Android**: it opens your `.gp`, `.gp5`, `.gpx` or MusicXML files, draws them (standard notation + tab) and plays them back with sound, with a cursor that follows the notes. Made for practice: change the speed and the key, loop sections and balance the instruments.
 
 🌐 **Website:** https://sebastianarevalo87.github.io/TabLector/en/ · **[Use it in your browser](https://sebastianarevalo87.github.io/TabLector/app/)** with nothing to install.
 
-![TabLector](site/img/app-principal-en.webp)
+<p align="center"><img src="site/img/app-principal-en.webp" alt="TabLector on Windows: tab with the fretboard and the track mixer" width="76%"> <img src="site/img/cel-principal-en.webp" alt="TabLector on an Android phone" width="21%"></p>
 
 ## Download (Windows)
 
@@ -42,6 +44,16 @@ scoop install tablector
 
 To update: `choco upgrade tablector` or `scoop update tablector`.
 
+## Android
+
+TabLector for Android is in **closed testing** on Google Play. Google requires 12 testers for 14 days before it can be published, so you can help:
+
+1. [Join the testers group](https://groups.google.com/g/tablectortesters) with the same Google account you use on your phone.
+2. Open the [Google Play test page](https://play.google.com/apps/testing/com.tablector) and press **Become a tester**.
+3. Wait a few minutes (sometimes a few hours) and install it from that same page. Requires Android 8 or later.
+
+The only permission it asks for is the microphone, and only when you use something that listens to what you play, like the tuner. Sound is never recorded or sent anywhere.
+
 ## Features
 
 - Opens **.gp, .gp3, .gp4, .gp5, .gpx** tabs and **MusicXML** (.musicxml, .xml, .mxl): with **Open file… (Ctrl+O)**, by dragging them onto the window or by double-clicking the file. The start screen lists the ones you opened recently.
@@ -52,6 +64,7 @@ To update: `choco upgrade tablector` or `scoop update tablector`.
 - **Practice**: tempo in **BPM** (1 at a time, or click to type it), count-in and **loop** a section (drag over the bars to select it). Each tab **remembers** its volumes, equalizer, key, tempo and section.
 - **Metronome** that also works on its own: 10 to 300 BPM, tap tempo, any time signature with accents, subdivisions, silent bars, gradual tempo increase and a needle that shows where you are within the beat. With a tab it follows the tab's tempo (**M**).
 - **Scales**: 23 scales in all 12 keys, on the fretboard and as a playable tab with every position (*Practice scales* button on the start screen, or File → *Practice scales…*).
+- **Tuner**: tune with the microphone to the tuning of the track you're about to play. It recognizes the string by itself, and you can pick fixed strings, presets or a custom A4 (**T**).
 - **Notes on the neck**: a trainer with four modes, even playing with the microphone (start screen, or File → *Learn the notes on the neck…*).
 - **Practice menu** (new in 1.5): every practice tool in a side menu, with the **Today** card and your day streak. On PC they're also in the File menu.
 - **Chords and strumming**: diagrams for any chord, rounds to recognize and build them (also with the microphone), chord changes with a metronome and strumming patterns that open as a tab.

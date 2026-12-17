@@ -1,0 +1,39 @@
+name: 🐞 Bug report / Reportar un error
+description: Something doesn't work as expected. / Algo no funciona como debería.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report it! You can write in English or Spanish.
+        ¡Gracias por avisar! Puedes escribir en español o en inglés.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where are you using TabLector? / ¿Dónde usas TabLector?
+      options:
+        - Windows (installer / instalador)
+        - Windows (portable)
+        - Windows (Microsoft Store)
+        - Web browser / Navegador
+        - Android
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / Versión
+      description: On Windows, Help → About TabLector. Leave it empty if you don't know. / En Windows, Ayuda → Acerca de TabLector. Déjalo vacío si no sabes.
+      placeholder: "1.4.0"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / ¿Qué pasó?
+      description: What did you do, what did you expect and what happened instead? / ¿Qué hiciste, qué esperabas y qué pasó?
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: File type and screenshots / Tipo de archivo y capturas
+      description: If it happens with a specific tab, say its format (.gp, .gp5, .gpx, MusicXML…). Only attach files you have the right to share. / Si pasa con una tablatura, indica su formato. Adjunta solo archivos que tengas derecho a compartir.

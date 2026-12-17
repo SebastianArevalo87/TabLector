@@ -2,11 +2,13 @@
 
 [English](README.md) · **Español**
 
-Lector y reproductor de **tablaturas** para PC: abre tus archivos `.gp`, `.gp5`, `.gpx` o MusicXML, los dibuja (partitura + tablatura) y los reproduce con sonido, con un cursor que sigue las notas. Pensado para practicar: cambia la velocidad, el tono, repite tramos y equilibra los instrumentos.
+[![Última versión](https://img.shields.io/github/v/release/SebastianArevalo87/TabLector?label=versi%C3%B3n)](https://github.com/SebastianArevalo87/TabLector/releases/latest) [![Descargas](https://img.shields.io/github/downloads/SebastianArevalo87/TabLector/total?label=descargas)](https://github.com/SebastianArevalo87/TabLector/releases) [![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-obtener-0078D4?logo=microsoft&logoColor=white)](https://apps.microsoft.com/detail/9PBCPWHNNSST) [![Licencia: GPL-3.0](https://img.shields.io/github/license/SebastianArevalo87/TabLector?label=licencia)](LICENSE)
+
+Lector y reproductor gratuito de **tablaturas** para **Windows, el navegador y Android**: abre tus archivos `.gp`, `.gp5`, `.gpx` o MusicXML, los dibuja (partitura + tablatura) y los reproduce con sonido, con un cursor que sigue las notas. Pensado para practicar: cambia la velocidad, el tono, repite tramos y equilibra los instrumentos.
 
 🌐 **Sitio web:** https://sebastianarevalo87.github.io/TabLector/ · **[Usar en el navegador](https://sebastianarevalo87.github.io/TabLector/app/)** sin instalar nada.
 
-![TabLector](site/img/app-principal.webp)
+<p align="center"><img src="site/img/app-principal.webp" alt="TabLector en Windows: tablatura con el mástil y el mezclador de pistas" width="76%"> <img src="site/img/cel-principal.webp" alt="TabLector en un celular Android" width="21%"></p>
 
 ## Descargar (Windows)
 
@@ -42,6 +44,16 @@ scoop install tablector
 
 Para actualizar: `choco upgrade tablector` o `scoop update tablector`.
 
+## Android
+
+TabLector para Android está en **prueba cerrada** en Google Play. Google pide 12 testers durante 14 días antes de poder publicarla, así que puedes ayudar:
+
+1. [Únete al grupo de testers](https://groups.google.com/g/tablectortesters) con la misma cuenta de Google que usas en el celular.
+2. Abre la [página de prueba de Google Play](https://play.google.com/apps/testing/com.tablector) y pulsa **Convertirse en tester**.
+3. Espera unos minutos (a veces unas horas) e instálala desde esa misma página. Requiere Android 8 o superior.
+
+El único permiso que pide es el micrófono, y solo cuando usas algo que escucha lo que tocas, como el afinador. El sonido nunca se graba ni se envía.
+
 ## Funciones
 
 - Abre tablaturas **.gp, .gp3, .gp4, .gp5, .gpx** y **MusicXML** (.musicxml, .xml, .mxl): con **Abrir archivo… (Ctrl+O)**, arrastrándolas a la ventana o con doble clic en el archivo. La pantalla de inicio muestra las que abriste hace poco.
@@ -52,6 +64,7 @@ Para actualizar: `choco upgrade tablector` o `scoop update tablector`.
 - **Práctica**: tempo en **BPM** (de a 1, o escríbelo con un clic), cuenta de entrada y **repetir** un tramo (arrastra sobre los compases para seleccionarlo). Cada tablatura **recuerda** sus volúmenes, ecualizador, tono, tempo y tramo.
 - **Metrónomo** que también funciona solo: de 10 a 300 BPM, marcar tempo, cualquier compás con acentos, subdivisiones, compases en silencio, subida gradual del tempo y una aguja que muestra en qué parte del tiempo vas. Con la tablatura sigue su tempo (**M**).
 - **Escalas**: 23 escalas en las 12 tonalidades, en el mástil y como tablatura que suena con todas sus posiciones (botón *Practicar escalas* de la pantalla de inicio, o Archivo → *Practicar escalas…*).
+- **Afinador**: afina con el micrófono según la afinación de la pista que vas a tocar. Reconoce la cuerda solo, y puedes fijar una cuerda, usar afinaciones predefinidas o cambiar el La de referencia (**T**).
 - **Notas del mástil**: entrenador con cuatro modos, incluso tocando con el micrófono (pantalla de inicio, o Archivo → *Aprender las notas del mástil…*).
 - **Menú Practicar** (nuevo en 1.5): todas las herramientas de práctica en un menú lateral, con la tarjeta **Hoy** y tu racha de días. En el PC también están en el menú Archivo.
 - **Acordes y rasgueo**: diagramas de cualquier acorde, rondas para reconocerlos y armarlos (también con el micrófono), cambios entre acordes con metrónomo y patrones de rasgueo que se abren como tablatura.
