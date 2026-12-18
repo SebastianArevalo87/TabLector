@@ -1,4 +1,4 @@
-// Copia la app web (../index.html), alphaTab y los bancos de sonido a ./www
+// Copia la app web (../app/index.html), alphaTab y los bancos de sonido a ./www
 // para que la versión Android funcione sin internet. Capacitor toma ./www
 // y lo pone dentro de la app (npx cap sync).
 const fs = require('fs');
@@ -36,7 +36,7 @@ async function download(url, dest) {
   const sfDir = path.join(www, 'alphatab', 'soundfont');
   fs.mkdirSync(sfDir, { recursive: true });
 
-  fs.copyFileSync(path.join(root, '..', 'index.html'), path.join(www, 'index.html'));
+  fs.copyFileSync(path.join(root, '..', 'app', 'index.html'), path.join(www, 'index.html'));
   fs.copyFileSync(path.join(at, 'alphaTab.js'), path.join(www, 'alphatab', 'alphaTab.js'));
   fs.cpSync(path.join(at, 'font'), path.join(www, 'alphatab', 'font'), { recursive: true });
   for (const f of ['sonivox.sf2', 'LICENSE']) {

@@ -76,7 +76,7 @@ Thank you! 🎸
 
 ## Source code
 
-TabLector is built on [alphaTab](https://github.com/CoderLine/alphaTab) and [Electron](https://www.electronjs.org/). How to build it and publish releases is in [DESARROLLO.md](DESARROLLO.md) (in Spanish).
+TabLector is built on [alphaTab](https://github.com/CoderLine/alphaTab) and [Electron](https://www.electronjs.org/). How to build it and publish releases is in [DESARROLLO.md](docs/DESARROLLO.md) (in Spanish).
 
 ## Licenses and notices
 

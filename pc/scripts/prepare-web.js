@@ -1,4 +1,4 @@
-// Copia la app web (../index.html), alphaTab y los bancos de sonido a ./web
+// Copia la app web (../app/index.html), alphaTab y los bancos de sonido a ./web
 // para que la versión PC funcione sin internet ni servidor.
 const fs = require('fs');
 const path = require('path');
@@ -36,7 +36,7 @@ async function download(url, dest) {
   const sfDir = path.join(web, 'alphatab', 'soundfont');
   fs.mkdirSync(sfDir, { recursive: true });
 
-  fs.copyFileSync(path.join(root, '..', 'index.html'), path.join(web, 'index.html'));
+  fs.copyFileSync(path.join(root, '..', 'app', 'index.html'), path.join(web, 'index.html'));
   fs.copyFileSync(path.join(at, 'alphaTab.js'), path.join(web, 'alphatab', 'alphaTab.js'));
   fs.cpSync(path.join(at, 'font'), path.join(web, 'alphatab', 'font'), { recursive: true });
   for (const f of ['sonivox.sf2', 'LICENSE']) {

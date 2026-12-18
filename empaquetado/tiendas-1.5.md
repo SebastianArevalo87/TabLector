@@ -1,6 +1,6 @@
 # TabLector 1.5: textos y archivos para las tiendas
 
-Todo lo que hay que pegar o subir en Microsoft Store (Partner Center) y Google Play (Play Console) para la versión 1.5.0. Las notas completas del Release están en [notas-de-version/v1.5.0.md](../notas-de-version/v1.5.0.md).
+Todo lo que hay que pegar o subir en Microsoft Store (Partner Center) y Google Play (Play Console) para la versión 1.5.0. Las notas completas del Release están en [notas-de-version/v1.5.0.md](../docs/notas-de-version/v1.5.0.md).
 
 ## Archivos
 

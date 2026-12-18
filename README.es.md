@@ -76,7 +76,7 @@ TabLector es gratis y lo seguirá siendo. Si te sirve para practicar y quieres a
 
 ## Código fuente
 
-TabLector está construido sobre [alphaTab](https://github.com/CoderLine/alphaTab) y [Electron](https://www.electronjs.org/). Cómo compilarlo y publicar versiones está en [DESARROLLO.md](DESARROLLO.md).
+TabLector está construido sobre [alphaTab](https://github.com/CoderLine/alphaTab) y [Electron](https://www.electronjs.org/). Cómo compilarlo y publicar versiones está en [DESARROLLO.md](docs/DESARROLLO.md).
 
 ## Licencias y avisos
 

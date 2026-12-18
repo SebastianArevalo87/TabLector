@@ -5,7 +5,7 @@ name: Sitio web
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'index.html', '.github/workflows/pages.yml']
+    paths: ['site/**', 'app/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:

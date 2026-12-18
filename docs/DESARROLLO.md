@@ -1,6 +1,6 @@
 # Desarrollo de TabLector
 
-Notas para compilar, probar y publicar TabLector. Para usar la app, mira el [README](README.es.md).
+Notas para compilar, probar y publicar TabLector. Para usar la app, mira el [README](../README.es.md).
 
 TabLector está construido sobre [alphaTab](https://github.com/CoderLine/alphaTab), una librería open source que lee el formato, dibuja la partitura y sintetiza el audio. La versión PC es la misma página empaquetada con [Electron](https://www.electronjs.org/).
 
@@ -20,9 +20,10 @@ La primera vez se descarga el banco de sonidos GeneralUser GS (~31 MB) y queda g
 
 ## Versión web
 
-`index.html` también funciona en el navegador, con alphaTab y los sonidos básicos desde el CDN de jsDelivr. Hay que servirlo desde un servidor local (abrirlo con doble clic, `file://`, bloquea los *workers* que usa alphaTab):
+`app/index.html` también funciona en el navegador, con alphaTab y los sonidos básicos desde el CDN de jsDelivr. Hay que servirlo desde un servidor local (abrirlo con doble clic, `file://`, bloquea los *workers* que usa alphaTab):
 
 ```bash
+cd app
 python -m http.server 8765     # o: npx serve -l 8765
 ```
 
@@ -37,11 +38,11 @@ git tag v1.2.1
 git push origin v1.2.1
 ```
 
-GitHub Actions ([`.github/workflows/release.yml`](.github/workflows/release.yml)) compila el instalador y la versión portable en Windows y los publica en un Release llamado *TabLector v1.2.1*. La versión de la app se toma de la etiqueta. Tarda unos 5 minutos y se puede seguir en la pestaña **Actions**.
+GitHub Actions ([`.github/workflows/release.yml`](../.github/workflows/release.yml)) compila el instalador y la versión portable en Windows y los publica en un Release llamado *TabLector v1.2.1*. La versión de la app se toma de la etiqueta. Tarda unos 5 minutos y se puede seguir en la pestaña **Actions**.
 
-Si existe `notas-de-version/v1.2.1.md`, su texto va arriba en el Release (debajo, GitHub agrega la lista automática de cambios). La misma etiqueta también compila el paquete de Microsoft Store ([`.github/workflows/microsoft-store.yml`](.github/workflows/microsoft-store.yml), queda como artefacto `TabLector-Microsoft-Store`) y la versión Android (ver más abajo).
+Si existe `docs/notas-de-version/v1.2.1.md`, su texto va arriba en el Release (debajo, GitHub agrega la lista automática de cambios). La misma etiqueta también compila el paquete de Microsoft Store ([`.github/workflows/microsoft-store.yml`](../.github/workflows/microsoft-store.yml), queda como artefacto `TabLector-Microsoft-Store`) y la versión Android (ver más abajo).
 
-Después, el mismo workflow actualiza los paquetes de Scoop, Chocolatey y winget (ver [empaquetado/README.md](empaquetado/README.md)).
+Después, el mismo workflow actualiza los paquetes de Scoop, Chocolatey y winget (ver [empaquetado/README.md](../empaquetado/README.md)).
 
 También se puede lanzar a mano desde **Actions → Release PC → Run workflow**: así solo compila y deja los `.exe` como artefacto, sin publicar nada.
 
@@ -49,9 +50,9 @@ La app instalada busca versiones nuevas en los Releases (usa `latest.yml`), así
 
 ## Versión Android (Google Play)
 
-La app Android es la misma `index.html` empaquetada con [Capacitor](https://capacitorjs.com/) en `android/`. Lleva alphaTab y los dos bancos de sonido dentro, así que funciona sin internet. Lo propio de Android (abrir archivos desde otras apps, el menú Compartir al exportar, la pantalla encendida mientras suena) está en `android/proyecto/app/src/main/java/com/tablector/TabLectorPlugin.java`; en la página, el bloque «app Android» al final de `index.html` (se activa con `window.NATIVE`). En Android no se muestran las donaciones (política de pagos de Google Play) ni Imprimir.
+La app Android es la misma `app/index.html` empaquetada con [Capacitor](https://capacitorjs.com/) en `android/`. Lleva alphaTab y los dos bancos de sonido dentro, así que funciona sin internet. Lo propio de Android (abrir archivos desde otras apps, el menú Compartir al exportar, la pantalla encendida mientras suena) está en `android/proyecto/app/src/main/java/com/tablector/TabLectorPlugin.java`; en la página, el bloque «app Android» al final de `index.html` (se activa con `window.NATIVE`). En Android no se muestran las donaciones (política de pagos de Google Play) ni Imprimir.
 
-No hace falta Android Studio: [`.github/workflows/android.yml`](.github/workflows/android.yml) compila al subir la misma etiqueta `v1.2.3` de la versión PC (o a mano desde **Actions → Android → Run workflow**) y deja como artefactos:
+No hace falta Android Studio: [`.github/workflows/android.yml`](../.github/workflows/android.yml) compila al subir la misma etiqueta `v1.2.3` de la versión PC (o a mano desde **Actions → Android → Run workflow**) y deja como artefactos:
 
 - `TabLector-1.2.3.aab`: el paquete para subir a Google Play Console.
 - `TabLector-1.2.3-prueba.apk`: para instalar directo en un teléfono. Se instala aparte (`com.tablector.prueba`), sin chocar con la versión de la tienda.
@@ -82,16 +83,17 @@ cd proyecto && ./gradlew assembleDebug
 ## Estructura
 
 ```
-index.html                # toda la aplicación (HTML + CSS + JavaScript)
+app/index.html            # toda la aplicación (HTML + CSS + JavaScript)
 android/                  # app Android (Capacitor): proyecto/ es el proyecto nativo
 pc/                       # versión PC (Electron)
   main.js                 # ventana, menú, apertura de archivos, actualizaciones
   preload.js              # puente entre la ventana y Electron
-  scripts/prepare-web.js  # copia index.html, alphaTab y los sonidos a pc/web/
+  scripts/prepare-web.js  # copia app/index.html, alphaTab y los sonidos a pc/web/
   build/icon.png          # ícono de la app
 site/                     # sitio web (GitHub Pages): portada en español e inglés
-  scripts/build-app.js    # copia index.html a site/app/ (versión web)
+  scripts/build-app.js    # copia app/index.html a site/app/ (versión web)
 bucket/                   # paquete de Scoop
 empaquetado/              # paquetes de winget y Chocolatey, y cómo publicarlos
+docs/                     # estas notas y las notas de cada versión (notas-de-version/)
 .github/workflows/        # compilación de los .exe, paquetes y publicación del sitio
 ```
