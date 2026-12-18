@@ -141,6 +141,7 @@ function buildMenu() {
       { label: L('Inicio (recientes)', 'Home (recent files)'), click: send('home') },
       { label: L('Practicar escalas…', 'Practice scales…'), click: send('scales') },
       { label: L('Acordes y rasgueo…', 'Chords and strumming…'), click: send('chords') },
+      { label: L('Barridos (sweep picking)…', 'Sweep picking…'), click: send('sweep') },
       { label: L('Aprender las notas del mástil…', 'Learn the notes on the neck…'), click: send('notes') },
       { label: L('Practicar ritmo…', 'Practice rhythm…'), click: send('rhythm') },
       { label: L('Mi progreso…', 'My progress…'), click: send('progress') },
