@@ -39,6 +39,8 @@ git push origin v1.2.1
 
 GitHub Actions ([`.github/workflows/release.yml`](.github/workflows/release.yml)) compila el instalador y la versión portable en Windows y los publica en un Release llamado *TabLector v1.2.1*. La versión de la app se toma de la etiqueta. Tarda unos 5 minutos y se puede seguir en la pestaña **Actions**.
 
+Si existe `notas-de-version/v1.2.1.md`, su texto va arriba en el Release (debajo, GitHub agrega la lista automática de cambios). La misma etiqueta también compila el paquete de Microsoft Store ([`.github/workflows/microsoft-store.yml`](.github/workflows/microsoft-store.yml), queda como artefacto `TabLector-Microsoft-Store`) y la versión Android (ver más abajo).
+
 Después, el mismo workflow actualiza los paquetes de Scoop, Chocolatey y winget (ver [empaquetado/README.md](empaquetado/README.md)).
 
 También se puede lanzar a mano desde **Actions → Release PC → Run workflow**: así solo compila y deja los `.exe` como artefacto, sin publicar nada.

@@ -53,6 +53,13 @@ To update: `choco upgrade tablector` or `scoop update tablector`.
 - **Metronome** that also works on its own: 10 to 300 BPM, tap tempo, any time signature with accents, subdivisions, silent bars, gradual tempo increase and a needle that shows where you are within the beat. With a tab it follows the tab's tempo (**M**).
 - **Scales**: 23 scales in all 12 keys, on the fretboard and as a playable tab with every position (*Practice scales* button on the start screen, or File → *Practice scales…*).
 - **Notes on the neck**: a trainer with four modes, even playing with the microphone (start screen, or File → *Learn the notes on the neck…*).
+- **Practice menu** (new in 1.5): every practice tool in a side menu, with the **Today** card and your day streak. On PC they're also in the File menu.
+- **Chords and strumming**: diagrams for any chord, rounds to recognize and build them (also with the microphone), chord changes with a metronome and strumming patterns that open as a tab.
+- **Sweep picking**: 3- to 6-string arpeggios in any key, with ↓↑ picking and fingers on the fretboard, progressions, a metronome that speeds up on its own and the microphone to check you're playing evenly.
+- **Rhythm**: different figures over the same pulse, and the microphone tells you if you're in time.
+- **Learn a section** (**P**): loop a part of the song with rising speed, your track up front and the notes and scale it uses. The **section line** shows the song's sections (Intro, Verse, Solo…) to jump to each one.
+- **My progress**: time practiced, streak, calendar and a fretboard map; you can export it and load it back.
+- **Bass**: notation and tab together on bass tracks, and scales for 4- and 5-string bass.
 - **Sound**: realistic [GeneralUser GS](https://schristiancollins.com/generaluser.php) sound bank, a lighter basic one, or **any .sf2** you download.
 - 5-band **equalizer** with quick presets (*Guitar up front*, *More bass*…) and **master volume**.
 - **View**: page or horizontal, notation + tab / tab only / notation only, and zoom (**Ctrl + / Ctrl −**).

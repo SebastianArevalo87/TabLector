@@ -49,11 +49,22 @@ jobs:
           name: TabLector-windows
           path: pc/dist/*.exe
 
+      # Notas escritas a mano en notas-de-version/vX.Y.Z.md (si existen); debajo
+      # GitHub agrega la lista automática de cambios.
+      - name: Notas de la versión
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        working-directory: .
+        run: |
+          f="notas-de-version/${GITHUB_REF_NAME}.md"
+          if [ -f "$f" ]; then cp "$f" "$RUNNER_TEMP/notas.md"; else : > "$RUNNER_TEMP/notas.md"; fi
+
       - name: Publicar Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           name: TabLector ${{ github.ref_name }}
+          body_path: ${{ runner.temp }}/notas.md
           # latest.yml y .blockmap los usa la app instalada para actualizarse sola
           files: |
             pc/dist/*.exe

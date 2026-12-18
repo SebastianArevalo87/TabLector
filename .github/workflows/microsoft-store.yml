@@ -1,10 +1,13 @@
 # Compila el paquete para Microsoft Store (.appx / MSIX) y lo deja como artefacto.
-# Se lanza a mano desde la pestaña Actions ("Run workflow"). Después se descarga el
+# Corre solo al subir una etiqueta de versión (v1.2.3), o a mano desde la pestaña
+# Actions ("Run workflow"). Después se descarga el
 # artefacto "TabLector-Microsoft-Store" y el .appx se sube en Partner Center
 # (Paquetes). No hace falta firmarlo: la Store lo firma al publicarlo.
 name: Microsoft Store
 
 on:
+  push:
+    tags: ['v*']
   workflow_dispatch:
     inputs:
       version:
@@ -32,8 +35,13 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
+      - name: Usar la versión de la etiqueta (v1.2.3 -> 1.2.3)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
+
       - name: Usar la versión indicada
-        if: inputs.version != ''
+        if: github.event_name == 'workflow_dispatch' && inputs.version != ''
         shell: bash
         run: npm version "${{ inputs.version }}" --no-git-tag-version --allow-same-version
 

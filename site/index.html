@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TabLector">
 <meta property="og:title" content="TabLector: lector de tablaturas gratis, abre archivos .gp5 y .gpx">
-<meta property="og:description" content="Abre y escucha tablaturas .gp, .gp5, .gpx y MusicXML. Cambia tempo y tono, repite tramos, practica escalas y las notas del mástil con metrónomo. Gratis, para Windows o en el navegador.">
+<meta property="og:description" content="Abre y escucha tablaturas .gp, .gp5, .gpx y MusicXML. Cambia tempo y tono, repite tramos, practica acordes, escalas, barridos y ritmo con metrónomo. Gratis, para Windows o en el navegador.">
 <meta property="og:url" content="https://sebastianarevalo87.github.io/TabLector/">
 <meta property="og:image" content="https://sebastianarevalo87.github.io/TabLector/img/og.png">
 <meta property="og:locale" content="es_ES">
@@ -87,6 +87,11 @@
   <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.5l8-1.2v7.2H3zM13 4l8-1.2v8.7h-8zM3 12.5h8v7.2l-8-1.2zM13 12.5h8v8.7L13 20z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-chords" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 8h14M5 13h14M9.7 3v18M14.3 3v18"/></symbol>
+  <symbol id="i-sweep" viewBox="0 0 24 24"><path d="M3 19l6-7 4 3 8-10"/><circle cx="3.5" cy="18.5" r="1.6" fill="currentColor"/><circle cx="9" cy="12" r="1.6" fill="currentColor"/><circle cx="13" cy="15" r="1.6" fill="currentColor"/><circle cx="20.5" cy="5.5" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-rhythm" viewBox="0 0 24 24"><path d="M5 18V8M10 18V5M15 18v-7M20 18V9"/><path d="M3 21h18"/></symbol>
+  <symbol id="i-learn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-progress" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
 </svg>
 
@@ -108,7 +113,7 @@
   <div class="hero">
     <div class="wrap">
       <div>
-        <a class="pill" href="#practica"><b>Nuevo 1.4</b> Escalas, notas del mástil y metrónomo →</a>
+        <a class="pill" href="#nuevo"><b>Nuevo 1.5</b> Acordes, barridos, ritmo y Mi progreso →</a>
         <h1>Lee, escucha y practica tus <span>tablaturas</span></h1>
         <p class="lead">TabLector es un lector y reproductor de tablaturas gratis. Abre archivos <b>.gp, .gp5, .gpx</b> y <b>MusicXML</b> en Windows, Android o en línea desde el navegador: un cursor sigue cada nota, el mástil te muestra dónde tocarla y tú eliges el tempo, el tono y qué tramo repetir.</p>
         <div class="cta">
@@ -141,6 +146,35 @@
     <span class="wrap"><b>📱 TabLector para Android está en prueba cerrada.</b> Ayúdanos a llegar a Google Play: solo toma un minuto. <u>Quiero ser tester →</u></span>
   </a>
 
+  <section id="nuevo" class="alt">
+    <div class="wrap">
+      <span class="kicker">Nuevo en la versión 1.5</span>
+      <h2>Practica un poco cada día</h2>
+      <p class="sub">Un menú <b>Practicar</b> con todas las herramientas, la tarjeta <b>Hoy</b> con tu racha y cinco páginas nuevas para avanzar.</p>
+      <div class="tabs rv">
+        <div class="tlist" role="tablist">
+          <button class="tbtn on" role="tab" aria-selected="true" data-t="chords"><span class="ico"><svg class="ic"><use href="#i-chords"/></svg></span><h3>Acordes y rasgueo <span class="new">Nuevo</span></h3><p>Diagramas, rondas con micrófono, cambios y rasgueos.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="learn"><span class="ico"><svg class="ic"><use href="#i-learn"/></svg></span><h3>Aprender una parte <span class="new">Nuevo</span></h3><p>Repite el solo o el coro con velocidad que sube sola.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="sweep"><span class="ico"><svg class="ic"><use href="#i-sweep"/></svg></span><h3>Barridos <span class="new">Nuevo</span></h3><p>Arpegios en sweep picking, con púa ↓↑ y metrónomo.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="rhythm"><span class="ico"><svg class="ic"><use href="#i-rhythm"/></svg></span><h3>Ritmo <span class="new">Nuevo</span></h3><p>Negras, corcheas, tresillos… sobre el mismo pulso.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="progress"><span class="ico"><svg class="ic"><use href="#i-progress"/></svg></span><h3>Mi progreso <span class="new">Nuevo</span></h3><p>Tiempo, racha, calendario y en qué practicas.</p></button>
+        </div>
+        <div class="tview">
+          <div class="tpane" data-p="chords"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-acordes.webp" width="1600" height="1000" loading="lazy" alt="Página Acordes y rasgueo de TabLector: teclado para elegir la nota, tipos de acorde y el diagrama de Do mayor con sus dedos"></div>
+            <p class="cap"><b>Cualquier acorde, en cualquier tonalidad.</b> Mira cómo se toca, con sus dedos y sus notas, practícalo en rondas (también tocando con el micrófono), cambia entre acordes con metrónomo y rasguea patrones que puedes abrir como tablatura.</p></div>
+          <div class="tpane" data-p="learn" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-parte.webp" width="1600" height="1000" loading="lazy" alt="Aprender una parte en TabLector: un tramo de cuatro compases marcado, la velocidad al 60 % que sube sola y la guitarra al frente"></div>
+            <p class="cap"><b>Elige un tramo y apréndelo de verdad.</b> TabLector lo repite y sube la velocidad cada pocas vueltas, con tu pista al frente y el resto de la banda más bajo. La línea de partes te lleva a la Intro, la Estrofa o el Solo con un clic.</p></div>
+          <div class="tpane" data-p="sweep" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-barridos.webp" width="1600" height="1000" loading="lazy" alt="Página Barridos de TabLector: arpegio de La menor de 5 cuerdas en el mástil con la púa y los dedos marcados, y el metrónomo que sube solo"></div>
+            <p class="cap"><b>Sweep picking paso a paso.</b> Arpegios de 3 a 6 cuerdas en cualquier tonalidad, con la púa y los dedos marcados en el mástil, ejercicios en tresillos, semicorcheas o seisillos, progresiones y un metrónomo que sube solo. El micrófono te dice si vas parejo.</p></div>
+          <div class="tpane" data-p="rhythm" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-ritmo.webp" width="1600" height="1000" loading="lazy" alt="Página Ritmo de TabLector: negras, corcheas, tresillos y semicorcheas en cuatro tiempos"></div>
+            <p class="cap"><b>Siente cada figura.</b> Pasa de negras a corcheas, tresillos o semicorcheas sobre el mismo pulso, con compases en silencio para ponerte a prueba. El micrófono te dice si vas a tiempo.</p></div>
+          <div class="tpane" data-p="progress" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-progreso.webp" width="1600" height="1000" loading="lazy" alt="Mi progreso en TabLector: tiempo practicado, días seguidos, calendario y minutos por herramienta"></div>
+            <p class="cap"><b>Mira cuánto avanzas.</b> Tiempo practicado, días seguidos, un calendario y en qué se te va el tiempo. La tarjeta <i>Hoy</i> del menú Practicar te recuerda tu racha, y puedes descargar tu progreso para guardarlo o pasarlo a otro equipo.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="escuchar">
     <div class="wrap">
       <div class="row rv">
@@ -149,7 +183,7 @@
           <h2>Mira y escucha cada nota mientras suena</h2>
           <p class="sub">Partitura y tablatura con un cursor que avanza con la música, y debajo el mástil de la pista que elijas con las notas que suenan en cada momento.</p>
           <ul class="ticks">
-            <li><svg class="ic"><use href="#i-guitar"/></svg><span><b>Guitarras y bajos de 4 a 8 cuerdas</b>, con su afinación y cejilla. Para piano, un teclado.</span></li>
+            <li><svg class="ic"><use href="#i-guitar"/></svg><span><b>Guitarras y bajos de 4 a 8 cuerdas</b>, con su afinación y cejilla. En el bajo, partitura y tablatura juntas. Para piano, un teclado.</span></li>
             <li><svg class="ic"><use href="#i-eye"/></svg><span><b>Como prefieras leer:</b> partitura y tab, solo tab o solo partitura; hoja oscura o clara; página u horizontal.</span></li>
             <li><svg class="ic"><use href="#i-kbd"/></svg><span><b>Nota por nota:</b> con la canción detenida, avanza con las flechas y mira la posición siguiente.</span></li>
           </ul>
@@ -166,9 +200,9 @@
       <p class="sub">Herramientas pensadas para aprender: úsalas con tu tablatura o por su cuenta.</p>
       <div class="tabs rv">
         <div class="tlist" role="tablist">
-          <button class="tbtn on" role="tab" aria-selected="true" data-t="metro"><span class="ico"><svg class="ic"><use href="#i-metro"/></svg></span><h3>Metrónomo <span class="new">Nuevo</span></h3><p>De 10 a 300 BPM, con acentos, subdivisiones y aguja.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="escalas"><span class="ico"><svg class="ic"><use href="#i-scale"/></svg></span><h3>Escalas <span class="new">Nuevo</span></h3><p>23 escalas en las 12 tonalidades, listas para tocar.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="notas"><span class="ico"><svg class="ic"><use href="#i-notes"/></svg></span><h3>Notas del mástil <span class="new">Nuevo</span></h3><p>Memoriza el mástil jugando, incluso con el micrófono.</p></button>
+          <button class="tbtn on" role="tab" aria-selected="true" data-t="metro"><span class="ico"><svg class="ic"><use href="#i-metro"/></svg></span><h3>Metrónomo</h3><p>De 10 a 300 BPM, con acentos, subdivisiones y aguja.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="escalas"><span class="ico"><svg class="ic"><use href="#i-scale"/></svg></span><h3>Escalas</h3><p>23 escalas en las 12 tonalidades, para guitarra y bajo.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="notas"><span class="ico"><svg class="ic"><use href="#i-notes"/></svg></span><h3>Notas del mástil</h3><p>Memoriza el mástil jugando, incluso con el micrófono.</p></button>
           <button class="tbtn" role="tab" aria-selected="false" data-t="afinador"><span class="ico"><svg class="ic"><use href="#i-tuner"/></svg></span><h3>Afinador</h3><p>Reconoce la cuerda que tocas y te dice cuánto falta.</p></button>
           <button class="tbtn" role="tab" aria-selected="false" data-t="mezcla"><span class="ico"><svg class="ic"><use href="#i-mix"/></svg></span><h3>Mezcla y ecualizador</h3><p>Haz que tu instrumento se escuche por sobre el resto.</p></button>
         </div>
@@ -377,8 +411,9 @@ fetch('https://api.github.com/repos/SebastianArevalo87/TabLector/releases/latest
 <script>
 // Pestañas de la sección de práctica
 document.querySelectorAll('.tbtn').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.tbtn').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
-  document.querySelectorAll('.tpane').forEach(p => p.hidden = p.dataset.p !== b.dataset.t);
+  const box = b.closest('.tabs');
+  box.querySelectorAll('.tbtn').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+  box.querySelectorAll('.tpane').forEach(p => p.hidden = p.dataset.p !== b.dataset.t);
 }));
 // Aparecer al hacer scroll
 if ('IntersectionObserver' in window) {

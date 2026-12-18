@@ -53,6 +53,13 @@ Para actualizar: `choco upgrade tablector` o `scoop update tablector`.
 - **Metrónomo** que también funciona solo: de 10 a 300 BPM, marcar tempo, cualquier compás con acentos, subdivisiones, compases en silencio, subida gradual del tempo y una aguja que muestra en qué parte del tiempo vas. Con la tablatura sigue su tempo (**M**).
 - **Escalas**: 23 escalas en las 12 tonalidades, en el mástil y como tablatura que suena con todas sus posiciones (botón *Practicar escalas* de la pantalla de inicio, o Archivo → *Practicar escalas…*).
 - **Notas del mástil**: entrenador con cuatro modos, incluso tocando con el micrófono (pantalla de inicio, o Archivo → *Aprender las notas del mástil…*).
+- **Menú Practicar** (nuevo en 1.5): todas las herramientas de práctica en un menú lateral, con la tarjeta **Hoy** y tu racha de días. En el PC también están en el menú Archivo.
+- **Acordes y rasgueo**: diagramas de cualquier acorde, rondas para reconocerlos y armarlos (también con el micrófono), cambios entre acordes con metrónomo y patrones de rasgueo que se abren como tablatura.
+- **Barridos (sweep picking)**: arpegios de 3 a 6 cuerdas en cualquier tonalidad, con púa ↓↑ y dedos en el mástil, progresiones, metrónomo que sube solo y el micrófono para saber si vas parejo.
+- **Ritmo**: distintas figuras sobre el mismo pulso, y el micrófono te dice si vas a tiempo.
+- **Aprender una parte** (**P**): repite un tramo de la canción con la velocidad que sube sola, tu pista al frente y las notas y la escala que usa. La **línea de partes** muestra las secciones (Intro, Estrofa, Solo…) para saltar a cada una.
+- **Mi progreso**: tiempo practicado, racha, calendario y mapa del mástil; se puede exportar y volver a cargar.
+- **Bajo**: partitura y tablatura juntas en las pistas de bajo, y escalas para bajo de 4 y 5 cuerdas.
 - **Sonido**: banco de sonidos realista [GeneralUser GS](https://schristiancollins.com/generaluser.php), uno básico más liviano, o **cualquier .sf2** que descargues.
 - **Ecualizador** de 5 bandas con ajustes rápidos (*Guitarra al frente*, *Más graves*…) y **volumen general**.
 - **Vista**: página u horizontal, partitura + tab / solo tab / solo partitura, y zoom (**Ctrl + / Ctrl −**).
