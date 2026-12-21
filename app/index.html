@@ -8296,12 +8296,12 @@ if (window.NATIVE) {
       <div class="lhd">${ICON}<b>${tr('¿Qué quieres aprender?', 'What do you want to learn?')}</b><button data-a="cancel" title="Esc">${tr('Cancelar', 'Cancel')}</button></div>
       <div class="lbody">
       <p class="lsub">${tr(`Revisé las ${score.tracks.length} pistas para ver dónde hay solos y quién los toca.`, `I went through the ${score.tracks.length} tracks to find the solos and who plays them.`)}</p>
-      <section><h6>${tr('Encontré esto', 'Found these')}</h6>
+      <section><h6>${tr('Encontré esto · toca uno para empezar', 'Found these · tap one to start')}</h6>
         ${S.length ? S.map((x, i) => `<button class="lsug${PK.sug === i ? ' on' : ''}" data-sug="${i}"><b>${esc(x.name)}${x.tracks.length > 1 ? ` <em>${x.tracks.length} ${tr('pistas', 'tracks')}</em>` : ''}</b><small>${sugText(x)}</small></button>`).join('')
           : `<small class="lmut">${tr('No encontré solos claros en esta canción. Elige una parte o marca compases en el mapa.', 'No clear solos in this song. Pick a section or mark bars on the map.')}</small>`}
       </section>
-      ${ps.length ? `<section><h6>${tr('Partes de la canción', 'Song sections')}</h6><div class="lparts">${ps.map(p => `<button data-part="${p.b1 + 1}-${p.b2 + 1}" data-n="${esc(p.name)}" class="${sel && sel.b1 === p.b1 + 1 && sel.b2 === p.b2 + 1 ? 'on' : ''}">${esc(p.name)}</button>`).join('')}</div></section>` : ''}
-      <section><h6>${tr('O elige tú', 'Or choose yourself')}</h6><small class="lmut">${tr('Arrastra sobre el mapa para marcar compases. Haz clic en el nombre de una pista para sumarla o quitarla.', 'Drag over the map to mark bars. Click a track name to add or remove it.')}</small></section>
+      ${ps.length ? `<section><h6>${tr('O una parte de la canción', 'Or a song section')}</h6><div class="lparts">${ps.map(p => `<button data-part="${p.b1 + 1}-${p.b2 + 1}" data-n="${esc(p.name)}" class="${sel && sel.b1 === p.b1 + 1 && sel.b2 === p.b2 + 1 ? 'on' : ''}">${esc(p.name)}</button>`).join('')}</div></section>` : ''}
+      <section><h6>${tr('O elige tú', 'Or choose yourself')}</h6><small class="lmut">${tr('Arrastra sobre el mapa para marcar compases y aprieta «Aprender esto» abajo. Haz clic en el nombre de una pista para sumarla o quitarla.', 'Drag over the map to mark bars, then press “Learn this” below. Click a track name to add or remove it.')}</small></section>
       </div>
       <div class="lfoot">
         ${sel ? `<div class="lselv">${selTxt}<div class="lchips">${chosen || `<small class="lmut">${tr('Elige al menos una pista en el mapa', 'Pick at least one track on the map')}</small>`}</div></div>` : ''}
@@ -8525,8 +8525,8 @@ if (window.NATIVE) {
     if (PK) closePicker(!!L);
     if (!L) return;
     const P = L.prev; L.on = false;
-    saveSession(); saveCfg(); addRecent();
-    if (!hard) {
+    try { saveSession(); saveCfg(); addRecent(); } catch (e) { console.error(e); }
+    try { if (!hard) {
       if (playing) api.pause();
       const had = undoMerge();
       api.playbackRange = P.range; api.isLooping = P.loop; $$('loop').classList.toggle('on', P.loopBtn);
@@ -8540,6 +8540,7 @@ if (window.NATIVE) {
       try { markTracks(); drawFretboard(); } catch (e) {}
       setSpeed(P.speed);
     } else { tabRestoring = false; clearHL(); api.playbackRange = null; setDisplay(false); }
+    } catch (e) { console.error(e); try { setDisplay(false); } catch (er) {} }
     L = null;
     showPanel(false);
     band.hidden = true; map.hidden = true;
@@ -8665,7 +8666,7 @@ if (window.NATIVE) {
     band.hidden = false;
     const mine = L.mine.length > 1 ? (merging() ? L.mine.map(tname).join(' + ') + ' · ' + tr('en una línea', 'in one line') : L.mine.map(tname).join(' + ') + ' · ' + tr('una sobre otra', 'stacked')) : tname(L.mine[0]);
     band.innerHTML = `<span class="lbt">${ICON}<span>${tr('Aprendiendo', 'Learning')} <b>${esc(L.r.name)}</b> · ${tr('compases', 'bars')} ${L.r.b1}–${L.r.b2}</span></span>
-      <span class="pill lmine">${esc(mine)}</span><span class="pill">${L.loops ? tr(`Vuelta ${L.loops}`, `Loop ${L.loops}`) + ' · ' : ''}${L.pct}%</span><span class="pill lmixp">${esc(mixLabel())}</span>
+      <span class="pill lmine" title="${esc(mine)}">${esc(mine)}</span><span class="pill">${L.loops ? tr(`Vuelta ${L.loops}`, `Loop ${L.loops}`) + ' · ' : ''}${L.pct}%</span><span class="pill lmixp">${esc(mixLabel())}</span>
       <span class="sp"></span><span class="keys">${tr('Espacio tocar · R repetir · ↑↓ velocidad', 'Space play · R repeat · ↑↓ speed')}</span>
       <button data-a="play" class="mOnlyL">${playing ? '❚❚' : '▶'}</button><button data-a="panel" class="mOnlyL">${tr('Ajustes', 'Settings')}</button><button data-a="exit" class="lback">← ${tr('Volver a la canción', 'Back to the song')} <kbd>Esc</kbd></button>`;
   }
@@ -8697,8 +8698,9 @@ if (window.NATIVE) {
   }
   panel.addEventListener('click', e => {
     const b = e.target.closest('[data-a]'); if (b) { e.stopPropagation(); return act(b.dataset.a); }
-    const sg = e.target.closest('[data-sug]'); if (sg && PK) { pickSug(+sg.dataset.sug); renderPicker(); renderMap(); return; }
-    const pt = e.target.closest('[data-part]'); if (pt && PK) { const [a, z] = pt.dataset.part.split('-').map(Number); setSel(a, z, pt.dataset.n); stopPreview(); const r = barsRange(a, z); if (r) seek(r.s); renderPicker(); renderMap(); return; }
+    // un clic en un solo encontrado o en una parte entra directo
+    const sg = e.target.closest('[data-sug]'); if (sg && PK) { pickSug(+sg.dataset.sug, true); return learnFromPicker(); }
+    const pt = e.target.closest('[data-part]'); if (pt && PK) { const [a, z] = pt.dataset.part.split('-').map(Number); setSel(a, z, pt.dataset.n); return learnFromPicker(); }
     const rm = e.target.closest('[data-rm]'); if (rm) { e.stopPropagation(); toggleTrack(+rm.dataset.rm); return; }
     const s = e.target.closest('.lseg button'); if (!s || !L) return;
     const g = s.parentElement.dataset.g, v = s.dataset.v;
@@ -8754,6 +8756,11 @@ if (window.NATIVE) {
       recId = notRecent ? null : (path || name); curFileName = name || '';
       return lb.apply(this, arguments);
     };
+  }
+  // ir al inicio cierra el modo (si no, el panel de la izquierda queda puesto sobre el inicio)
+  if (typeof showWelcome === 'function') {
+    const sw = showWelcome;
+    showWelcome = function () { if (L || PK) { try { exit(); } catch (e) { console.error(e); } } return sw.apply(this, arguments); };
   }
   // teclas: la app las consulta primero (P abre; en el mapa: Enter, Esc; en la vista: R, ↑, ↓, Esc)
   function key(e) {
@@ -8880,7 +8887,8 @@ if (window.NATIVE) {
   #learnPanel .lneck { width:100%; margin:8px 0 6px; display:block; }
   #learnBand { flex:none; display:flex; align-items:center; gap:10px; padding:6px 10px 6px 14px; background:#2a2216; border-bottom:1px solid rgba(247,169,79,.35); font-size:13px; color:var(--txt); min-width:0; }
   #learnBand[hidden], #learnMap[hidden] { display:none; }
-  #learnBand .lbt { display:flex; align-items:center; gap:7px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  #learnBand .lbt { display:flex; align-items:center; gap:7px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:0 0 auto; max-width:45%; }
+  #learnBand .lmine { flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; }
   #learnBand .lbt svg { width:17px; height:17px; color:var(--acc2); flex:none; } #learnBand .lbt b { color:var(--acc2); }
   #learnBand .pill { background:rgba(0,0,0,.3); border-radius:20px; padding:3px 10px; font-size:12px; white-space:nowrap; }
   #learnBand .sp { flex:1; } #learnBand .keys { color:var(--mut); font-size:11.5px; white-space:nowrap; }
