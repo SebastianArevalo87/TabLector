@@ -1,12 +1,12 @@
 {
-    "version": "1.6.1",
+    "version": "1.7.0",
     "description": "Open and play .gp, .gp3, .gp4, .gp5, .gpx and MusicXML tabs: change the speed and the key, loop sections and balance the instruments.",
     "homepage": "https://sebastianarevalo87.github.io/TabLector/en/",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/SebastianArevalo87/TabLector/releases/download/v1.6.1/TabLector-Setup-1.6.1.exe#/dl.7z",
-            "hash": "8141a2ba504b71b25d93148d7de5f3192f9bf87fb197fbadeb6d914b675d3220"
+            "url": "https://github.com/SebastianArevalo87/TabLector/releases/download/v1.7.0/TabLector-Setup-1.7.0.exe#/dl.7z",
+            "hash": "b0e9a51d3526fe7fc6ced8941ef8acf0d6b5c479e67bc8b9d09014c738e31c38"
         }
     },
     "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
