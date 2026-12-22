@@ -266,6 +266,11 @@
   .mob #eqPanel { right:0; }
   #eqPanel .row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
   #eqPanel .row b, #eqPanel .head b { font-size:12.5px; white-space:nowrap; }
+  #eqPanel .devs { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
+  #eqPanel .devs .row select { flex:0 1 215px; width:215px; min-width:0; text-overflow:ellipsis; }
+  #eqPanel .devs small { display:block; color:var(--mut); font-size:11.5px; line-height:1.4; } #eqPanel .devs small[hidden] { display:none; }
+  html:not(.mob) #eqPanel { max-height:calc(100vh - 90px); overflow:auto; }
+  #devAsk { width:100%; margin-bottom:8px; }
   #eqPanel .head { display:flex; align-items:center; gap:8px; margin:14px 0 10px; padding-top:12px; border-top:1px solid var(--line); }
   #eqPanel .head b { flex:1; }
   .master { display:flex; align-items:center; gap:6px; }
@@ -799,6 +804,12 @@
       </select>
     </div>
     <input type="file" id="sfFile" accept=".sf2,.sf3" hidden>
+    <div class="devs">
+      <div class="row"><b>Salida</b><select id="devOut" title="Por dónde suena TabLector: parlantes, audífonos…"></select></div>
+      <div class="row"><b>Micrófono</b><select id="devIn" title="Micrófono que usan el afinador y las prácticas que escuchan"></select></div>
+      <button id="devAsk" hidden>Mostrar mis dispositivos</button>
+      <small id="devHint" hidden></small>
+    </div>
     <div class="head">
       <b>Ecualizador</b>
       <select id="eqPreset" title="Ajustes rápidos">
@@ -936,6 +947,112 @@
 </div>
 
 <script>
+// ---------- Micrófono y salida elegidos en Sonido (valen para toda la app) ----------
+// Salida: todos los AudioContext (el de alphaTab, el de TLAudio y el de cada herramienta) se anotan aquí
+// al crearse y suenan por el dispositivo elegido. Micrófono: todos lo piden con TLDev.mic().
+// Si el dispositivo elegido no está conectado se usa el del sistema, y vuelve solo al reconectarlo.
+window.TLDev = (() => {
+  const pref = { in: null, out: null }; // { id, label } o null = el del sistema
+  try { const p = JSON.parse(localStorage.getItem('audioDev') || '{}'); for (const k of ['in', 'out']) if (p[k] && p[k].id) pref[k] = p[k]; } catch (e) {}
+  const save = () => { try { localStorage.setItem('audioDev', JSON.stringify(pref)); } catch (e) {} };
+  const md = navigator.mediaDevices, Native = window.AudioContext;
+  const canIn = !!(md && md.getUserMedia), canOut = !!(md && Native && 'setSinkId' in Native.prototype);
+  const list = { in: [], out: [] }, sys = { in: '', out: '' };
+  let named = false;   // el navegador ya muestra los nombres (en la web, solo después de dar permiso de micrófono)
+  let sink = '';       // salida que ya se comprobó que funciona
+  let outErr = false, lost = false;
+  const cbs = [], emit = ev => cbs.forEach(f => { try { f(ev); } catch (e) { console.warn(e); } });
+
+  // el elegido, buscado por id y, si el navegador le cambió el id, por nombre
+  function match(k) { const p = pref[k]; return p ? list[k].find(d => d.id === p.id) || list[k].find(d => p.label && d.label === p.label) || null : null; }
+  const missing = k => !!pref[k] && named && !match(k);
+  const want = k => { if (!pref[k] || missing(k)) return ''; const m = match(k); return m ? m.id : pref[k].id; };
+
+  // ── salida ──
+  const ctxs = new Set();
+  let q = Promise.resolve();
+  function applyOut() {
+    if (!canOut) return q;
+    return q = q.then(async () => {
+      const id = want('out'); let bad = false;
+      for (const ref of [...ctxs]) {
+        const c = ref.deref(); if (!c || c.state === 'closed') { ctxs.delete(ref); continue; }
+        if (c.sinkId === id) continue;
+        try { await c.setSinkId(id); } catch (e) {
+          if (!id || c.state === 'closed') continue;
+          bad = true; try { await c.setSinkId(''); } catch (x) {}
+        }
+      }
+      sink = bad ? '' : id; outErr = bad;
+      emit('change');
+    });
+  }
+  if (canOut) {
+    window.AudioContext = class AudioContext extends Native {
+      constructor(o) { super(sink ? { ...o, sinkId: sink } : o); ctxs.add(new WeakRef(this)); if (want('out') !== sink) applyOut(); }
+    };
+  }
+
+  // ── micrófono ──
+  const live = new Set(); // { stream, asked, restart }
+  const isLive = x => x.stream.getAudioTracks().some(t => t.readyState === 'live');
+  // Como getUserMedia, pero con el micrófono elegido. restart: cómo reinicia su escucha esa herramienta si cambia.
+  async function mic(opts, restart) {
+    const id = want('in'); let stream;
+    try { stream = await md.getUserMedia({ audio: id ? { ...opts, deviceId: { exact: id } } : opts }); }
+    catch (e) {
+      if (!id || (e.name !== 'OverconstrainedError' && e.name !== 'NotFoundError')) throw e;
+      stream = await md.getUserMedia({ audio: opts });
+    }
+    const x = { stream, asked: id, restart }; live.add(x);
+    // 'ended' solo llega si se desconectó (no cuando la herramienta lo suelta)
+    stream.getAudioTracks().forEach(t => t.addEventListener('ended', () => { if (live.delete(x)) refresh().then(restart); }));
+    if (!named) refresh();
+    return stream;
+  }
+  function syncMics() {
+    const id = want('in');
+    for (const x of [...live]) { if (!isLive(x)) live.delete(x); else if (x.asked !== id) { live.delete(x); x.restart(); } }
+  }
+
+  // ── lista de dispositivos ──
+  async function refresh() {
+    if (!md || !md.enumerateDevices) return;
+    let ds; try { ds = await md.enumerateDevices(); } catch (e) { return; }
+    const was = missing('out');
+    named = ds.some(d => d.label);
+    for (const [k, kind] of [['in', 'audioinput'], ['out', 'audiooutput']]) {
+      const all = ds.filter(d => d.kind === kind), def = all.find(d => d.deviceId === 'default');
+      sys[k] = def ? def.label.replace(/^[^-]+ - /, '') : '';
+      list[k] = all.filter(d => d.deviceId && d.label && d.deviceId !== 'default' && d.deviceId !== 'communications').map(d => ({ id: d.deviceId, label: d.label }));
+      const m = match(k); if (m && m.id !== pref[k].id) { pref[k] = m; save(); }
+    }
+    lost = missing('out') && !was;
+    if (lost && sink) emit('lost');
+    syncMics();
+    await applyOut();
+  }
+  // la web no da los nombres sin permiso de micrófono: se pide y se suelta al tiro
+  async function ask() {
+    try {
+      try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
+      const s = await md.getUserMedia({ audio: true });
+      await refresh(); s.getTracks().forEach(t => t.stop());
+      return true;
+    } catch (e) { return false; }
+    finally { try { if (navigator.audioSession && ![...live].some(isLive)) navigator.audioSession.type = 'playback'; } catch (e) {} }
+  }
+  function choose(k, id) {
+    const d = list[k].find(x => x.id === id); pref[k] = d || null; save();
+    if (k === 'in') { syncMics(); emit('change'); return Promise.resolve(); }
+    return applyOut();
+  }
+  if (md && md.addEventListener) md.addEventListener('devicechange', refresh);
+  refresh();
+  return { canIn, canOut, list, sys, pref, match, missing, mic, refresh, ask, choose, on: f => cbs.push(f),
+    get named() { return named; }, get outErr() { return outErr; }, get sinks() { return [...ctxs].map(r => r.deref()).filter(c => c && c.state !== 'closed').map(c => c.sinkId); } };
+})();
+
 // ---------- Sonido de las prácticas: un solo volumen, nada suena solo y de a un sonido a la vez ----------
 // Cada herramienta pide un "bus" con TLAudio.start(dueño, ctx, alParar) justo cuando la persona aprieta ▶.
 // Pedir un bus corta lo que estaba sonando (de otra herramienta o de la misma) y pausa la canción.
@@ -1287,6 +1404,18 @@ const I18N_EN = {
   'GeneralUser GS (realista)': 'GeneralUser GS (realistic)',
   'Cargar .sf2…': 'Load .sf2…',
   'Ecualizador': 'Equalizer',
+  // micrófono y salida
+  'Salida': 'Output', 'Micrófono': 'Microphone', 'Mostrar mis dispositivos': 'Show my devices',
+  'Por dónde suena TabLector: parlantes, audífonos…': 'Where TabLector plays: speakers, headphones…',
+  'Micrófono que usan el afinador y las prácticas que escuchan': 'Microphone used by the tuner and the exercises that listen',
+  'Del sistema': 'System default', 'Del sistema ({0})': 'System default ({0})', '{0} (no conectado)': '{0} (not connected)',
+  'Para mostrar tus dispositivos, el navegador pide permiso de micrófono. No se graba nada.': 'To show your devices, the browser asks for microphone permission. Nothing is recorded.',
+  'No se pudo usar esa salida. Suena por la del sistema.': 'That output could not be used. Playing through the system default.',
+  'La salida que elegiste no está conectada. Suena por la del sistema.': 'The output you chose is not connected. Playing through the system default.',
+  'El micrófono que elegiste no está conectado. Se usa el del sistema.': 'The microphone you chose is not connected. Using the system default.',
+  'En este equipo la salida se elige en el sistema, no en la app.': 'On this device the output is chosen in the system, not in the app.',
+  'Este navegador no deja elegir la salida: cámbiala en el sonido del sistema, o usa Chrome o Edge.': 'This browser can’t choose the output: change it in the system sound settings, or use Chrome or Edge.',
+  'Se desconectó la salida de audio': 'The audio output was disconnected',
   'Plano': 'Flat',
   'Guitarra al frente': 'Guitar up front',
   'Más graves': 'More bass',
@@ -3291,7 +3420,7 @@ async function tunStartMic() {
     let src;
     if (tun.sim) { src = tun.ctx.createOscillator(); src.type = 'sawtooth'; src.frequency.value = tun.sim; src.start(); }
     else {
-      tun.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      tun.stream = await TLDev.mic({ echoCancellation: false, noiseSuppression: false, autoGainControl: false }, () => { tunStop(); tunStartMic(); });
       src = tun.ctx.createMediaStreamSource(tun.stream);
     }
     tun.src = src;
@@ -3338,6 +3467,44 @@ new MutationObserver(() => tunOpen(!$('tunerPanel').hidden)).observe($('tunerPan
 document.addEventListener('visibilitychange', () => { if (document.hidden && !$('tunerPanel').hidden) closePops(); });
 $('wTuner').onclick = e => { e.stopPropagation(); togglePop('tunerBtn'); };
 $('wMetro').onclick = e => { e.stopPropagation(); togglePop('metro'); };
+
+// ---------- micrófono y salida (Sonido) ----------
+const DEV_SEL = { out: 'devOut', in: 'devIn' };
+const devLabel = l => l.replace(/ \([0-9a-f]{4}:[0-9a-f]{4}\)$/i, ''); // sin el código USB que agrega el navegador
+function devPaint() {
+  for (const k of ['out', 'in']) {
+    const sel = $(DEV_SEL[k]), can = k === 'out' ? TLDev.canOut : TLDev.canIn, p = TLDev.pref[k], m = TLDev.match(k), sys = devLabel(TLDev.sys[k]);
+    const opts = [new Option(sys ? T('Del sistema ({0})', sys) : T('Del sistema'), '')];
+    if (can) {
+      TLDev.list[k].forEach(d => opts.push(new Option(devLabel(d.label), d.id)));
+      if (p && !m) opts.push(new Option(TLDev.named ? T('{0} (no conectado)', devLabel(p.label)) : devLabel(p.label), p.id));
+    }
+    sel.replaceChildren(...opts); sel.value = can && p ? (m || p).id : ''; sel.disabled = opts.length < 2;
+  }
+  $('devAsk').hidden = TLDev.named || !TLDev.canIn;
+  const apple = /iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const phone = apple || /Android/.test(navigator.userAgent);
+  $('devHint').textContent = !$('devAsk').hidden ? T('Para mostrar tus dispositivos, el navegador pide permiso de micrófono. No se graba nada.')
+    : TLDev.outErr ? T('No se pudo usar esa salida. Suena por la del sistema.')
+    : TLDev.missing('out') ? T('La salida que elegiste no está conectada. Suena por la del sistema.')
+    : TLDev.missing('in') ? T('El micrófono que elegiste no está conectado. Se usa el del sistema.')
+    : phone && $('devOut').disabled ? T('En este equipo la salida se elige en el sistema, no en la app.')
+    : !TLDev.canOut ? T('Este navegador no deja elegir la salida: cámbiala en el sonido del sistema, o usa Chrome o Edge.') : '';
+  $('devHint').hidden = !$('devHint').textContent;
+}
+$('devOut').onchange = e => TLDev.choose('out', e.target.value);
+$('devIn').onchange = e => TLDev.choose('in', e.target.value);
+$('devAsk').onclick = async () => {
+  if (await TLDev.ask()) return devPaint();
+  $('devHint').hidden = false; $('devHint').textContent = T('No se pudo usar el micrófono. Revisa el permiso del micrófono para TabLector e inténtalo de nuevo.');
+};
+TLDev.on(ev => {
+  // se desconectó la salida elegida: se pausa, para que no siga sonando de sorpresa por los parlantes
+  if (ev === 'lost') { if (playing) api.pause(); if (mtRun.on) mtStop(); TLAudio.stopAll(); osd(T('Se desconectó la salida de audio')); }
+  else devPaint();
+});
+new MutationObserver(() => { if (!$('eqPanel').hidden) { devPaint(); TLDev.refresh(); } }).observe($('eqPanel'), { attributes: true, attributeFilter: ['hidden'] });
+devPaint();
 
 // ---------- versión PC (Electron) ----------
 const PC = window.lectorPC;
@@ -4343,7 +4510,7 @@ if (window.NATIVE) {
       let src;
       if (mic.sim) { src = c.createOscillator(); src.type = 'sawtooth'; src.frequency.value = hz(mic.sim); src.start(); mic.osc = src; }
       else {
-        mic.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+        mic.stream = await TLDev.mic({ echoCancellation: false, noiseSuppression: false, autoGainControl: false }, () => { micStop(); micStart(); });
         src = c.createMediaStreamSource(mic.stream);
       }
       mic.src = src; mic.an = c.createAnalyser(); mic.an.fftSize = 4096; src.connect(mic.an);
@@ -5238,7 +5405,7 @@ if (window.NATIVE) {
     try {
       const c = actx(); await c.resume();
       try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
-      mic.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false } });
+      mic.stream = await TLDev.mic({ echoCancellation: true, noiseSuppression: false, autoGainControl: false }, () => { micStop(); micStart(); });
       mic.src = c.createMediaStreamSource(mic.stream);
       mic.proc = c.createScriptProcessor(512, 1, 1);
       mic.sink = c.createGain(); mic.sink.gain.value = 0;
@@ -6156,7 +6323,7 @@ if (window.NATIVE) {
     if (mic.sim) { mic.timer = setInterval(micTick, 90); return; }
     try {
       const c = actx();
-      mic.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      mic.stream = await TLDev.mic({ echoCancellation: false, noiseSuppression: false, autoGainControl: false }, () => { micStop(); micStart(); });
       mic.src = c.createMediaStreamSource(mic.stream); mic.an = c.createAnalyser(); mic.an.fftSize = 16384; mic.an.smoothingTimeConstant = 0.5;
       mic.src.connect(mic.an); mic.buf = new Float32Array(mic.an.frequencyBinCount); mic.td = new Float32Array(2048);
       mic.timer = setInterval(micTick, 90);
@@ -7586,7 +7753,7 @@ if (window.NATIVE) {
     try {
       const c = actx(); await c.resume();
       try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
-      M.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false } });
+      M.stream = await TLDev.mic({ echoCancellation: true, noiseSuppression: false, autoGainControl: false }, () => { micStop(); micStart(); });
       M.src = c.createMediaStreamSource(M.stream);
       const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 250;
       M.proc = c.createScriptProcessor(512, 1, 1); M.sink = c.createGain(); M.sink.gain.value = 0;
