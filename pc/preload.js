@@ -10,6 +10,8 @@ contextBridge.exposeInMainWorld('lectorPC', {
   savedSoundFont: () => ipcRenderer.invoke('saved-soundfont'),
   onOpenFile: cb => ipcRenderer.on('open-file', (_e, f) => cb(f)),
   onMenu: cb => ipcRenderer.on('menu', (_e, action) => cb(action)),
+  // Qué está activo, para las marcas del menú de la ventana
+  menuState: s => ipcRenderer.send('menu-state', s),
   // Actualizaciones desde GitHub Releases
   checkUpdates: () => ipcRenderer.invoke('update-check'),
   // true si es la versión de Microsoft Store (se actualiza sola desde la Store)

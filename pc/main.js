@@ -133,48 +133,102 @@ async function downloadUpdate() {
   try { await autoUpdater.downloadUpdate(); } catch (e) { sendUpdate({ status: 'error', message: String(e.message || e).split('\n')[0] }); }
 }
 
+// Lo que la ventana informa para las marcas del menú y lo que necesita una canción abierta.
+let menuState = { song: false, tunings: [] };
+const NEEDS_SONG = ['print', 'midi', 'wav', 'gp', 'playPause', 'stop', 'loop', 'faster', 'slower', 'learn', 'toneUp', 'toneDown', 'toneReset', 'viewOpts', 'info'];
+function syncMenu() {
+  const menu = Menu.getApplicationMenu(); if (!menu) return;
+  const set = (id, k, v) => { const it = menu.getMenuItemById(id); if (it) it[k] = v; };
+  NEEDS_SONG.forEach(id => set(id, 'enabled', !!menuState.song));
+  ['loop', 'countin', 'metroTab', 'fretboard'].forEach(id => set(id, 'checked', !!menuState[id]));
+  ['stave', 'layout', 'paper', 'myTun'].forEach(k => set(k + ':' + menuState[k], 'checked', true));
+}
+function recentItems() {
+  const list = (readConfig().recent || []).filter(e => fs.existsSync(e.path)).slice(0, 10);
+  if (!list.length) return [{ label: L('No hay tablaturas recientes', 'No recent tabs'), enabled: false }];
+  return list.map(e => ({ label: ([e.title, e.artist].filter(Boolean).join(' – ') || e.name).replace(/&/g, '&&'), click: () => openPath(e.path) }));
+}
+
 function buildMenu() {
   const send = (action) => () => win && win.webContents.send('menu', action);
+  const item = (action, es, en, more) => ({ id: action, label: L(es, en), click: send(action), ...more });
+  const key = accelerator => ({ accelerator, registerAccelerator: false }); // la tecla la maneja la ventana
+  const check = (action, es, en, more) => item(action, es, en, { type: 'checkbox', ...more });
+  const radio = (action, es, en) => item(action, es, en, { type: 'radio' });
+  const sep = { type: 'separator' };
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: L('Archivo', 'File'), submenu: [
       { label: L('Abrir…', 'Open…'), accelerator: 'CmdOrCtrl+O', click: showOpenDialog },
-      { label: L('Inicio (recientes)', 'Home (recent files)'), click: send('home') },
-      { label: L('Practicar escalas…', 'Practice scales…'), click: send('scales') },
-      { label: L('Acordes y rasgueo…', 'Chords and strumming…'), click: send('chords') },
-      { label: L('Barridos (sweep picking)…', 'Sweep picking…'), click: send('sweep') },
-      { label: L('Aprender las notas del mástil…', 'Learn the notes on the neck…'), click: send('notes') },
-      { label: L('Practicar ritmo…', 'Practice rhythm…'), click: send('rhythm') },
-      { label: L('Mi progreso…', 'My progress…'), click: send('progress') },
-      { type: 'separator' },
-      { label: L('Imprimir o guardar como PDF…', 'Print or save as PDF…'), accelerator: 'CmdOrCtrl+P', registerAccelerator: false, click: send('print') },
-      { label: L('Descargar MIDI…', 'Download MIDI…'), click: send('midi') },
-      { label: L('Exportar audio (WAV)…', 'Export audio (WAV)…'), click: send('wav') },
-      { label: L('Guardar como archivo .gp…', 'Save as .gp file…'), click: send('gp') },
-      { type: 'separator' },
+      { label: L('Abrir reciente', 'Open recent'), submenu: recentItems() },
+      item('home', 'Inicio', 'Home'),
+      sep,
+      item('print', 'Imprimir o guardar como PDF…', 'Print or save as PDF…', key('CmdOrCtrl+P')),
+      item('midi', 'Descargar MIDI…', 'Download MIDI…'),
+      item('wav', 'Exportar audio (WAV)…', 'Export audio (WAV)…'),
+      item('gp', 'Guardar como archivo .gp…', 'Save as .gp file…'),
+      sep,
       { label: L('Salir', 'Exit'), role: 'quit' }
     ] },
     { label: L('Reproducción', 'Playback'), submenu: [
-      { label: L('Reproducir / Pausa', 'Play / Pause'), accelerator: 'Space', registerAccelerator: false, click: send('playPause') },
-      { label: L('Detener', 'Stop'), accelerator: 'CmdOrCtrl+.', click: send('stop') }
+      item('playPause', 'Reproducir / Pausa', 'Play / Pause', key('Space')),
+      item('stop', 'Detener', 'Stop', { accelerator: 'CmdOrCtrl+.' }),
+      sep,
+      item('faster', 'Más rápido (5 BPM)', 'Faster (5 BPM)', key('Plus')),
+      item('slower', 'Más lento (5 BPM)', 'Slower (5 BPM)', key('-')),
+      sep,
+      check('loop', 'Repetir', 'Loop', key('L')),
+      check('countin', 'Cuenta antes de empezar', 'Count-in', key('C')),
+      check('metroTab', 'Metrónomo con la tablatura', 'Metronome with the tab', key('M')),
+      sep,
+      item('learn', 'Aprender una parte…', 'Learn a section…', key('P'))
     ] },
-    { label: L('Tono', 'Key'), submenu: [
-      { label: L('Subir medio tono', 'Up a half step'), accelerator: 'CmdOrCtrl+Up', click: send('toneUp') },
-      { label: L('Bajar medio tono', 'Down a half step'), accelerator: 'CmdOrCtrl+Down', click: send('toneDown') },
-      { label: L('Tono original', 'Original key'), accelerator: 'CmdOrCtrl+0', click: send('toneReset') }
+    { label: L('Afinación', 'Tuning'), submenu: [
+      { label: L('Mi guitarra está en', 'My guitar is in'), submenu: menuState.tunings.length
+        ? menuState.tunings.map(([v, label]) => ({ id: 'myTun:' + v, label, type: 'radio', click: send('myTun:' + v) }))
+        : [{ label: '…', enabled: false }] },
+      sep,
+      { label: L('Cambiar el tono (mueve los trastes)', 'Change the key (moves the frets)'), enabled: false },
+      item('toneUp', 'Subir medio tono', 'Up a half step', { accelerator: 'CmdOrCtrl+Up' }),
+      item('toneDown', 'Bajar medio tono', 'Down a half step', { accelerator: 'CmdOrCtrl+Down' }),
+      item('toneReset', 'Tono original', 'Original key', { accelerator: 'CmdOrCtrl+0' })
+    ] },
+    { label: L('Practicar', 'Practice'), submenu: [
+      item('tool:scales', 'Escalas', 'Scales'),
+      item('tool:chords', 'Acordes y rasgueo', 'Chords and strumming'),
+      item('tool:sweep', 'Barridos', 'Sweep picking'),
+      item('tool:notes', 'Notas del mástil', 'Notes on the neck'),
+      item('tool:rhythm', 'Ritmo', 'Rhythm'),
+      sep,
+      item('tool:tuner', 'Afinador', 'Tuner', key('T')),
+      item('tool:metro', 'Metrónomo', 'Metronome'),
+      sep,
+      item('tool:progress', 'Mi progreso', 'My progress')
     ] },
     { label: L('Ver', 'View'), submenu: [
-      { label: L('Acercar', 'Zoom in'), accelerator: 'CmdOrCtrl+=', click: send('zoomIn') },
-      { label: L('Alejar', 'Zoom out'), accelerator: 'CmdOrCtrl+-', click: send('zoomOut') },
-      { type: 'separator' },
-      { label: L('Mostrar / ocultar mástil', 'Show / hide fretboard'), accelerator: 'F', registerAccelerator: false, click: send('fretboard') },
-      { type: 'separator' },
+      radio('stave:default', 'Partitura y tablatura', 'Score and tab'),
+      radio('stave:tab', 'Solo tablatura', 'Tab only'),
+      radio('stave:score', 'Solo partitura', 'Score only'),
+      sep,
+      radio('layout:page', 'Avanza hacia abajo', 'Down the page'),
+      radio('layout:horizontal', 'Avanza hacia el lado', 'Sideways'),
+      sep,
+      radio('paper:dark', 'Hoja oscura', 'Dark sheet'),
+      radio('paper:light', 'Hoja clara', 'Light sheet'),
+      sep,
+      item('zoomIn', 'Acercar', 'Zoom in', { accelerator: 'CmdOrCtrl+=' }),
+      item('zoomOut', 'Alejar', 'Zoom out', { accelerator: 'CmdOrCtrl+-' }),
+      item('viewOpts', 'Más opciones de vista…', 'More view options…'),
+      item('info', 'Información de la tablatura', 'About this tab', key('I')),
+      sep,
+      check('fretboard', 'Mástil', 'Fretboard', key('F')),
+      sep,
       { label: L('Idioma', 'Language'), submenu: [
         { label: 'Español', type: 'radio', checked: lang === 'es', click: send('lang-es') },
         { label: 'English', type: 'radio', checked: lang === 'en', click: send('lang-en') }
       ] },
-      { type: 'separator' },
       { label: L('Pantalla completa', 'Full screen'), role: 'togglefullscreen' },
-      { label: L('Herramientas de desarrollo', 'Developer tools'), role: 'toggleDevTools' }
+      // solo al ejecutarla desde el código
+      ...(app.isPackaged ? [] : [{ label: L('Herramientas de desarrollo', 'Developer tools'), role: 'toggleDevTools' }])
     ] },
     { label: L('Ayuda', 'Help'), submenu: [
       ...(IS_STORE ? [] : [{ label: L('Buscar actualizaciones…', 'Check for updates…'), click: send('checkUpdates') }]),
@@ -191,6 +245,7 @@ function buildMenu() {
       }).then(r => { if (r.response === 1) shell.openExternal(donateUrl()); }) }
     ] }
   ]));
+  syncMenu();
 }
 
 function createWindow() {
@@ -250,15 +305,21 @@ if (!app.requestSingleInstanceLock()) {
       const c = readConfig();
       c.recent = [{ path: r.path, name: r.name || path.basename(r.path), title: r.title || '', artist: r.artist || '', time: Date.now() },
         ...(c.recent || []).filter(x => x.path !== r.path)].slice(0, RECENT_MAX);
-      writeConfig(c);
+      writeConfig(c); buildMenu();
     });
-    ipcMain.handle('recent-remove', (_e, id) => { const c = readConfig(); c.recent = (c.recent || []).filter(x => x.path !== id); writeConfig(c); });
-    ipcMain.handle('recent-clear', () => { const c = readConfig(); c.recent = []; writeConfig(c); app.clearRecentDocuments(); });
+    ipcMain.handle('recent-remove', (_e, id) => { const c = readConfig(); c.recent = (c.recent || []).filter(x => x.path !== id); writeConfig(c); buildMenu(); });
+    ipcMain.handle('recent-clear', () => { const c = readConfig(); c.recent = []; writeConfig(c); app.clearRecentDocuments(); buildMenu(); });
     ipcMain.handle('recent-open', (_e, id) => fs.existsSync(id) ? openPath(id) === true : false);
     ipcMain.handle('set-lang', (_e, l) => {
       const v = l === 'en' ? 'en' : 'es';
       if (v === lang) return;
       lang = v; writeConfig({ ...readConfig(), lang }); buildMenu();
+    });
+    ipcMain.on('menu-state', (_e, s) => {
+      if (!s || !Array.isArray(s.tunings)) return;
+      const rebuild = JSON.stringify(s.tunings) !== JSON.stringify(menuState.tunings);
+      menuState = s;
+      if (rebuild) buildMenu(); else syncMenu();
     });
     ipcMain.handle('update-install', () => { if (autoUpdater && !IS_STORE) autoUpdater.quitAndInstall(); });
 
