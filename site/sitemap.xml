@@ -33,4 +33,32 @@
     <lastmod>2026-12-08</lastmod>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://sebastianarevalo87.github.io/TabLector/acordes/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sebastianarevalo87.github.io/TabLector/acordes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sebastianarevalo87.github.io/TabLector/en/chords/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sebastianarevalo87.github.io/TabLector/en/chords/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sebastianarevalo87.github.io/TabLector/acordes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sebastianarevalo87.github.io/TabLector/en/chords/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sebastianarevalo87.github.io/TabLector/escalas/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sebastianarevalo87.github.io/TabLector/escalas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sebastianarevalo87.github.io/TabLector/en/scales/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sebastianarevalo87.github.io/TabLector/en/scales/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sebastianarevalo87.github.io/TabLector/escalas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sebastianarevalo87.github.io/TabLector/en/scales/"/>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>

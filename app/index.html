@@ -10613,5 +10613,58 @@ if (window.NATIVE) {
   paint();
 })();
 </script>
+<script>
+// ---------- links directos a una práctica (los usan las páginas del sitio) ----------
+// #acordes · #acordes/ver/Am · #acordes/cambios/C-Am · #acordes/rasgueo/2 · #escalas · #escalas/dorica/D · #escalas/mastil/pentMenor/A
+// En inglés: #chords, see, changes, strumming, #scales, neck. Los acordes y las tonalidades van siempre en cifrado (C, F#m, Bb7).
+(function () {
+  const TOOL = { acordes: 'chords', chords: 'chords', escalas: 'scales', scales: 'scales', barridos: 'sweep', sweep: 'sweep', notas: 'notes', notes: 'notes', ritmo: 'rhythm', rhythm: 'rhythm' };
+  const EN = ['chords', 'scales', 'sweep', 'notes', 'rhythm'];
+  function chords(what, arg) {
+    const C = window.TabLectorChords, cfg = C.cfg;
+    const chord = n => { const c = C.parseChordName(n); return c && C.voicings(c.r, c.t).length ? c : null; };
+    if (what === 'ver' || what === 'see') {
+      const c = chord(arg);
+      cfg.tab = 'lib'; if (c) Object.assign(cfg, { r: c.r, t: c.t, vi: 0 });
+    } else if (what === 'cambios' || what === 'changes') {
+      cfg.tab = 'prac'; cfg.mode = 'chg';
+      const pair = String(arg || '').split('-').map(chord);
+      if (pair.length === 2 && pair[0] && pair[1]) {
+        const keys = pair.map(c => c.r + ':' + c.t + ':0'), basic = ['4:', '4:m', '9:', '9:m', '2:', '2:m', '7:', '0:'].map(k => k + ':0');
+        cfg.set = keys.every(k => basic.includes(k)) ? 'basic' : 'hand';
+        if (cfg.set === 'hand') cfg.hand = [...new Set(cfg.hand.concat(keys))]; // se suman a los que ya había marcado
+        cfg.pair = keys;
+      }
+    } else if (what === 'rasgueo' || what === 'strumming') {
+      cfg.tab = 'strum'; if (/^[0-7]$/.test(arg || '')) cfg.pat = +arg;
+    } else cfg.tab = 'lib';
+    TLNav.openTool('chords');
+  }
+  function scales(what, a, b) {
+    const S = window.TabLectorScales, neck = what === 'mastil' || what === 'neck';
+    const [id, key] = neck ? [a, b] : [what, a];
+    const sc = S.SCALES.find(s => s.id === id), k = TabLectorChords.parseChordName(key || '');
+    if (sc) S.sel.sc = sc.id;
+    if (k) S.sel.pc = k.r;
+    if (TLScaleLearn.isOpen()) TLScaleLearn.close(true); // si estaba aprendiendo otra, el catálogo parte limpio
+    TLNav.openTool('scales');
+    if (neck) TLScaleLearn.open(sc ? sc.id : 'pentMenor', k ? k.r : 9, 0);
+  }
+  function go() {
+    let p; try { p = decodeURIComponent(location.hash.slice(1)).split('/'); } catch (e) { return; }
+    const tool = Object.prototype.hasOwnProperty.call(TOOL, p[0]) && TOOL[p[0]];
+    if (!tool) return;
+    // la primera visita sigue el idioma de la página de la que viene
+    const lang = EN.includes(p[0]) ? 'en' : 'es';
+    if (!localStorage.getItem('lang') && LANG !== lang) setLang(lang);
+    if (tool === 'chords') chords(p[1], p[2]);
+    else if (tool === 'scales') scales(p[1], p[2], p[3]);
+    else TLNav.openTool(tool);
+    history.replaceState(null, '', location.pathname + location.search); // al recargar, la app parte normal
+  }
+  window.addEventListener('hashchange', go);
+  go();
+})();
+</script>
 </body>
 </html>
