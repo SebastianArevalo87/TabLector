@@ -92,6 +92,7 @@
   <symbol id="i-rhythm" viewBox="0 0 24 24"><path d="M5 18V8M10 18V5M15 18v-7M20 18V9"/><path d="M3 21h18"/></symbol>
   <symbol id="i-learn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
   <symbol id="i-progress" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
 </svg>
 
@@ -113,7 +114,7 @@
   <div class="hero">
     <div class="wrap">
       <div>
-        <a class="pill" href="#nuevo"><b>Nuevo 1.6</b> Barridos con reproductor, escalas por todo el mástil y sonido ordenado →</a>
+        <a class="pill" href="#nuevo"><b>Nuevo 1.8</b> Elige salida y micrófono, toca en tu afinación y conoce la tonalidad de cada canción →</a>
         <h1>Lee, escucha y practica tus <span>tablaturas</span></h1>
         <p class="lead">TabLector es un lector y reproductor de tablaturas gratis. Abre archivos <b>.gp, .gp5, .gpx</b> y <b>MusicXML</b> en Windows, Android o en línea desde el navegador: un cursor sigue cada nota, el mástil te muestra dónde tocarla y tú eliges el tempo, el tono y qué tramo repetir.</p>
         <div class="cta">
@@ -148,31 +149,25 @@
 
   <section id="nuevo" class="alt">
     <div class="wrap">
-      <span class="kicker">Nuevo en la versión 1.6</span>
-      <h2>Practica sin perderte</h2>
-      <p class="sub">Barridos rediseñados, la escala <b>por todo el mástil</b> y un sonido ordenado: un solo volumen en cada práctica, nada suena hasta que aprietas ▶ y nunca se juntan dos sonidos.</p>
+      <span class="kicker">Nuevo en la versión 1.8</span>
+      <h2>Más claro, y a tu manera</h2>
+      <p class="sub">Una barra con botones que dicen lo que hacen (Tempo, Afinación, Repetir, Aprender, Info, Sonido, Vista), un menú lateral que se pliega, y ahora eliges por dónde suena y con qué micrófono te escucha.</p>
       <div class="tabs rv">
         <div class="tlist" role="tablist">
-          <button class="tbtn on" role="tab" aria-selected="true" data-t="sweep"><span class="ico"><svg class="ic"><use href="#i-sweep"/></svg></span><h3>Barridos <span class="new">Mejorado</span></h3><p>Mástil completo, color por dedo y reproductor con pausa.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="scaleneck"><span class="ico"><svg class="ic"><use href="#i-scale"/></svg></span><h3>Escalas por todo el mástil <span class="new">Nuevo</span></h3><p>Cajas, uniones y recorridos de punta a punta.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="learn"><span class="ico"><svg class="ic"><use href="#i-learn"/></svg></span><h3>Aprender una parte <span class="new">Mejorado</span></h3><p>Encuentra el solo y arma tu línea compás a compás.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="chords"><span class="ico"><svg class="ic"><use href="#i-chords"/></svg></span><h3>Acordes y rasgueo</h3><p>Diagramas, rondas con micrófono, cambios y rasgueos.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="rhythm"><span class="ico"><svg class="ic"><use href="#i-rhythm"/></svg></span><h3>Ritmo</h3><p>Negras, corcheas, tresillos… sobre el mismo pulso.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="progress"><span class="ico"><svg class="ic"><use href="#i-progress"/></svg></span><h3>Mi progreso</h3><p>Tiempo, racha, calendario y en qué practicas.</p></button>
+          <button class="tbtn on" role="tab" aria-selected="true" data-t="sonido"><span class="ico"><svg class="ic"><use href="#i-sound"/></svg></span><h3>Elige salida y micrófono <span class="new">Nuevo</span></h3><p>Escucha solo por los audífonos y elige con qué micrófono te oye.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="afinacion"><span class="ico"><svg class="ic"><use href="#i-tuner"/></svg></span><h3>Mi afinación <span class="new">Nuevo</span></h3><p>La canción suena en la afinación de tu guitarra.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="info"><span class="ico"><svg class="ic"><use href="#i-info"/></svg></span><h3>Info de la canción <span class="new">Nuevo</span></h3><p>Tonalidad, escalas que sirven, notas y acordes.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="learn"><span class="ico"><svg class="ic"><use href="#i-learn"/></svg></span><h3>Aprender una parte <span class="new">Mejorado</span></h3><p>Selecciona compases, pulsa Aprender y a practicar.</p></button>
         </div>
         <div class="tview">
-          <div class="tpane" data-p="sweep"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-barridos.webp" width="1600" height="1000" loading="lazy" alt="Página Barridos de TabLector: arpegio de La menor en el mástil completo con colores por dedo, orden de las notas y la figura siguiente marcada, con la tablatura y la partitura debajo"></div>
-            <p class="cap"><b>Ve el barrido entero mientras suena.</b> Todas las posiciones del arpegio en el mástil completo, con cada nota coloreada según el dedo. Pausa y sigue desde donde quedaste, retrocede al inicio del acorde o avanza nota por nota. Debajo, la tablatura y la partitura con un cursor; en las secuencias te avisa cuál es la figura que viene.</p></div>
-          <div class="tpane" data-p="scaleneck" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-escalas-mastil.webp" width="1600" height="1000" loading="lazy" alt="Escalas en TabLector: la pentatónica menor de La por todo el mástil, con un recorrido en diagonal que cruza las cinco cajas y su tablatura"></div>
-            <p class="cap"><b>De las cajas a todo el mástil.</b> Aprende cada posición, cómo pasar de una a otra y recorridos de punta a punta en cuatro pasos, con la tablatura de cada frase. Al final, pruébate: ¿dónde más está esa nota? <a href="escalas/">Más sobre las escalas →</a></p></div>
-          <div class="tpane" data-p="learn" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-parte.webp" width="1600" height="1000" loading="lazy" alt="Aprender una parte en TabLector: el mapa de la canción con quién toca qué en cada compás y el tramo elegido marcado"></div>
-            <p class="cap"><b>Encuentra el solo y apréndelo.</b> TabLector revisa las pistas, te muestra dónde hay solos y un mapa de quién toca qué. Si la parte va repartida entre dos guitarras, eliges tu línea compás a compás; después la repite con la velocidad subiendo de a poco.</p></div>
-          <div class="tpane" data-p="chords" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-acordes.webp" width="1600" height="1000" loading="lazy" alt="Página Acordes y rasgueo de TabLector: teclado para elegir la nota, tipos de acorde y el diagrama de Do mayor con sus dedos"></div>
-            <p class="cap"><b>Cualquier acorde, en cualquier tonalidad.</b> Mira cómo se toca, con sus dedos y sus notas, practícalo en rondas (también tocando con el micrófono), cambia entre acordes con metrónomo y rasguea patrones que puedes abrir como tablatura. <a href="acordes/">Más sobre acordes y rasgueo →</a></p></div>
-          <div class="tpane" data-p="rhythm" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-ritmo.webp" width="1600" height="1000" loading="lazy" alt="Página Ritmo de TabLector: negras, corcheas, tresillos y semicorcheas en cuatro tiempos"></div>
-            <p class="cap"><b>Siente cada figura.</b> Pasa de negras a corcheas, tresillos o semicorcheas sobre el mismo pulso, con compases en silencio para ponerte a prueba. El micrófono te dice si vas a tiempo.</p></div>
-          <div class="tpane" data-p="progress" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-progreso.webp" width="1600" height="1000" loading="lazy" alt="Mi progreso en TabLector: tiempo practicado, días seguidos, calendario y minutos por herramienta"></div>
-            <p class="cap"><b>Mira cuánto avanzas.</b> Tiempo practicado, días seguidos, un calendario y en qué se te va el tiempo. La tarjeta <i>Hoy</i> del menú Practicar te recuerda tu racha, y puedes descargar tu progreso para guardarlo o pasarlo a otro equipo.</p></div>
+          <div class="tpane" data-p="sonido"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-sonido.webp" width="1600" height="1000" loading="lazy" alt="Panel Sonido de TabLector con la salida en Audífonos (USB), el micrófono USB elegido, el volumen y el ecualizador"></div>
+            <p class="cap"><b>Elige por dónde suena y con qué te escucha.</b> En <i>Sonido</i> eliges la salida (por ejemplo, solo los audífonos) y el micrófono para el afinador y los ejercicios que te escuchan, incluso mientras escuchan. TabLector recuerda tu elección, y si desconectas los audífonos pausa y vuelve al sonido del sistema. En la web, la salida se elige en Chrome y Edge; el micrófono, en todos los navegadores.</p></div>
+          <div class="tpane" data-p="afinacion" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-afinacion.webp" width="1600" height="1000" loading="lazy" alt="Mi afinación en TabLector: la guitarra está en Mi bemol y la canción suena medio tono más abajo sin cambiar los trastes"></div>
+            <p class="cap"><b>¿Tu guitarra está medio tono abajo?</b> Dile a TabLector en qué afinación está y la canción suena en esa afinación para que toques encima. Los trastes no cambian: lees la misma tablatura de siempre.</p></div>
+          <div class="tpane" data-p="info" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-info.webp" width="1600" height="1000" loading="lazy" alt="Info de la canción en TabLector: está en La menor, con las escalas que sirven, las notas que usa y sus acordes"></div>
+            <p class="cap"><b>Entiende lo que estás tocando.</b> El botón <i>Info</i> te dice en qué tonalidad está la canción, qué escalas sirven para improvisar encima (y las abre en el mástil o para practicar), qué notas usa y sus acordes.</p></div>
+          <div class="tpane" data-p="learn" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-aprender.webp" width="1600" height="1000" loading="lazy" alt="Aprender una parte en TabLector: los compases 1 a 4 elegidos, la velocidad al 60 % subiendo sola y tu línea al frente"></div>
+            <p class="cap"><b>Elige el tramo y apréndelo.</b> Selecciona unos compases y pulsa <i>Aprender</i>: el tramo se repite con la velocidad subiendo sola, tu pista al frente y un panel ordenado. Puedes apilar o juntar pistas en tu línea, y también funciona en el celular.</p></div>
         </div>
       </div>
     </div>
@@ -204,22 +199,31 @@
       <div class="tabs rv">
         <div class="tlist" role="tablist">
           <button class="tbtn on" role="tab" aria-selected="true" data-t="metro"><span class="ico"><svg class="ic"><use href="#i-metro"/></svg></span><h3>Metrónomo</h3><p>De 10 a 300 BPM, con acentos, subdivisiones y aguja.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="escalas"><span class="ico"><svg class="ic"><use href="#i-scale"/></svg></span><h3>Escalas</h3><p>23 escalas en las 12 tonalidades, para guitarra y bajo.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="scaleneck"><span class="ico"><svg class="ic"><use href="#i-scale"/></svg></span><h3>Escalas</h3><p>23 escalas en las 12 tonalidades, y por todo el mástil.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="chords"><span class="ico"><svg class="ic"><use href="#i-chords"/></svg></span><h3>Acordes y rasgueo</h3><p>Diagramas, rondas con micrófono, cambios y rasgueos.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="sweep"><span class="ico"><svg class="ic"><use href="#i-sweep"/></svg></span><h3>Barridos</h3><p>Mástil completo, color por dedo y reproductor con pausa.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="rhythm"><span class="ico"><svg class="ic"><use href="#i-rhythm"/></svg></span><h3>Ritmo</h3><p>Negras, corcheas, tresillos… sobre el mismo pulso.</p></button>
           <button class="tbtn" role="tab" aria-selected="false" data-t="notas"><span class="ico"><svg class="ic"><use href="#i-notes"/></svg></span><h3>Notas del mástil</h3><p>Memoriza el mástil jugando, incluso con el micrófono.</p></button>
           <button class="tbtn" role="tab" aria-selected="false" data-t="afinador"><span class="ico"><svg class="ic"><use href="#i-tuner"/></svg></span><h3>Afinador</h3><p>Reconoce la cuerda que tocas y te dice cuánto falta.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="mezcla"><span class="ico"><svg class="ic"><use href="#i-mix"/></svg></span><h3>Mezcla y ecualizador</h3><p>Haz que tu instrumento se escuche por sobre el resto.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="progress"><span class="ico"><svg class="ic"><use href="#i-progress"/></svg></span><h3>Mi progreso</h3><p>Tiempo, racha, calendario y en qué practicas.</p></button>
         </div>
         <div class="tview">
-          <div class="tpane" data-p="metro"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-metronomo.webp" width="1600" height="1000" loading="lazy" alt="Metrónomo de TabLector con la aguja, la barra del compás y el tempo en 80 BPM"></div>
+          <div class="tpane" data-p="metro"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-metronomo.webp" width="1600" height="1000" loading="lazy" alt="Metrónomo de TabLector abierto sobre una tablatura, con la aguja, la barra del compás y el tempo en 80 BPM"></div>
             <p class="cap"><b>Aprende a tocar a tiempo.</b> Marca el tempo con un toque, elige cualquier compás y qué tiempos acentuar, deja compases en silencio para ponerte a prueba o sube el tempo de a poco. La aguja y la barra te muestran en qué parte del tiempo vas.</p></div>
-          <div class="tpane" data-p="escalas" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-escalas.webp" width="1600" height="1000" loading="lazy" alt="Página de escalas de TabLector con un teclado para elegir la tonalidad, tarjetas de escalas y la pentatónica menor de La en el mástil"></div>
-            <p class="cap"><b>De la pentatónica a los modos.</b> Elige la tonalidad en el teclado, mira la escala en el mástil y abre al instante una tablatura que suena, con todas sus posiciones y las tónicas marcadas.</p></div>
+          <div class="tpane" data-p="scaleneck" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-escalas-mastil.webp" width="1600" height="1000" loading="lazy" alt="Escalas en TabLector: la pentatónica menor de La por todo el mástil, con un recorrido en diagonal que cruza las cinco cajas y su tablatura"></div>
+            <p class="cap"><b>De la pentatónica a los modos, y de las cajas a todo el mástil.</b> 23 escalas en las 12 tonalidades, para guitarra y bajo. Aprende cada posición, cómo pasar de una a otra y recorridos de punta a punta en cuatro pasos, con la tablatura de cada frase. Al final, pruébate: ¿dónde más está esa nota? <a href="escalas/">Más sobre las escalas →</a></p></div>
+          <div class="tpane" data-p="chords" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-acordes.webp" width="1600" height="1000" loading="lazy" alt="Página Acordes y rasgueo de TabLector: teclado para elegir la nota, tipos de acorde y el diagrama de Do mayor con sus dedos"></div>
+            <p class="cap"><b>Cualquier acorde, en cualquier tonalidad.</b> Mira cómo se toca, con sus dedos y sus notas, practícalo en rondas (también tocando con el micrófono), cambia entre acordes con metrónomo y rasguea patrones que puedes abrir como tablatura. <a href="acordes/">Más sobre acordes y rasgueo →</a></p></div>
+          <div class="tpane" data-p="sweep" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-barridos.webp" width="1600" height="1000" loading="lazy" alt="Página Barridos de TabLector: arpegio de La menor en el mástil completo con colores por dedo, orden de las notas y la figura siguiente marcada, con la tablatura y la partitura debajo"></div>
+            <p class="cap"><b>Ve el barrido entero mientras suena.</b> Todas las posiciones del arpegio en el mástil completo, con cada nota coloreada según el dedo. Pausa y sigue desde donde quedaste, retrocede al inicio del acorde o avanza nota por nota. Debajo, la tablatura y la partitura con un cursor; en las secuencias te avisa cuál es la figura que viene.</p></div>
+          <div class="tpane" data-p="rhythm" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-ritmo.webp" width="1600" height="1000" loading="lazy" alt="Página Ritmo de TabLector: negras, corcheas, tresillos y semicorcheas en cuatro tiempos"></div>
+            <p class="cap"><b>Siente cada figura.</b> Pasa de negras a corcheas, tresillos o semicorcheas sobre el mismo pulso, con compases en silencio para ponerte a prueba. El micrófono te dice si vas a tiempo.</p></div>
           <div class="tpane" data-p="notas" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-notas.webp" width="1600" height="1000" loading="lazy" alt="Entrenador de notas de TabLector preguntando qué nota es un traste marcado en el mástil"></div>
             <p class="cap"><b>Cuatro modos para aprender el mástil</b> de la guitarra o el bajo: adivina la nota, encuéntrala, tócala de verdad con el micrófono o busca todas sus posiciones. La app repite más las notas que te cuestan.</p></div>
-          <div class="tpane" data-p="afinador" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-afinador.webp" width="1600" height="1000" loading="lazy" alt="Afinador de TabLector mostrando la cuerda La afinada"></div>
+          <div class="tpane" data-p="afinador" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-afinador.webp" width="1600" height="1000" loading="lazy" alt="Afinador de TabLector abierto sobre una tablatura, mostrando la cuerda La afinada"></div>
             <p class="cap"><b>Afina con el micrófono</b> según la afinación de la pista que vas a tocar. Reconoce la cuerda sola y el sonido nunca sale de tu equipo.</p></div>
-          <div class="tpane" data-p="mezcla" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-mezcla.webp" width="1600" height="1000" loading="lazy" alt="Ecualizador de 5 bandas de TabLector con el ajuste Guitarra al frente"></div>
-            <p class="cap"><b>Muchas tablaturas traen todo al mismo volumen.</b> Ajusta cada pista, usa el ecualizador con ajustes rápidos como <i>Guitarra al frente</i> y TabLector lo recuerda para la próxima vez que abras esa canción.</p></div>
+          <div class="tpane" data-p="progress" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/app-progreso.webp" width="1600" height="1000" loading="lazy" alt="Mi progreso en TabLector: tiempo practicado, días seguidos, calendario y minutos por herramienta"></div>
+            <p class="cap"><b>Mira cuánto avanzas.</b> Tiempo practicado, días seguidos, un calendario y en qué se te va el tiempo. La tarjeta <i>Hoy</i> del menú Practicar te recuerda tu racha, y puedes descargar tu progreso para guardarlo o pasarlo a otro equipo.</p></div>
         </div>
       </div>
     </div>
@@ -234,7 +238,7 @@
         <div><svg class="ic"><use href="#i-speed"/></svg><h3>Tempo en BPM</h3><p>Baja o sube de a 1 BPM, o escribe el que quieras, sin cambiar el tono.</p></div>
         <div><svg class="ic"><use href="#i-key"/></svg><h3>Cambia el tono</h3><p>Sube o baja la canción de a medio tono: cambian la partitura, los trastes y el sonido.</p></div>
         <div><svg class="ic"><use href="#i-loop"/></svg><h3>Repite tramos</h3><p>Marca A y B, o arrastra sobre la partitura, con cuenta de entrada.</p></div>
-        <div><svg class="ic"><use href="#i-save"/></svg><h3>Recuerda tus ajustes</h3><p>Cada tablatura guarda su mezcla, tono, tempo y tramo.</p></div>
+        <div><svg class="ic"><use href="#i-mix"/></svg><h3>Mezcla y ecualizador</h3><p>Volumen por pista y ecualizador de 5 bandas. Cada tablatura recuerda su mezcla, tono, tempo y tramo.</p></div>
         <div><svg class="ic"><use href="#i-file"/></svg><h3>Abre y arrastra</h3><p>Arrastra el archivo a la ventana o ábrelo con doble clic. Tus recientes, a un clic.</p></div>
         <div><svg class="ic"><use href="#i-kbd"/></svg><h3>Atajos de teclado</h3><p>Barra espaciadora para tocar, flechas para avanzar, ↑ ↓ para cambiar de pista.</p></div>
         <div><svg class="ic"><use href="#i-sound"/></svg><h3>Sonidos realistas</h3><p>En Windows trae el banco GeneralUser GS, y puedes cargar cualquier SoundFont (.sf2).</p></div>

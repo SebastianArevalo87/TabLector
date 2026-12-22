@@ -91,6 +91,7 @@
   <symbol id="i-rhythm" viewBox="0 0 24 24"><path d="M5 18V8M10 18V5M15 18v-7M20 18V9"/><path d="M3 21h18"/></symbol>
   <symbol id="i-learn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
   <symbol id="i-progress" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
 </svg>
 
@@ -112,7 +113,7 @@
   <div class="hero">
     <div class="wrap">
       <div>
-        <a class="pill" href="#new"><b>New 1.6</b> Sweep picking with a player, scales across the neck and tidier sound →</a>
+        <a class="pill" href="#new"><b>New 1.8</b> Pick output and microphone, play in your tuning and see the key of every song →</a>
         <h1>Read, hear and practice your <span>tabs</span></h1>
         <p class="lead">TabLector is a free tab reader and player. Open <b>.gp, .gp5, .gpx</b> and <b>MusicXML</b> files on Windows, Android or online in your browser: a cursor follows every note, the fretboard shows you where to play it, and you choose the tempo, the key and which part to loop.</p>
         <div class="cta">
@@ -147,31 +148,25 @@
 
   <section id="new" class="alt">
     <div class="wrap">
-      <span class="kicker">New in version 1.6</span>
-      <h2>Practice without getting lost</h2>
-      <p class="sub">Redesigned sweep picking, scales <b>across the whole neck</b> and tidier sound: one volume for every practice tool, nothing plays until you press ▶ and two sounds never overlap.</p>
+      <span class="kicker">New in version 1.8</span>
+      <h2>Clearer, and your way</h2>
+      <p class="sub">A toolbar with buttons that say what they do (Tempo, Tuning, Loop, Learn, Info, Sound, View), a side menu that folds away, and now you choose where the sound goes and which microphone hears you.</p>
       <div class="tabs rv">
         <div class="tlist" role="tablist">
-          <button class="tbtn on" role="tab" aria-selected="true" data-t="sweep"><span class="ico"><svg class="ic"><use href="#i-sweep"/></svg></span><h3>Sweep picking <span class="new">Improved</span></h3><p>Whole neck, colors by finger and a player with pause.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="scaleneck"><span class="ico"><svg class="ic"><use href="#i-scale"/></svg></span><h3>Scales across the neck <span class="new">New</span></h3><p>Boxes, joins and end-to-end runs.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="learn"><span class="ico"><svg class="ic"><use href="#i-learn"/></svg></span><h3>Learn a section <span class="new">Improved</span></h3><p>Find the solo and build your line bar by bar.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="chords"><span class="ico"><svg class="ic"><use href="#i-chords"/></svg></span><h3>Chords and strumming</h3><p>Diagrams, mic rounds, chord changes and strumming.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="rhythm"><span class="ico"><svg class="ic"><use href="#i-rhythm"/></svg></span><h3>Rhythm</h3><p>Quarters, eighths, triplets… over the same pulse.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="progress"><span class="ico"><svg class="ic"><use href="#i-progress"/></svg></span><h3>My progress</h3><p>Time, streak, calendar and what you practice.</p></button>
+          <button class="tbtn on" role="tab" aria-selected="true" data-t="sonido"><span class="ico"><svg class="ic"><use href="#i-sound"/></svg></span><h3>Pick output and microphone <span class="new">New</span></h3><p>Listen only on your headphones and pick the mic that hears you.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="afinacion"><span class="ico"><svg class="ic"><use href="#i-tuner"/></svg></span><h3>My tuning <span class="new">New</span></h3><p>The song plays in your guitar's tuning.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="info"><span class="ico"><svg class="ic"><use href="#i-info"/></svg></span><h3>Song info <span class="new">New</span></h3><p>Key, scales that fit, notes and chords.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="learn"><span class="ico"><svg class="ic"><use href="#i-learn"/></svg></span><h3>Learn a section <span class="new">Improved</span></h3><p>Select some bars, press Learn and practice.</p></button>
         </div>
         <div class="tview">
-          <div class="tpane" data-p="sweep"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-barridos-en.webp" width="1600" height="1000" loading="lazy" alt="TabLector Sweep picking page: an A minor arpeggio on the whole neck with colors by finger, note order and the next shape marked, with tab and notation below"></div>
-            <p class="cap"><b>See the whole sweep while it plays.</b> Every position of the arpeggio on the whole neck, each note colored by finger. Pause and pick up where you left off, go back to the start of the chord or step note by note. Below, the tab and notation with a cursor; in progressions it shows you the shape that comes next.</p></div>
-          <div class="tpane" data-p="scaleneck" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-escalas-mastil-en.webp" width="1600" height="1000" loading="lazy" alt="Scales in TabLector: A minor pentatonic across the whole neck, with a diagonal run through all five boxes and its tab"></div>
-            <p class="cap"><b>From boxes to the whole neck.</b> Learn each position, how to move between them and end-to-end runs in four steps, with the tab for every phrase. Then test yourself: where else is that note? <a href="scales/">More on scales →</a></p></div>
-          <div class="tpane" data-p="learn" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-parte-en.webp" width="1600" height="1000" loading="lazy" alt="Learn a section in TabLector: the song map showing who plays what in every bar, with the chosen range marked"></div>
-            <p class="cap"><b>Find the solo and learn it.</b> TabLector checks the tracks and shows you where the solos are, plus a map of who plays what. If the part is split between two guitars, you pick your line bar by bar; then it loops it with the speed rising little by little.</p></div>
-          <div class="tpane" data-p="chords" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-acordes-en.webp" width="1600" height="1000" loading="lazy" alt="TabLector Chords and strumming page: a keyboard to pick the root, chord types and the C major diagram with its fingers"></div>
-            <p class="cap"><b>Any chord, in any key.</b> See how to play it, with its fingers and notes, practice it in rounds (also playing into the microphone), switch between chords with a metronome and strum patterns you can open as a tab. <a href="chords/">More on chords and strumming →</a></p></div>
-          <div class="tpane" data-p="rhythm" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-ritmo-en.webp" width="1600" height="1000" loading="lazy" alt="TabLector Rhythm page: quarter notes, eighths, triplets and sixteenths over four beats"></div>
-            <p class="cap"><b>Feel every figure.</b> Move from quarters to eighths, triplets or sixteenths over the same pulse, with silent bars to test yourself. The microphone tells you if you are in time.</p></div>
-          <div class="tpane" data-p="progress" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-progreso-en.webp" width="1600" height="1000" loading="lazy" alt="My progress in TabLector: time practiced, day streak, calendar and minutes per tool"></div>
-            <p class="cap"><b>See how far you have come.</b> Time practiced, days in a row, a calendar and where your time goes. The <i>Today</i> card in the Practice menu keeps your streak in view, and you can download your progress to keep it or move it to another device.</p></div>
+          <div class="tpane" data-p="sonido"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-sonido-en.webp" width="1600" height="1000" loading="lazy" alt="TabLector Sound panel with the output set to Headphones (USB), the USB microphone selected, the volume and the equalizer"></div>
+            <p class="cap"><b>Pick where it plays and what hears you.</b> In <i>Sound</i> you choose the output (only your headphones, for example) and the microphone for the tuner and the exercises that listen to you, even while they listen. TabLector remembers your choice, and if you unplug your headphones it pauses and goes back to the system sound. On the web, the output can be chosen in Chrome and Edge; the microphone, in every browser.</p></div>
+          <div class="tpane" data-p="afinacion" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-afinacion-en.webp" width="1600" height="1000" loading="lazy" alt="My tuning in TabLector: the guitar is in E flat and the song plays half a step lower without changing the frets"></div>
+            <p class="cap"><b>Is your guitar tuned half a step down?</b> Tell TabLector which tuning it is in and the song plays in that tuning so you can play along. The frets do not change: you read the same tab as always.</p></div>
+          <div class="tpane" data-p="info" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-info-en.webp" width="1600" height="1000" loading="lazy" alt="Song info in TabLector: it is in A minor, with the scales that fit, the notes it uses and its chords"></div>
+            <p class="cap"><b>Understand what you are playing.</b> The <i>Info</i> button tells you the key of the song, which scales fit for improvising over it (and opens them on the neck or for practice), which notes it uses and its chords.</p></div>
+          <div class="tpane" data-p="learn" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-aprender-en.webp" width="1600" height="1000" loading="lazy" alt="Learn a section in TabLector: bars 1 to 4 selected, the speed at 60% rising by itself and your line up front"></div>
+            <p class="cap"><b>Pick the passage and learn it.</b> Select a few bars and press <i>Learn</i>: the passage loops with the speed rising by itself, your track up front and a tidy panel. You can stack or join tracks into your line, and it works on phones too.</p></div>
         </div>
       </div>
     </div>
@@ -203,22 +198,31 @@
       <div class="tabs rv">
         <div class="tlist" role="tablist">
           <button class="tbtn on" role="tab" aria-selected="true" data-t="metro"><span class="ico"><svg class="ic"><use href="#i-metro"/></svg></span><h3>Metronome</h3><p>10 to 300 BPM, with accents, subdivisions and a needle.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="escalas"><span class="ico"><svg class="ic"><use href="#i-scale"/></svg></span><h3>Scales</h3><p>23 scales in all 12 keys, for guitar and bass.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="scaleneck"><span class="ico"><svg class="ic"><use href="#i-scale"/></svg></span><h3>Scales</h3><p>23 scales in all 12 keys, and across the whole neck.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="chords"><span class="ico"><svg class="ic"><use href="#i-chords"/></svg></span><h3>Chords and strumming</h3><p>Diagrams, mic rounds, chord changes and strumming.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="sweep"><span class="ico"><svg class="ic"><use href="#i-sweep"/></svg></span><h3>Sweep picking</h3><p>Whole neck, colors by finger and a player with pause.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="rhythm"><span class="ico"><svg class="ic"><use href="#i-rhythm"/></svg></span><h3>Rhythm</h3><p>Quarters, eighths, triplets… over the same pulse.</p></button>
           <button class="tbtn" role="tab" aria-selected="false" data-t="notas"><span class="ico"><svg class="ic"><use href="#i-notes"/></svg></span><h3>Fretboard notes</h3><p>Learn the fretboard as a game, even with your mic.</p></button>
           <button class="tbtn" role="tab" aria-selected="false" data-t="afinador"><span class="ico"><svg class="ic"><use href="#i-tuner"/></svg></span><h3>Tuner</h3><p>Detects the string you play and tells you how far off it is.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="mezcla"><span class="ico"><svg class="ic"><use href="#i-mix"/></svg></span><h3>Mix and equalizer</h3><p>Make your instrument stand out from the rest.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="progress"><span class="ico"><svg class="ic"><use href="#i-progress"/></svg></span><h3>My progress</h3><p>Time, streak, calendar and what you practice.</p></button>
         </div>
         <div class="tview">
-          <div class="tpane" data-p="metro"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-metronomo-en.webp" width="1600" height="1000" loading="lazy" alt="TabLector metronome with the needle, the bar strip and the tempo at 80 BPM"></div>
+          <div class="tpane" data-p="metro"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-metronomo-en.webp" width="1600" height="1000" loading="lazy" alt="TabLector metronome open over a tab, with the needle, the bar strip and the tempo at 80 BPM"></div>
             <p class="cap"><b>Learn to play in time.</b> Tap the tempo, pick any time signature and which beats to accent, leave silent bars to test yourself or raise the tempo little by little. The needle and the bar show you where you are in the beat.</p></div>
-          <div class="tpane" data-p="escalas" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-escalas-en.webp" width="1600" height="1000" loading="lazy" alt="TabLector scales page with a keyboard to pick the key, scale cards and A minor pentatonic on the fretboard"></div>
-            <p class="cap"><b>From pentatonics to the modes.</b> Pick the key on the keyboard, see the scale on the fretboard and instantly open a tab that plays, with every position and the roots marked.</p></div>
+          <div class="tpane" data-p="scaleneck" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-escalas-mastil-en.webp" width="1600" height="1000" loading="lazy" alt="Scales in TabLector: A minor pentatonic across the whole neck, with a diagonal run through all five boxes and its tab"></div>
+            <p class="cap"><b>From pentatonics to the modes, and from boxes to the whole neck.</b> 23 scales in all 12 keys, for guitar and bass. Learn each position, how to move between them and end-to-end runs in four steps, with the tab for every phrase. Then test yourself: where else is that note? <a href="scales/">More on scales →</a></p></div>
+          <div class="tpane" data-p="chords" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-acordes-en.webp" width="1600" height="1000" loading="lazy" alt="TabLector Chords and strumming page: a keyboard to pick the root, chord types and the C major diagram with its fingers"></div>
+            <p class="cap"><b>Any chord, in any key.</b> See how to play it, with its fingers and notes, practice it in rounds (also playing into the microphone), switch between chords with a metronome and strum patterns you can open as a tab. <a href="chords/">More on chords and strumming →</a></p></div>
+          <div class="tpane" data-p="sweep" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-barridos-en.webp" width="1600" height="1000" loading="lazy" alt="TabLector Sweep picking page: an A minor arpeggio on the whole neck with colors by finger, note order and the next shape marked, with tab and notation below"></div>
+            <p class="cap"><b>See the whole sweep while it plays.</b> Every position of the arpeggio on the whole neck, each note colored by finger. Pause and pick up where you left off, go back to the start of the chord or step note by note. Below, the tab and notation with a cursor; in progressions it shows you the shape that comes next.</p></div>
+          <div class="tpane" data-p="rhythm" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-ritmo-en.webp" width="1600" height="1000" loading="lazy" alt="TabLector Rhythm page: quarter notes, eighths, triplets and sixteenths over four beats"></div>
+            <p class="cap"><b>Feel every figure.</b> Move from quarters to eighths, triplets or sixteenths over the same pulse, with silent bars to test yourself. The microphone tells you if you are in time.</p></div>
           <div class="tpane" data-p="notas" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-notas-en.webp" width="1600" height="1000" loading="lazy" alt="TabLector note trainer asking which note a marked fret is"></div>
             <p class="cap"><b>Four modes to learn the fretboard</b> of the guitar or bass: name the note, find it, play it for real with the mic, or find every place it appears. The app repeats the notes you struggle with.</p></div>
-          <div class="tpane" data-p="afinador" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-afinador-en.webp" width="1600" height="1000" loading="lazy" alt="TabLector tuner showing the A string in tune"></div>
+          <div class="tpane" data-p="afinador" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-afinador-en.webp" width="1600" height="1000" loading="lazy" alt="TabLector tuner open over a tab, showing the A string in tune"></div>
             <p class="cap"><b>Tune with your mic</b> to the tuning of the track you are about to play. It detects the string by itself, and the sound never leaves your device.</p></div>
-          <div class="tpane" data-p="mezcla" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-mezcla-en.webp" width="1600" height="1000" loading="lazy" alt="TabLector 5-band equalizer with the Guitar up front preset"></div>
-            <p class="cap"><b>Many tabs have everything at the same volume.</b> Adjust each track, use the equalizer with quick presets like <i>Guitar up front</i>, and TabLector remembers it the next time you open that song.</p></div>
+          <div class="tpane" data-p="progress" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-progreso-en.webp" width="1600" height="1000" loading="lazy" alt="My progress in TabLector: time practiced, day streak, calendar and minutes per tool"></div>
+            <p class="cap"><b>See how far you have come.</b> Time practiced, days in a row, a calendar and where your time goes. The <i>Today</i> card in the Practice menu keeps your streak in view, and you can download your progress to keep it or move it to another device.</p></div>
         </div>
       </div>
     </div>
@@ -233,7 +237,7 @@
         <div><svg class="ic"><use href="#i-speed"/></svg><h3>Tempo in BPM</h3><p>Go up or down 1 BPM at a time, or type any tempo, without changing the pitch.</p></div>
         <div><svg class="ic"><use href="#i-key"/></svg><h3>Change the key</h3><p>Move the song up or down by semitones: the score, the frets and the sound all follow.</p></div>
         <div><svg class="ic"><use href="#i-loop"/></svg><h3>Loop sections</h3><p>Set A and B, or drag over the score, with a count-in.</p></div>
-        <div><svg class="ic"><use href="#i-save"/></svg><h3>Remembers your settings</h3><p>Each tab keeps its own mix, key, tempo and loop.</p></div>
+        <div><svg class="ic"><use href="#i-mix"/></svg><h3>Mix and equalizer</h3><p>Volume per track and a 5-band equalizer. Each tab remembers its mix, key, tempo and loop.</p></div>
         <div><svg class="ic"><use href="#i-file"/></svg><h3>Open and drag</h3><p>Drag a file onto the window or double-click it. Your recent tabs are one click away.</p></div>
         <div><svg class="ic"><use href="#i-kbd"/></svg><h3>Keyboard shortcuts</h3><p>Space to play, arrows to step through, ↑ ↓ to switch tracks.</p></div>
         <div><svg class="ic"><use href="#i-sound"/></svg><h3>Realistic sounds</h3><p>The Windows app includes the GeneralUser GS bank, and you can load any SoundFont (.sf2).</p></div>

@@ -61,19 +61,21 @@ The only permission it asks for is the microphone, and only when you use somethi
 - **Tracks**: click to view one, **M** to mute it, **S** to solo it, and its own **volume** for each.
 - **Fretboard and keyboard**: shows the notes being played on a guitar fretboard (or on a keyboard, for piano and other instruments) (**F**).
 - **Key**: move the whole song up or down by half steps (notation, frets and sound) with **Ctrl+↑ / Ctrl+↓**.
+- **My tuning**: if your guitar is tuned differently (half a step down, for example), the song plays in your tuning without changing the frets.
+- **Info**: the key of the song, the scales that fit to improvise over it, the notes it uses and its chords.
 - **Practice**: tempo in **BPM** (1 at a time, or click to type it), count-in and **loop** a section (drag over the bars to select it). Each tab **remembers** its volumes, equalizer, key, tempo and section.
 - **Metronome** that also works on its own: 10 to 300 BPM, tap tempo, any time signature with accents, subdivisions, silent bars, gradual tempo increase and a needle that shows where you are within the beat. With a tab it follows the tab's tempo (**M**).
 - **Scales**: 23 scales in all 12 keys, on the fretboard and as a playable tab with every position (*Practice scales* button on the start screen, or File → *Practice scales…*).
 - **Tuner**: tune with the microphone to the tuning of the track you're about to play. It recognizes the string by itself, and you can pick fixed strings, presets or a custom A4 (**T**).
 - **Notes on the neck**: a trainer with four modes, even playing with the microphone (start screen, or File → *Learn the notes on the neck…*).
-- **Practice menu** (new in 1.5): every practice tool in a side menu, with the **Today** card and your day streak. On PC they're also in the File menu.
+- **Side menu** (folds away with **Ctrl+B**): your tracks and every practice tool, with the **Today** card and your day streak. On PC they're also in the Practice menu.
 - **Chords and strumming**: diagrams for any chord, rounds to recognize and build them (also with the microphone), chord changes with a metronome and strumming patterns that open as a tab.
 - **Sweep picking**: 3- to 6-string arpeggios in any key, with ↓↑ picking and fingers on the fretboard, progressions, a metronome that speeds up on its own and the microphone to check you're playing evenly.
 - **Rhythm**: different figures over the same pulse, and the microphone tells you if you're in time.
-- **Learn a section** (**P**): loop a part of the song with rising speed, your track up front and the notes and scale it uses. The **section line** shows the song's sections (Intro, Verse, Solo…) to jump to each one.
+- **Learn a section** (**P**): select some bars and loop them of the song with rising speed, your track up front and the notes and scale it uses. The **section line** shows the song's sections (Intro, Verse, Solo…) to jump to each one.
 - **My progress**: time practiced, streak, calendar and a fretboard map; you can export it and load it back.
 - **Bass**: notation and tab together on bass tracks, and scales for 4- and 5-string bass.
-- **Sound**: realistic [GeneralUser GS](https://schristiancollins.com/generaluser.php) sound bank, a lighter basic one, or **any .sf2** you download.
+- **Sound**: realistic [GeneralUser GS](https://schristiancollins.com/generaluser.php) sound bank, a lighter basic one, or **any .sf2** you download. Choose the **output** (only your headphones, for example) and the **microphone** in *Sound*; on the web the output can be chosen in Chrome and Edge.
 - 5-band **equalizer** with quick presets (*Guitar up front*, *More bass*…) and **master volume**.
 - **View**: page or horizontal, notation + tab / tab only / notation only, and zoom (**Ctrl + / Ctrl −**).
 - **Print and export**: print or save as PDF, and download MIDI, audio (.wav) or a .gp file.
