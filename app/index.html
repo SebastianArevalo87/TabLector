@@ -1213,6 +1213,10 @@ window.TLAudio = (() => {
     Object.keys(CLICKS).forEach(kind => { const arr = []; [0, 1, 2].forEach(l => Object.defineProperty(arr, l, { get: () => sound('k:' + kind + ':' + l), enumerable: true })); o[kind] = arr; });
     return o;
   }
+  // avisa cuando están listos los tres clics de un tipo (se piden antes que los demás)
+  const clicksReady = kind => Promise.all([0, 1, 2].map(l => soundAsync('k:' + (CLICKS[kind] ? kind : 'click') + ':' + l)));
+  // olvida un AudioContext que se va a cerrar
+  const drop = c => masters.delete(c);
   function warmClicks() { Object.keys(CLICKS).forEach(kind => warm([0, 1, 2].map(l => 'k:' + kind + ':' + l))); }
   // Toca una frase: notes = [{ m, d (en tiempos), s (cuerda, opcional), v (0–1, opcional) }]; m null = silencio.
   // opt: { bpm, owner, onNote(i, nota), onEnd(), loop, metro (clic en cada tiempo), countIn (tiempos de entrada) }
@@ -1291,7 +1295,7 @@ window.TLAudio = (() => {
   .tlvol .tlstop{background:#c0504d;border:0;color:#fff;border-radius:8px;width:30px;height:28px;font-size:13px;cursor:pointer}
   .mob .tlvol input{width:70px}`;
   document.head.appendChild(css);
-  return { start, release, stopAll, stop: stopAll, busy, master, widget, paint, ctx, pluck, click, playSeq, sound, play, warm, warmGuitar, warmClicks, clickBufs, ready: sndInit,
+  return { start, release, stopAll, stop: stopAll, busy, master, widget, paint, ctx, pluck, click, playSeq, sound, play, warm, warmGuitar, warmClicks, clicksReady, drop, clickBufs, ready: sndInit,
     get vol() { return st.vol; }, set vol(v) { st.vol = Math.max(0, Math.min(100, +v || 0)); save(); applyLevel(); paint(); },
     get mute() { return st.mute; }, set mute(v) { st.mute = !!v; save(); applyLevel(); paint(); },
     get dings() { return st.dings; }, set dings(v) { st.dings = !!v; save(); },
@@ -1305,6 +1309,7 @@ const $ = id => document.getElementById(id);
 // ---------- idioma (español / inglés) ----------
 // Los textos se escriben en español y se traducen con este diccionario.
 const I18N_EN = {
+  'El teléfono no activó el sonido. Toca Iniciar otra vez.': 'The phone did not turn the sound on. Tap Start again.',
   'Esta canción': 'This song', 'Volver al principio': 'Back to start', 'Ajustes guardados': 'Saved settings',
   // afinador
   'Afinador': 'Tuner', 'Afinador (T)': 'Tuner (T)', 'Afinar mi instrumento': 'Tune my instrument', 'La': 'A',
@@ -2600,7 +2605,7 @@ api.playerStateChanged.on(e => {
   $('play').innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
   $('play').classList.toggle('on', playing);
   if (!playing) { fb.key = ''; refreshAt(posTick); }
-  if (!playing && iosAudio) iosAudio.pause();
+  if (!playing) iosQuiet();
   if (mtRun) { // (este evento también llega al suscribirse, antes de que exista el metrónomo)
     if (playing && mtRun.on) mtStop(); // al tocar la tablatura, el metrónomo sigue el tempo de ella
     mtUI();
@@ -3084,6 +3089,13 @@ const tempoName = b => TEMPO_NAMES.find(([m]) => b < m)[1];
 // los clics los toca alphaTab (TLAudio): bufs[tipo][nivel]
 function mtMakeSounds(ctx) { return TLAudio.clickBufs(); }
 function mtCtx() {
+  // iPhone: tras una llamada, bloquear la pantalla o cambiar de app, el AudioContext puede quedar
+  // interrumpido, o decir «running» con el reloj parado. Ese ya no sirve: se crea otro dentro del toque.
+  if (mtRun.ctx && (mtRun.dead || mtRun.ctx.state !== 'running')) {
+    TLAudio.drop(mtRun.ctx); try { mtRun.ctx.close().catch(() => {}); } catch (e) {}
+    mtRun.ctx = null;
+  }
+  mtRun.dead = false;
   if (!mtRun.ctx) {
     const C = window.AudioContext || window.webkitAudioContext;
     mtRun.ctx = new C({ latencyHint: 'interactive' });
@@ -3115,20 +3127,41 @@ function mtSchedule() {
     }
   }
 }
-function mtTick() { const r = mtRun; while (r.on && r.next < r.ctx.currentTime + 0.12) mtSchedule(); }
+function mtTick() {
+  const r = mtRun; if (!r.on || !mtAlive()) return;
+  if (r.wait) { r.next = r.ctx.currentTime + 0.08; return; } // los clics aún no están: el primer golpe los espera
+  while (r.on && r.next < r.ctx.currentTime + 0.12) mtSchedule();
+}
+// ¿Avanza el reloj del audio? Si se queda parado (pasa en iPhone) se suspende y reanuda, que suele
+// destrabarlo; si no basta, se detiene y avisa: el próximo toque parte con un AudioContext nuevo.
+function mtAlive() {
+  const r = mtRun, now = performance.now(), t = r.ctx.currentTime;
+  if (t !== r.clk || document.hidden) { r.clk = t; r.clkAt = now; r.kick = false; return true; }
+  const still = now - r.clkAt;
+  if (still > 700 && !r.kick) {
+    r.kick = true; const c = r.ctx;
+    c.suspend().catch(() => {}).then(() => c.resume()).catch(() => {});
+  } else if (still > 2500) { r.dead = true; mtStop(); $('mtInfoL').textContent = T('El teléfono no activó el sonido. Toca Iniciar otra vez.'); return false; }
+  return true;
+}
 function mtStart() {
+  // el primer golpe espera a que sus clics estén listos (a lo más 4 s; después parte igual, aunque sea sin sonido)
+  const run = mtRun.run = {}, go = () => { if (mtRun.run === run) mtRun.wait = false; };
+  mtRun.wait = !mt.mute;
+  TLAudio.clicksReady(mt.sound).then(go, go); setTimeout(go, 4000);
   TLAudio.warmClicks();
   const ctx = mtCtx();
   if (ctx.state !== 'running') ctx.resume();
   if (playing) api.pause();
   const bus = TLAudio.start('metro', ctx, mtStop); try { mtRun.out.disconnect(); } catch (e) {} mtRun.out.connect(bus);
-  Object.assign(mtRun, { on: true, beat: 0, sub: 0, bar: 0, bpm: mt.bpm, ev: [], last: null, next: ctx.currentTime + 0.08 });
+  Object.assign(mtRun, { on: true, beat: 0, sub: 0, bar: 0, bpm: mt.bpm, ev: [], last: null, next: ctx.currentTime + 0.08, clk: -1, clkAt: performance.now(), kick: false });
+  iosUnmute();
   clearInterval(mtRun.timer); mtRun.timer = setInterval(mtTick, 25); mtTick();
   cancelAnimationFrame(mtRun.raf); mtRun.raf = requestAnimationFrame(mtFrame);
   mtUI();
 }
 function mtStop() {
-  mtRun.on = false; TLAudio.release('metro');
+  mtRun.on = false; TLAudio.release('metro'); iosQuiet();
   clearInterval(mtRun.timer); cancelAnimationFrame(mtRun.raf);
   mtRun.ev = []; mtRun.last = null;
   mtDraw(null, 0);
@@ -3184,7 +3217,7 @@ function mtFrame() {
   const r = mtRun; if (!r.on) return;
   r.raf = requestAnimationFrame(mtFrame);
   if ($('metroPanel').hidden) return;
-  const now = r.ctx.currentTime - (r.ctx.outputLatency || r.ctx.baseLatency || 0);
+  const now = r.ctx.currentTime - Math.min(0.5, r.ctx.outputLatency || r.ctx.baseLatency || 0);
   let e = null;
   for (let i = r.ev.length - 1; i >= 0; i--) if (r.ev[i].t <= now) { e = r.ev[i]; break; }
   if (!e) { mtDraw(null, 0); return; }
@@ -3237,7 +3270,8 @@ function mtSetWithTab(on) {
   api.metronomeVolume = on ? Math.max(0.05, mt.vol / 100) : 0;
   mtUI();
 }
-function mtOpened() { mtUI(); if (!mtRun.on) mtDraw(null, 0); }
+// los clics se preparan al abrir el panel, para que Iniciar suene al tiro
+function mtOpened() { TLAudio.warmClicks(); mtUI(); if (!mtRun.on) mtDraw(null, 0); }
 {
   const sel = $('mtNum'); for (let i = 1; i <= 16; i++) sel.add(new Option(i, i));
 }
@@ -3830,6 +3864,8 @@ function iosUnmute() {
   }
   iosAudio.play().catch(() => {});
 }
+// lo suelta cuando ya no suena ni la canción ni el metrónomo
+function iosQuiet() { if (iosAudio && !playing && !(mtRun && mtRun.on)) iosAudio.pause(); }
 
 // ---------- canción de ejemplo ----------
 // Composición original hecha para TabLector (guitarra, bajo y batería; 13 compases).
