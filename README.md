@@ -61,7 +61,7 @@ The only permission it asks for is the microphone, and only when you use somethi
 - **Tracks**: click to view one, **M** to mute it, **S** to solo it, and its own **volume** for each.
 - **Fretboard and keyboard**: shows the notes being played on a guitar fretboard (or on a keyboard, for piano and other instruments) (**F**).
 - **Key**: move the whole song up or down by half steps (notation, frets and sound) with **Ctrl+↑ / Ctrl+↓**.
-- **My tuning**: if your guitar is tuned differently (half a step down, for example), the song plays in your tuning without changing the frets.
+- **My guitar**: if it is tuned differently (half a step down, for example), you can have a song play in your tuning without changing the frets. You can also set how many frets it has, so the exercises never ask for more.
 - **Info**: the key of the song, the scales that fit to improvise over it, the notes it uses and its chords.
 - **Practice**: tempo in **BPM** (1 at a time, or click to type it), count-in and **loop** a section (drag over the bars to select it). Each tab **remembers** its volumes, equalizer, key, tempo and section.
 - **Metronome** that also works on its own: 10 to 300 BPM, tap tempo, any time signature with accents, subdivisions, silent bars, gradual tempo increase and a needle that shows where you are within the beat. With a tab it follows the tab's tempo (**M**).

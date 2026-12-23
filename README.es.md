@@ -61,7 +61,7 @@ El único permiso que pide es el micrófono, y solo cuando usas algo que escucha
 - **Pistas**: clic para verla, **M** para silenciarla, **S** para escucharla sola y **volumen** propio para cada una.
 - **Mástil y teclado**: muestra en un mástil de guitarra (o en un teclado, para piano y otros instrumentos) las notas que van sonando (**F**).
 - **Tono**: sube o baja la canción completa de a medio tono (partitura, trastes y sonido) con **Ctrl+↑ / Ctrl+↓**.
-- **Mi afinación**: si tu guitarra está en otra afinación (medio tono abajo, por ejemplo), la canción suena en tu afinación sin cambiar los trastes.
+- **Mi guitarra**: si está en otra afinación (medio tono abajo, por ejemplo), puedes pedir que una canción suene en tu afinación sin cambiar los trastes. También dices cuántos trastes tiene, para que los ejercicios no pidan otros.
 - **Info**: la tonalidad de la canción, las escalas que sirven para improvisar encima, las notas que usa y sus acordes.
 - **Práctica**: tempo en **BPM** (de a 1, o escríbelo con un clic), cuenta de entrada y **repetir** un tramo (arrastra sobre los compases para seleccionarlo). Cada tablatura **recuerda** sus volúmenes, ecualizador, tono, tempo y tramo.
 - **Metrónomo** que también funciona solo: de 10 a 300 BPM, marcar tempo, cualquier compás con acentos, subdivisiones, compases en silencio, subida gradual del tempo y una aguja que muestra en qué parte del tiempo vas. Con la tablatura sigue su tempo (**M**).

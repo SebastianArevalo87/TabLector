@@ -113,7 +113,7 @@
   <div class="hero">
     <div class="wrap">
       <div>
-        <a class="pill" href="#new"><b>New 1.8</b> Pick output and microphone, play in your tuning and see the key of every song →</a>
+        <a class="pill" href="#new"><b>New 1.9</b> Play any song in your guitar's tuning and practice with the frets you have →</a>
         <h1>Read, hear and practice your <span>tabs</span></h1>
         <p class="lead">TabLector is a free tab reader and player. Open <b>.gp, .gp5, .gpx</b> and <b>MusicXML</b> files on Windows, Android or online in your browser: a cursor follows every note, the fretboard shows you where to play it, and you choose the tempo, the key and which part to loop.</p>
         <div class="cta">
@@ -148,25 +148,25 @@
 
   <section id="new" class="alt">
     <div class="wrap">
-      <span class="kicker">New in version 1.8</span>
-      <h2>Clearer, and your way</h2>
-      <p class="sub">A toolbar with buttons that say what they do (Tempo, Tuning, Loop, Learn, Info, Sound, View), a side menu that folds away, and now you choose where the sound goes and which microphone hears you.</p>
+      <span class="kicker">New in version 1.9</span>
+      <h2>It adapts to your guitar</h2>
+      <p class="sub">Tell TabLector how your guitar is tuned and how many frets it has. You decide which songs play in your tuning, and the practice tools adjust by themselves.</p>
       <div class="tabs rv">
         <div class="tlist" role="tablist">
-          <button class="tbtn on" role="tab" aria-selected="true" data-t="sonido"><span class="ico"><svg class="ic"><use href="#i-sound"/></svg></span><h3>Pick output and microphone <span class="new">New</span></h3><p>Listen only on your headphones and pick the mic that hears you.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="afinacion"><span class="ico"><svg class="ic"><use href="#i-tuner"/></svg></span><h3>My tuning <span class="new">New</span></h3><p>The song plays in your guitar's tuning.</p></button>
-          <button class="tbtn" role="tab" aria-selected="false" data-t="info"><span class="ico"><svg class="ic"><use href="#i-info"/></svg></span><h3>Song info <span class="new">New</span></h3><p>Key, scales that fit, notes and chords.</p></button>
+          <button class="tbtn on" role="tab" aria-selected="true" data-t="afinacion"><span class="ico"><svg class="ic"><use href="#i-tuner"/></svg></span><h3>My guitar <span class="new">New</span></h3><p>Your tuning and your frets, song by song.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="sonido"><span class="ico"><svg class="ic"><use href="#i-sound"/></svg></span><h3>Pick output and microphone</h3><p>Listen only on your headphones and pick the mic that hears you.</p></button>
+          <button class="tbtn" role="tab" aria-selected="false" data-t="info"><span class="ico"><svg class="ic"><use href="#i-info"/></svg></span><h3>Song info</h3><p>Key, scales that fit, notes and chords.</p></button>
           <button class="tbtn" role="tab" aria-selected="false" data-t="learn"><span class="ico"><svg class="ic"><use href="#i-learn"/></svg></span><h3>Learn a section <span class="new">Improved</span></h3><p>Select some bars, press Learn and practice.</p></button>
         </div>
         <div class="tview">
-          <div class="tpane" data-p="sonido"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-sonido-en.webp" width="1600" height="1000" loading="lazy" alt="TabLector Sound panel with the output set to Headphones (USB), the USB microphone selected, the volume and the equalizer"></div>
+          <div class="tpane" data-p="afinacion"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-afinacion-en.webp" width="1600" height="1000" loading="lazy" alt="TabLector Tuning panel: the guitar is in E flat, has 22 frets and the song plays half a step lower without changing the frets"></div>
+            <p class="cap"><b>Is your guitar tuned half a step down?</b> Every song plays as written, and one click moves it to your guitar's tuning so you can play along. The frets do not change, and TabLector remembers it for each song. Tell it how many frets you have and the exercises never ask for more.</p></div>
+          <div class="tpane" data-p="sonido" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-sonido-en.webp" width="1600" height="1000" loading="lazy" alt="TabLector Sound panel with the output set to Headphones (USB), the USB microphone selected, the volume and the equalizer"></div>
             <p class="cap"><b>Pick where it plays and what hears you.</b> In <i>Sound</i> you choose the output (only your headphones, for example) and the microphone for the tuner and the exercises that listen to you, even while they listen. TabLector remembers your choice, and if you unplug your headphones it pauses and goes back to the system sound. On the web, the output can be chosen in Chrome and Edge; the microphone, in every browser.</p></div>
-          <div class="tpane" data-p="afinacion" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-afinacion-en.webp" width="1600" height="1000" loading="lazy" alt="My tuning in TabLector: the guitar is in E flat and the song plays half a step lower without changing the frets"></div>
-            <p class="cap"><b>Is your guitar tuned half a step down?</b> Tell TabLector which tuning it is in and the song plays in that tuning so you can play along. The frets do not change: you read the same tab as always.</p></div>
           <div class="tpane" data-p="info" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-info-en.webp" width="1600" height="1000" loading="lazy" alt="Song info in TabLector: it is in A minor, with the scales that fit, the notes it uses and its chords"></div>
             <p class="cap"><b>Understand what you are playing.</b> The <i>Info</i> button tells you the key of the song, which scales fit for improvising over it (and opens them on the neck or for practice), which notes it uses and its chords.</p></div>
           <div class="tpane" data-p="learn" hidden><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../img/app-aprender-en.webp" width="1600" height="1000" loading="lazy" alt="Learn a section in TabLector: bars 1 to 4 selected, the speed at 60% rising by itself and your line up front"></div>
-            <p class="cap"><b>Pick the passage and learn it.</b> Select a few bars and press <i>Learn</i>: the passage loops with the speed rising by itself, your track up front and a tidy panel. You can stack or join tracks into your line, and it works on phones too.</p></div>
+            <p class="cap"><b>Pick the passage and learn it.</b> Select a few bars and press <i>Learn</i>: the passage loops with the speed rising by itself, your track up front and a tidy panel. Click a bar to start from there, or loop just one. You can stack or join tracks into your line, and it works on phones too.</p></div>
         </div>
       </div>
     </div>
