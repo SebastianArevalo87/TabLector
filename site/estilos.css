@@ -281,3 +281,4 @@ h2 + .faq { margin-top: 34px; }
   .row.gap { margin-top: 56px; }
   .patc { padding: 16px; } .lane { gap: 3px; } .lane b { font-size: 20px; }
 }
+@media (max-width: 350px) { .top .wrap { padding: 0 14px; gap: 8px; } .top nav { gap: 8px; } .top nav a.go { font-size: 13px; padding: 5px 9px; } }

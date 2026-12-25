@@ -266,7 +266,7 @@
   button.lite svg { width:15px; height:15px; }
   /* panel de audio */
   #eqPanel { width:340px; } #eqPanel, #morePanel { right:auto; }
-  .mob #eqPanel { right:0; }
+  .mob #eqPanel { right:0; } .mob #eqPanel .head select { min-width:0; flex:0 1 auto; }
   #eqPanel .row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
   #eqPanel .row b, #eqPanel .head b { font-size:12.5px; white-space:nowrap; }
   #eqPanel .devs { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
@@ -431,6 +431,7 @@
   .mob #spStep small { display:none; }
   .mob #spStep button { width:38px; height:42px; font-size:20px; }
   .mob #spStep span { min-width:46px; font-size:14px; }
+  @media (max-width:350px) { .mob #spStep button { width:32px; } }
   @media (max-height:520px) {
     .mob #mbar { display:flex; align-items:center; gap:14px; padding-top:4px; }
     .mob #mProg { flex:1; }
@@ -448,7 +449,7 @@
   .mob .chk input { width:20px; height:20px; }
   .mob #optsPanel { font-size:15px; }
   .mob #optsPanel select { padding:6px 8px; font-size:15px; }
-  .mob .master input { width:150px; }
+  .mob .master { flex:1; min-width:0; } .mob .master input { flex:1; width:150px; min-width:0; }
   .mob .band input { height:140px; }
   .mob #tracks, #mMenu { transform:translateY(105%); transition:transform .25s ease; padding-bottom:env(safe-area-inset-bottom); }
   .mob body.tOpen #tracks, .mob body.mOpen #mMenu { transform:none; }
@@ -6927,13 +6928,14 @@ if (window.NATIVE) {
   #chordsPage .cctl { margin-top:14px; } #chordsPage .cchk { display:flex; gap:6px; align-items:center; font-size:13px; cursor:pointer; }
   .mob #chordsPage .sp { padding:8px 12px 40px; }
   .mob #chordsPage .cgrid { grid-template-columns:1fr; gap:14px; } .mob #chordsPage .cbig { position:static; order:-1; }
-  .mob #chordsPage .cmodes, .mob #chordsPage .cpats, .mob #chordsPage .csets { grid-template-columns:1fr 1fr; }
+  .mob #chordsPage .cmodes, .mob #chordsPage .cpats, .mob #chordsPage .csets { grid-template-columns:repeat(2, minmax(0,1fr)); }
   .mob #chordsPage .ccards { grid-template-columns:repeat(4,1fr); } .mob #chordsPage .ccards svg { max-width:72px; }
   .mob #chordsPage .ctab { padding:9px 8px; font-size:13px; }
   .mob #chordsPage .copts { grid-template-columns:1fr 1fr; }
   .mob #chordsPage .lane .ar svg { width:20px; height:28px; } .mob #chordsPage .lane .ar { height:32px; } .mob #chordsPage .lane .cnt { font-size:11px; }
   .mob #chordsPage .cchg { grid-template-columns:1fr 1fr; gap:8px; } .mob #chordsPage .carr { display:none; } .mob #chordsPage .cbox h3 { font-size:26px; }
   .mob #chordsPage .clegend { font-size:11.5px; gap:8px; }
+  @media (max-width:350px) { .mob #chordsPage .pat { padding:10px 8px; } .mob #chordsPage .pat .mini { font-size:12.5px; } }
   @media (max-width:1000px) { #chordsPage .cgrid { grid-template-columns:minmax(0,1fr) 330px; } #chordsPage .cmodes, #chordsPage .cpats { grid-template-columns:1fr 1fr; } }`;
 
   // ---------- registro: navegación, Recientes, menús y botón Atrás de Android ----------
@@ -10400,7 +10402,7 @@ if (window.NATIVE) {
   .mob #scalesPage .slp { padding:12px calc(env(safe-area-inset-right) + 12px) 60px calc(env(safe-area-inset-left) + 12px); }
   .mob #scalesPage .slhead { flex-wrap:wrap; } .mob #scalesPage .slhead h1 { font-size:21px; }
   .mob #scalesPage .slsteps { display:flex; overflow-x:auto; } .mob #scalesPage .slsteps button { flex:none; min-width:150px; }
-  .mob #scalesPage .slgrid, .mob #scalesPage .slexp { grid-template-columns:1fr; }
+  .mob #scalesPage .slgrid, .mob #scalesPage .slexp { grid-template-columns:minmax(0,1fr); }
   .mob #scalesPage .slgrid > .slcol:first-child { order:2; }
   .mob #scalesPage .sllist { flex-direction:row; overflow-x:auto; } .mob #scalesPage .sllist button { flex:none; min-width:150px; }
   .mob #scalesPage .slneck { min-width:980px; }`;
